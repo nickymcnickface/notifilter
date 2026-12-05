@@ -29,14 +29,16 @@ Bump both for each release so the APK installs over the previous one.
 
 ### Signing key (once)
 
-Generate it yourself; it never goes into the repository.
+Generate it yourself; it never goes into the repository. On Windows, `keytool` comes with any
+JDK (`winget install --id EclipseAdoptium.Temurin.17.JDK -e`, then reopen PowerShell):
 
 ```powershell
-docker run --rm -it -v "${PWD}:/w" -w /w eclipse-temurin:17-jdk `
-  keytool -genkeypair -keystore notifilter.jks -storetype PKCS12 -alias notifilter `
+keytool -genkeypair -keystore notifilter.jks -storetype PKCS12 -alias notifilter `
   -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=NotiFilter"
-[Convert]::ToBase64String([IO.File]::ReadAllBytes("notifilter.jks")) | Set-Clipboard
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\notifilter.jks")) | Set-Clipboard
 ```
+
+(`$PWD\` matters: .NET does not follow PowerShell's current folder.)
 
 Then in GitHub → Settings → Secrets and variables → Actions, add:
 
