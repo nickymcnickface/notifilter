@@ -30,6 +30,7 @@ object InboxNotifier {
     const val NOTIFICATION_ID = 7_777
     const val CHANNEL_ID = "notifilter_inbox"
     const val EXTRA_OPEN_INBOX = "com.nico.notifilter.OPEN_INBOX"
+    private const val ACTION_OPEN_INBOX = "com.nico.notifilter.action.OPEN_INBOX"
     private const val GROUP = "notifilter_inbox"
     private const val TAG = "InboxNotifier"
 
@@ -175,11 +176,15 @@ object InboxNotifier {
     }
 
     fun openInboxIntent(context: Context): PendingIntent {
+        // Own action and request code: PendingIntents ignore extras when matching, so sharing
+        // HealthCheckWorker's (MainActivity, 0) would let one notification's tap carry the other's.
+        // SINGLE_TOP delivers it to onNewIntent when NotiFilter is already open.
         val intent = Intent(context, MainActivity::class.java)
+            .setAction(ACTION_OPEN_INBOX)
             .putExtra(EXTRA_OPEN_INBOX, true)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         return PendingIntent.getActivity(
-            context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            context, NOTIFICATION_ID, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
     }
 
