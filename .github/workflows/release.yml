@@ -29,6 +29,8 @@ permissions:
 
 jobs:
   check-version:
+    # NotiFilter: Play Store publishing only runs on the upstream repository.
+    if: github.repository == 'anujja/DoNotNotify'
     runs-on: ubuntu-latest
     outputs:
       should_release: ${{ steps.check.outputs.should_release }}
@@ -99,7 +101,7 @@ jobs:
     needs: check-version
     # A manual run is allowed even when the version is already released, so the
     # pipeline can be dry-run on demand; it defaults to validate-only.
-    if: needs.check-version.outputs.should_release == 'true' || github.event_name == 'workflow_dispatch'
+    if: github.repository == 'anujja/DoNotNotify' && (needs.check-version.outputs.should_release == 'true' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
 
     steps:

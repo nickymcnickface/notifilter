@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NotiFilter strings, kept apart from upstream's strings.xml so merges stay clean.
+     English and French only; other languages fall back to English. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="nf_tab_inbox">Inbox</string>
+
+    <!-- Inbox notification (F2) -->
+    <string name="nf_channel_inbox">Inbox</string>
+    <string name="nf_channel_inbox_desc">The permanent summary of notifications NotiFilter kept for later.</string>
+    <string name="nf_inbox_empty">Inbox empty</string>
+    <plurals name="nf_inbox_count">
+        <item quantity="one">Inbox · %1$d notification</item>
+        <item quantity="other">Inbox · %1$d notifications</item>
+    </plurals>
+    <string name="nf_inbox_public">Inbox (%1$d)</string>
+    <string name="nf_inbox_more">+%1$d more</string>
+    <string name="nf_inbox_paused">Hiding paused</string>
+    <string name="nf_inbox_paused_until">Hiding paused until %1$s</string>
+    <string name="nf_action_pause_1h">Pause 1 h</string>
+    <string name="nf_action_resume">Resume</string>
+
+    <!-- Quick-settings tile (F6) -->
+    <string name="nf_tile_label">NotiFilter</string>
+    <string name="nf_tile_active">Hiding on</string>
+    <string name="nf_tile_paused">Paused</string>
+
+    <!-- Inbox screen (F3) -->
+    <string name="nf_inbox_empty_title">Your Inbox is empty</string>
+    <string name="nf_inbox_empty_desc">Notifications from hidden apps, and those blocked by a rule, wait here until you swipe them away.</string>
+    <string name="nf_clear_inbox">Clear inbox</string>
+    <string name="nf_clear_inbox_title">Clear the Inbox?</string>
+    <plurals name="nf_clear_inbox_confirm">
+        <item quantity="one">%1$d notification will be deleted.</item>
+        <item quantity="other">All %1$d notifications will be deleted.</item>
+    </plurals>
+    <string name="nf_delete_entry">Delete</string>
+    <string name="nf_entry_deleted">Notification deleted</string>
+    <string name="nf_undo">Undo</string>
+    <string name="nf_delete_app_entries">Delete all</string>
+    <string name="nf_delete_app_entries_title">Delete all?</string>
+    <string name="nf_delete_app_entries_confirm">All notifications from %1$s will leave the Inbox.</string>
+    <string name="nf_unhide_app">Stop hiding</string>
+    <string name="nf_copy">Copy</string>
+    <string name="nf_toast_inbox_cleared">Inbox cleared</string>
+    <string name="nf_toast_app_unhidden">App no longer hidden</string>
+    <string name="nf_toast_app_hidden">%1$s now goes to the Inbox</string>
+
+    <!-- Hidden apps (F1, F4) -->
+    <string name="nf_hidden_apps_title">Hidden apps</string>
+    <string name="nf_hidden_apps_count">Hidden apps (%1$d)</string>
+    <plurals name="nf_hidden_apps_summary">
+        <item quantity="one">%1$d app goes to the Inbox</item>
+        <item quantity="other">%1$d apps go to the Inbox</item>
+    </plurals>
+    <string name="nf_hidden_apps_desc">Notifications from ticked apps never reach the notification shade: they wait in the Inbox. Calls, alarms, media and one-time codes still get through.</string>
+    <string name="nf_mode_all">Everything</string>
+    <string name="nf_mode_groups_only">Groups only</string>
+    <string name="nf_hide">Hide</string>
+    <string name="nf_hide_app_title">Hide %1$s?</string>
+    <string name="nf_hide_app_confirm">Notifications from %1$s will go straight to the Inbox.</string>
+    <string name="nf_hide_app_action">Hide %1$s</string>
+
+    <!-- Settings -->
+    <string name="nf_settings_section_inbox">Inbox</string>
+    <string name="nf_otp_title">Let one-time codes through</string>
+    <string name="nf_otp_desc">Verification codes reach the shade even from a hidden app.</string>
+    <string name="nf_keywords_title">Priority keywords</string>
+    <string name="nf_keywords_desc">A notification containing one of these words always reaches the shade. One per line or separated by commas.</string>
+    <string name="nf_keywords_placeholder">urgent, school</string>
+    <string name="nf_hide_when_empty_title">Hide the Inbox notification when empty</string>
+    <string name="nf_hide_when_empty_desc">Otherwise it stays in the shade at all times.</string>
+    <string name="nf_inbox_retention">Inbox retention</string>
+    <string name="nf_inbox_retention_desc">Entries older than this are deleted (%1$d to %2$d days).</string>
+    <string name="nf_imported_hidden_apps">Hidden apps imported: %1$d</string>
+</resources>

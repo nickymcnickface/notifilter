@@ -35,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,12 +53,13 @@ import com.donotnotify.donotnotify.ui.components.ConfirmationDialog
 import com.donotnotify.donotnotify.ui.components.DeleteConfirmationDialog
 import com.donotnotify.donotnotify.ui.components.EditRuleDialog
 import com.donotnotify.donotnotify.ui.components.HistoryNotificationDetailsDialog
+import com.donotnotify.donotnotify.ui.components.InboxNotificationDetailsDialog
 import com.donotnotify.donotnotify.health.HealthCheckWorker
-import com.donotnotify.donotnotify.ui.components.NotificationDetailsDialog
 import com.donotnotify.donotnotify.ui.components.TabTitleWithCount
 import com.donotnotify.donotnotify.setup.SetupState
-import com.donotnotify.donotnotify.ui.screens.BlockedScreen
+import com.donotnotify.donotnotify.ui.screens.HiddenAppsScreen
 import com.donotnotify.donotnotify.ui.screens.HistoryScreen
+import com.donotnotify.donotnotify.ui.screens.InboxScreen
 import com.donotnotify.donotnotify.ui.screens.PrebuiltRulesScreen
 import com.donotnotify.donotnotify.ui.screens.RulesScreen
 import com.donotnotify.donotnotify.ui.screens.RuleWizardScreen
@@ -91,6 +93,20 @@ class MainActivity : ComponentActivity() {
     private var showSetupWizard by mutableStateOf(false)
     private var wizardShowsWelcome by mutableStateOf(false)
 
+    // NotiFilter: Inbox state.
+    private lateinit var hiddenAppsStorage: HiddenAppsStorage
+    private var hiddenApps by mutableStateOf<Map<String, HideMode>>(emptyMap())
+    private var inboxPausedUntil by mutableStateOf(0L)
+    private var showHiddenAppsScreen by mutableStateOf(false)
+    private var openInboxRequests by mutableStateOf(0)
+
+    private companion object {
+        // NotiFilter: the Inbox is the first tab.
+        const val PAGE_INBOX = 0
+        const val PAGE_HISTORY = 1
+        const val PAGE_RULES = 2
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -101,7 +117,9 @@ class MainActivity : ComponentActivity() {
         unmonitoredAppsStorage = UnmonitoredAppsStorage(this)
         prebuiltRulesRepository = PrebuiltRulesRepository(this)
         appInfoStorage = AppInfoStorage(this)
-        
+        hiddenAppsStorage = HiddenAppsStorage(this)
+        if (intent?.getBooleanExtra(InboxNotifier.EXTRA_OPEN_INBOX, false) == true) openInboxRequests++
+
         val newApps = checkForNewRules()
         if (newApps.isNotEmpty()) {
             autoAddedApps = newApps
@@ -130,6 +148,19 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra(InboxNotifier.EXTRA_OPEN_INBOX, false)) {
+            // Tapped the Inbox notification: show the Inbox whatever screen was open.
+            showSettingsScreen = false
+            showHiddenAppsScreen = false
+            showPrebuiltRulesScreen = false
+            showRuleWizard = false
+            openInboxRequests++
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         isServiceEnabled = isNotificationServiceEnabled()
@@ -140,6 +171,38 @@ class MainActivity : ComponentActivity() {
         blockedNotifications = blockedNotificationHistoryStorage.getHistory()
         rules = ruleStorage.getRules()
         unmonitoredApps = unmonitoredAppsStorage.getUnmonitoredApps()
+        hiddenApps = hiddenAppsStorage.getAll()
+        inboxPausedUntil = InboxPause.pausedUntil(this)
+        // Draws the Inbox notification once notification access or permission has just been granted.
+        InboxNotifier.requestRefresh(this)
+    }
+
+    /** NotiFilter: fires the notification's own action if still cached, else opens its app. */
+    private fun openNotification(context: Context, notification: SimpleNotification) {
+        val action = notification.id?.let { NotificationActionRepository.getAction(it) }
+        if (action != null) {
+            try {
+                val options = android.app.ActivityOptions.makeBasic()
+                if (android.os.Build.VERSION.SDK_INT >= 34) {
+                    options.setPendingIntentBackgroundActivityStartMode(android.app.ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_ALWAYS)
+                }
+                action.send(context, 0, Intent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), null, null, null, options.toBundle())
+                return
+            } catch (e: Exception) {
+                // Fall through to launching the app.
+            }
+        }
+        val launch = notification.packageName?.let { packageManager.getLaunchIntentForPackage(it) }
+        if (launch != null) {
+            startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        } else {
+            Toast.makeText(context, context.getString(R.string.toast_action_unavailable), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun refreshInbox(context: Context) {
+        blockedNotifications = blockedNotificationHistoryStorage.getHistory()
+        InboxNotifier.requestRefresh(context)
     }
 
     private fun checkForNewRules(): List<String> {
@@ -182,6 +245,10 @@ class MainActivity : ComponentActivity() {
         val pagerState = rememberPagerState(pageCount = { 3 })
         val coroutineScope = rememberCoroutineScope()
 
+        LaunchedEffect(openInboxRequests) {
+            if (openInboxRequests > 0) pagerState.scrollToPage(PAGE_INBOX)
+        }
+
         DisposableEffect(Unit) {
             val historyUpdateReceiver = object : BroadcastReceiver() {
                 override fun onReceive(context: Context?, intent: Intent?) {
@@ -195,14 +262,14 @@ class MainActivity : ComponentActivity() {
                 context,
                 historyUpdateReceiver,
                 IntentFilter(NotificationBlockerService.ACTION_HISTORY_UPDATED),
-                ContextCompat.RECEIVER_EXPORTED
+                ContextCompat.RECEIVER_NOT_EXPORTED
             )
             onDispose {
                 context.unregisterReceiver(historyUpdateReceiver)
             }
         }
 
-        if (showAutoAddedDialog && pagerState.currentPage == 1) {
+        if (showAutoAddedDialog && pagerState.currentPage == PAGE_RULES) {
             AutoAddedRulesDialog(
                 addedApps = autoAddedApps,
                 onDismiss = { showAutoAddedDialog = false },
@@ -225,6 +292,16 @@ class MainActivity : ComponentActivity() {
                     isServiceEnabled = isNotificationServiceEnabled()
                 },
             )
+        } else if (showHiddenAppsScreen) {
+            BackHandler { showHiddenAppsScreen = false }
+            HiddenAppsScreen(
+                hiddenApps = hiddenApps,
+                onSetMode = { packageName, mode ->
+                    hiddenAppsStorage.set(packageName, mode)
+                    hiddenApps = hiddenAppsStorage.getAll()
+                },
+                onClose = { showHiddenAppsScreen = false }
+            )
         } else if (showSettingsScreen) {
             BackHandler {
                 showSettingsScreen = false
@@ -233,6 +310,12 @@ class MainActivity : ComponentActivity() {
             SettingsScreen(
                 onClose = {
                     showSettingsScreen = false
+                    rules = ruleStorage.getRules()
+                },
+                hiddenAppsCount = hiddenApps.size,
+                onOpenHiddenApps = { showHiddenAppsScreen = true },
+                onImported = {
+                    hiddenApps = hiddenAppsStorage.getAll()
                     rules = ruleStorage.getRules()
                 }
             )
@@ -260,7 +343,7 @@ class MainActivity : ComponentActivity() {
                     StackChannelsAndroid.sync(context)
                     showRuleWizard = false
                     Toast.makeText(context, context.getString(R.string.toast_rule_added), Toast.LENGTH_SHORT).show()
-                    coroutineScope.launch { pagerState.animateScrollToPage(1) }
+                    coroutineScope.launch { pagerState.animateScrollToPage(PAGE_RULES) }
                 },
                 initialNotification = ruleWizardNotification,
             )
@@ -283,8 +366,8 @@ class MainActivity : ComponentActivity() {
                 },
                 onClearBlockedHistory = {
                     blockedNotificationHistoryStorage.clearHistory()
-                    blockedNotifications = emptyList()
-                    Toast.makeText(context, context.getString(R.string.toast_blocked_history_cleared), Toast.LENGTH_SHORT).show()
+                    refreshInbox(context)
+                    Toast.makeText(context, context.getString(R.string.nf_toast_inbox_cleared), Toast.LENGTH_SHORT).show()
                 },
                 onRuleClick = { rule -> ruleToEdit = rule },
                 onCreateRuleClick = {
@@ -321,7 +404,9 @@ class MainActivity : ComponentActivity() {
         }
 
         notificationToShowDetailsDialog?.let { notification ->
-            val actualBlockingRule = remember(notification, rules) {
+            val actualBlockingRule = remember(notification, rules, hiddenApps) {
+                // NotiFilter: an entry from a hidden app was not blocked by any rule.
+                if (notification.packageName in hiddenApps) return@remember null
                 // The app's own rules, then all-apps ones: the order the listener judges them in.
                 val rulesForPackage = rules
                     .filter { it.appliesTo(notification.packageName) && it.isEnabled }
@@ -357,9 +442,19 @@ class MainActivity : ComponentActivity() {
                 result
             }
 
-            NotificationDetailsDialog(
+            InboxNotificationDetailsDialog(
                 notification = notification,
                 onDismiss = { notificationToShowDetailsDialog = null },
+                onOpen = {
+                    notificationToShowDetailsDialog = null
+                    openNotification(context, notification)
+                },
+                onDelete = {
+                    notificationToShowDetailsDialog = null
+                    blockedNotificationHistoryStorage.deleteNotification(notification)
+                    refreshInbox(context)
+                    Toast.makeText(context, context.getString(R.string.toast_notification_deleted), Toast.LENGTH_SHORT).show()
+                },
                 onViewRule = actualBlockingRule?.let { rule ->
                     {
                         notificationToShowDetailsDialog = null
@@ -430,7 +525,7 @@ class MainActivity : ComponentActivity() {
                     StackChannelsAndroid.sync(context)
                     ruleToEdit = null
                     Toast.makeText(context, context.getString(R.string.toast_rule_updated), Toast.LENGTH_SHORT).show()
-                    coroutineScope.launch { pagerState.animateScrollToPage(1) }
+                    coroutineScope.launch { pagerState.animateScrollToPage(PAGE_RULES) }
                 },
                 onDeleteRule = { deleted ->
                     rules = ruleStorage.deleteRuleById(deleted.id)
@@ -440,7 +535,7 @@ class MainActivity : ComponentActivity() {
                     StackChannelsAndroid.sync(context)
                     ruleToEdit = null
                     Toast.makeText(context, context.getString(R.string.toast_rule_deleted), Toast.LENGTH_SHORT).show()
-                    coroutineScope.launch { pagerState.animateScrollToPage(1) }
+                    coroutineScope.launch { pagerState.animateScrollToPage(PAGE_RULES) }
                 }
             )
         }
@@ -500,9 +595,11 @@ class MainActivity : ComponentActivity() {
         }
         if (showClearBlockedHistoryDialog) {
             ConfirmationDialog(
-                title = stringResource(R.string.clear_blocked_history_title),
-                text = stringResource(R.string.clear_blocked_history_confirm),
-                confirmLabel = stringResource(R.string.clear),
+                title = stringResource(R.string.nf_clear_inbox_title),
+                text = androidx.compose.ui.res.pluralStringResource(
+                    R.plurals.nf_clear_inbox_confirm, blockedNotifications.size, blockedNotifications.size
+                ),
+                confirmLabel = stringResource(R.string.nf_clear_inbox),
                 onConfirm = {
                     onClearBlockedHistory()
                     showClearBlockedHistoryDialog = false
@@ -512,9 +609,9 @@ class MainActivity : ComponentActivity() {
         }
 
         val tabs = listOf(
+            stringResource(R.string.nf_tab_inbox) to blockedNotifications.size,
             stringResource(R.string.tab_history) to pastNotifications.size,
-            stringResource(R.string.tab_rules) to rules.count { it.isEnabled },
-            stringResource(R.string.tab_blocked) to blockedNotifications.size
+            stringResource(R.string.tab_rules) to rules.count { it.isEnabled }
         )
 
         Scaffold(
@@ -549,7 +646,7 @@ class MainActivity : ComponentActivity() {
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text(stringResource(R.string.clear_blocked_history)) },
+                                text = { Text(stringResource(R.string.nf_clear_inbox)) },
                                 enabled = blockedNotifications.isNotEmpty(),
                                 onClick = {
                                     menuExpanded = false
@@ -624,22 +721,59 @@ class MainActivity : ComponentActivity() {
         onStopMonitoring: (String, String) -> Unit,
         onResumeMonitoring: (String) -> Unit
     ) {
+        val context = LocalContext.current
         when (page) {
-            0 -> HistoryScreen(
+            PAGE_INBOX -> InboxScreen(
+                notifications = blockedNotifications,
+                hiddenApps = hiddenApps,
+                pausedUntil = inboxPausedUntil,
+                onNotificationClick = onBlockedNotificationClick,
+                onDeleteNotification = { notification ->
+                    blockedNotificationHistoryStorage.deleteNotification(notification)
+                    refreshInbox(context)
+                },
+                onRestoreNotification = { notification ->
+                    blockedNotificationHistoryStorage.restoreNotification(notification)
+                    refreshInbox(context)
+                },
+                onDeleteApp = { packageName ->
+                    blockedNotificationHistoryStorage.deleteNotificationsFromPackage(packageName)
+                    refreshInbox(context)
+                },
+                onUnhideApp = { packageName ->
+                    hiddenAppsStorage.set(packageName, null)
+                    hiddenApps = hiddenAppsStorage.getAll()
+                    Toast.makeText(context, context.getString(R.string.nf_toast_app_unhidden), Toast.LENGTH_SHORT).show()
+                },
+                onClearInbox = {
+                    blockedNotificationHistoryStorage.clearHistory()
+                    refreshInbox(context)
+                },
+                onOpenHiddenApps = { showHiddenAppsScreen = true },
+                onResumeHiding = {
+                    InboxPause.resume(context)
+                    InboxRefreshWorker.cancel(context)
+                    InboxNotifier.onPauseChanged(context)
+                    inboxPausedUntil = 0L
+                }
+            )
+
+            PAGE_HISTORY -> HistoryScreen(
                 pastNotifications,
                 unmonitoredApps,
                 onNotificationClick,
                 onDeleteHistoryNotificationClick,
                 onStopMonitoring,
-                onResumeMonitoring
+                onResumeMonitoring,
+                onHideApp = { packageName, appName ->
+                    hiddenAppsStorage.set(packageName, HideMode.ALL)
+                    hiddenApps = hiddenAppsStorage.getAll()
+                    Toast.makeText(context, context.getString(R.string.nf_toast_app_hidden, appName), Toast.LENGTH_SHORT).show()
+                },
+                hiddenApps = hiddenApps.keys
             )
 
-            1 -> RulesScreen(rules, onRuleClick, onCreateRuleClick, onBrowsePrebuiltRulesClick, rulesPaused, onRulesPausedChange)
-            2 -> BlockedScreen(
-                blockedNotifications,
-                onBlockedNotificationClick,
-                onDeleteNotificationClick
-            )
+            PAGE_RULES -> RulesScreen(rules, onRuleClick, onCreateRuleClick, onBrowsePrebuiltRulesClick, rulesPaused, onRulesPausedChange)
         }
     }
 

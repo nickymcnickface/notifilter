@@ -31,7 +31,12 @@ import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.ImportExport
+import androidx.compose.material.icons.filled.Inbox
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.NotificationsNone
+import androidx.compose.material.icons.filled.Password
+import androidx.compose.material.icons.filled.PriorityHigh
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material3.AlertDialog
@@ -44,6 +49,7 @@ import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -58,6 +64,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -67,6 +74,10 @@ import com.donotnotify.donotnotify.CommunityShare
 import com.donotnotify.donotnotify.ExternalLinks
 import com.donotnotify.donotnotify.ImportError
 import com.donotnotify.donotnotify.ImportResult
+import com.donotnotify.donotnotify.HidingPolicy
+import com.donotnotify.donotnotify.InboxNotifier
+import com.donotnotify.donotnotify.InboxSettings
+import com.donotnotify.donotnotify.NotiFilterBackup
 import com.donotnotify.donotnotify.R
 import com.donotnotify.donotnotify.RuleExport
 import com.donotnotify.donotnotify.RuleExportSerializer
@@ -79,7 +90,11 @@ import java.io.ByteArrayOutputStream
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    // NotiFilter
+    hiddenAppsCount: Int = 0,
+    onOpenHiddenApps: () -> Unit = {},
+    onImported: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val sharedPreferences = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
@@ -87,6 +102,12 @@ fun SettingsScreen(
         mutableStateOf(sharedPreferences.getInt("historyDays", 5).toString())
     }
     var showAboutDialog by remember { mutableStateOf(false) }
+
+    // NotiFilter: Inbox settings (F2, F3, F5).
+    var otpPassthrough by remember { mutableStateOf(InboxSettings.otpPassthrough(context)) }
+    var hideWhenEmpty by remember { mutableStateOf(InboxSettings.hideNotificationWhenEmpty(context)) }
+    var keywordsText by remember { mutableStateOf(InboxSettings.priorityKeywords(context).joinToString("\n")) }
+    var inboxDays by remember { mutableStateOf(InboxSettings.inboxDays(context).toString()) }
 
     val ruleStorage = remember { RuleStorage(context) }
 
@@ -100,7 +121,11 @@ fun SettingsScreen(
         uri?.let {
             try {
                 val localeTag = context.resources.configuration.locales[0].toLanguageTag()
-                val export = RuleExport(locale = localeTag, rules = ruleStorage.getRules())
+                val export = RuleExport(
+                    locale = localeTag,
+                    rules = ruleStorage.getRules(),
+                    notifilter = NotiFilterBackup.current(context)
+                )
                 val json = RuleExportSerializer.toJson(export)
                 context.contentResolver.openOutputStream(it)?.use { outputStream ->
                     outputStream.write(json.toByteArray())
@@ -152,7 +177,7 @@ fun SettingsScreen(
                             // a channel that doesn't exist.
                             StackChannelsAndroid.sync(context)
                         }
-                        exportImportMessage = if (result.droppedCount > 0) {
+                        val rulesMessage = if (result.droppedCount > 0) {
                             context.getString(
                                 R.string.imported_rules_some_skipped,
                                 newRules.size,
@@ -161,6 +186,21 @@ fun SettingsScreen(
                         } else {
                             context.getString(R.string.successfully_imported_rules, newRules.size)
                         }
+                        // NotiFilter: hidden apps and Inbox settings from the file.
+                        val backup = result.notifilter
+                        exportImportMessage = if (backup != null) {
+                            NotiFilterBackup.apply(context, backup)
+                            otpPassthrough = InboxSettings.otpPassthrough(context)
+                            hideWhenEmpty = InboxSettings.hideNotificationWhenEmpty(context)
+                            keywordsText = InboxSettings.priorityKeywords(context).joinToString("\n")
+                            inboxDays = InboxSettings.inboxDays(context).toString()
+                            rulesMessage + "\n" + context.getString(
+                                R.string.nf_imported_hidden_apps, backup.hiddenAppModes().size
+                            )
+                        } else {
+                            rulesMessage
+                        }
+                        onImported()
                     }
                 }
             } catch (e: Exception) {
@@ -183,7 +223,7 @@ fun SettingsScreen(
             confirmButton = {
                 TextButton(onClick = {
                     showExportImportDialog = false
-                    exportLauncher.launch("donotnotify_rules.json")
+                    exportLauncher.launch("notifilter_backup.json")
                 }) {
                     Text(stringResource(R.string.export))
                 }
@@ -265,6 +305,91 @@ fun SettingsScreen(
                 .imePadding()
                 .verticalScroll(rememberScrollState())
         ) {
+            // NotiFilter: Inbox settings.
+            SettingsSection(title = stringResource(R.string.nf_settings_section_inbox)) {
+                SettingsRow(
+                    icon = Icons.Filled.VisibilityOff,
+                    title = stringResource(R.string.nf_hidden_apps_title),
+                    subtitle = pluralStringResource(R.plurals.nf_hidden_apps_summary, hiddenAppsCount, hiddenAppsCount),
+                    onClick = onOpenHiddenApps,
+                    trailing = { NavChevron() }
+                )
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.Filled.Password,
+                    title = stringResource(R.string.nf_otp_title),
+                    subtitle = stringResource(R.string.nf_otp_desc),
+                    onClick = {
+                        otpPassthrough = !otpPassthrough
+                        InboxSettings.setOtpPassthrough(context, otpPassthrough)
+                    },
+                    trailing = {
+                        Switch(checked = otpPassthrough, onCheckedChange = {
+                            otpPassthrough = it
+                            InboxSettings.setOtpPassthrough(context, it)
+                        })
+                    }
+                )
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.Filled.PriorityHigh,
+                    title = stringResource(R.string.nf_keywords_title),
+                    subtitle = stringResource(R.string.nf_keywords_desc)
+                )
+                OutlinedTextField(
+                    value = keywordsText,
+                    onValueChange = { text ->
+                        keywordsText = text
+                        InboxSettings.setPriorityKeywords(context, HidingPolicy.parseKeywords(text))
+                    },
+                    placeholder = { Text(stringResource(R.string.nf_keywords_placeholder)) },
+                    minLines = 2,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 72.dp, end = 16.dp, bottom = 14.dp)
+                )
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.Filled.NotificationsNone,
+                    title = stringResource(R.string.nf_hide_when_empty_title),
+                    subtitle = stringResource(R.string.nf_hide_when_empty_desc),
+                    onClick = {
+                        hideWhenEmpty = !hideWhenEmpty
+                        InboxSettings.setHideNotificationWhenEmpty(context, hideWhenEmpty)
+                        InboxNotifier.requestRefresh(context)
+                    },
+                    trailing = {
+                        Switch(checked = hideWhenEmpty, onCheckedChange = {
+                            hideWhenEmpty = it
+                            InboxSettings.setHideNotificationWhenEmpty(context, it)
+                            InboxNotifier.requestRefresh(context)
+                        })
+                    }
+                )
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.Filled.Inbox,
+                    title = stringResource(R.string.nf_inbox_retention),
+                    subtitle = stringResource(R.string.nf_inbox_retention_desc, InboxSettings.MIN_DAYS, InboxSettings.MAX_DAYS),
+                    trailing = {
+                        OutlinedTextField(
+                            value = inboxDays,
+                            onValueChange = { newText ->
+                                inboxDays = newText
+                                newText.toIntOrNull()?.let { days ->
+                                    InboxSettings.setInboxDays(context, days)
+                                    InboxNotifier.requestRefresh(context)
+                                }
+                            },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            suffix = { Text(stringResource(R.string.days_unit)) },
+                            modifier = Modifier.width(112.dp)
+                        )
+                    }
+                )
+            }
+
             SettingsSection(title = stringResource(R.string.settings_section_general)) {
                 SettingsRow(
                     icon = Icons.Filled.History,

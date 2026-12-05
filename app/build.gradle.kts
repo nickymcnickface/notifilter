@@ -23,31 +23,26 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.donotnotify.donotnotify"
+        applicationId = "com.nico.notifilter"
         minSdk = 24
         targetSdk = 36
-        versionCode = 66
-        versionName = "7.4"
+        // NotiFilter: upstream versionCode x 100 + fork build, so every fork build upgrades in place.
+        versionCode = 6601
+        versionName = "7.4-nf.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
-        // Public key for GitHub/community releases - credentials are not secret
-        create("github") {
-            storeFile = file("github-release.jks")
-            storePassword = "public-key-not-secret"
-            keyAlias = "github-release"
-            keyPassword = "public-key-not-secret"
-        }
-        // Private key for Play Store releases - credentials from local.properties or env vars
-        create("playStore") {
-            val storeFilePath = getKeystoreProperty("KEYSTORE_FILE")
+        // NotiFilter release key: never stored in the repo. CI writes the keystore from the
+        // NF_KEYSTORE_B64 secret to NF_KEYSTORE_FILE; locally it can come from local.properties.
+        create("notifilter") {
+            val storeFilePath = getKeystoreProperty("NF_KEYSTORE_FILE")
             if (storeFilePath != null && file(storeFilePath).exists()) {
                 storeFile = file(storeFilePath)
-                storePassword = getKeystoreProperty("KEYSTORE_PASSWORD")
-                keyAlias = getKeystoreProperty("KEY_ALIAS")
-                keyPassword = getKeystoreProperty("KEY_PASSWORD")
+                storePassword = getKeystoreProperty("NF_KEYSTORE_PASSWORD")
+                keyAlias = getKeystoreProperty("NF_KEY_ALIAS")
+                keyPassword = getKeystoreProperty("NF_KEY_PASSWORD")
             }
         }
     }
@@ -59,13 +54,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // Use Play Store key if available, otherwise fall back to public GitHub key
-            val playStoreConfig = signingConfigs.findByName("playStore")
-            signingConfig = if (playStoreConfig?.storeFile != null) {
-                playStoreConfig
-            } else {
-                signingConfigs.getByName("github")
-            }
+            // Signed only with the NotiFilter key. Without it the release APK stays unsigned
+            // (CI checks on branches); it never falls back to upstream's public GitHub key.
+            val notifilterConfig = signingConfigs.getByName("notifilter")
+            signingConfig = if (notifilterConfig.storeFile != null) notifilterConfig else null
         }
     }
     compileOptions {
