@@ -43,7 +43,7 @@ fun InboxNotificationDetailsDialog(
     notification: SimpleNotification,
     onDismiss: () -> Unit,
     onOpen: () -> Unit,
-    onDelete: () -> Unit,
+    onArchive: () -> Unit,
     onViewRule: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
@@ -106,8 +106,8 @@ fun InboxNotificationDetailsDialog(
                     ) {
                         Text(stringResource(R.string.nf_copy))
                     }
-                    OutlinedButton(onClick = onDelete, modifier = Modifier.weight(1f)) {
-                        Text(stringResource(R.string.delete))
+                    OutlinedButton(onClick = onArchive, modifier = Modifier.weight(1f)) {
+                        Text(stringResource(R.string.nf_archive))
                     }
                 }
                 if (onViewRule != null) {

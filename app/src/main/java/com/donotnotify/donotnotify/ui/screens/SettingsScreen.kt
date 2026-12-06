@@ -28,16 +28,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.ImportExport
-import androidx.compose.material.icons.filled.Inbox
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.PriorityHigh
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ElevatedCard
@@ -64,13 +60,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.donotnotify.donotnotify.CommunityShare
 import com.donotnotify.donotnotify.ExternalLinks
 import com.donotnotify.donotnotify.ImportError
 import com.donotnotify.donotnotify.ImportResult
@@ -91,15 +85,13 @@ import java.io.ByteArrayOutputStream
 @Composable
 fun SettingsScreen(
     onClose: () -> Unit,
-    // NotiFilter
-    hiddenAppsCount: Int = 0,
-    onOpenHiddenApps: () -> Unit = {},
+    // NotiFilter: refreshes the rules after an import.
     onImported: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val sharedPreferences = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
     var historyDays by remember {
-        mutableStateOf(sharedPreferences.getInt("historyDays", 5).toString())
+        mutableStateOf(sharedPreferences.getInt("historyDays", com.donotnotify.donotnotify.NotificationHistoryStorage.DEFAULT_HISTORY_DAYS).toString())
     }
     var showAboutDialog by remember { mutableStateOf(false) }
 
@@ -107,7 +99,6 @@ fun SettingsScreen(
     var otpPassthrough by remember { mutableStateOf(InboxSettings.otpPassthrough(context)) }
     var hideWhenEmpty by remember { mutableStateOf(InboxSettings.hideNotificationWhenEmpty(context)) }
     var keywordsText by remember { mutableStateOf(InboxSettings.priorityKeywords(context).joinToString("\n")) }
-    var inboxDays by remember { mutableStateOf(InboxSettings.inboxDays(context).toString()) }
 
     val ruleStorage = remember { RuleStorage(context) }
 
@@ -186,17 +177,14 @@ fun SettingsScreen(
                         } else {
                             context.getString(R.string.successfully_imported_rules, newRules.size)
                         }
-                        // NotiFilter: hidden apps and Inbox settings from the file.
+                        // NotiFilter: "Masquer" rules and Inbox settings from the file.
                         val backup = result.notifilter
                         exportImportMessage = if (backup != null) {
-                            NotiFilterBackup.apply(context, backup)
+                            val added = NotiFilterBackup.apply(context, backup)
                             otpPassthrough = InboxSettings.otpPassthrough(context)
                             hideWhenEmpty = InboxSettings.hideNotificationWhenEmpty(context)
                             keywordsText = InboxSettings.priorityKeywords(context).joinToString("\n")
-                            inboxDays = InboxSettings.inboxDays(context).toString()
-                            rulesMessage + "\n" + context.getString(
-                                R.string.nf_imported_hidden_apps, backup.hiddenAppModes().size
-                            )
+                            rulesMessage + "\n" + context.getString(R.string.nf_imported_hide_rules, added)
                         } else {
                             rulesMessage
                         }
@@ -308,14 +296,6 @@ fun SettingsScreen(
             // NotiFilter: Inbox settings.
             SettingsSection(title = stringResource(R.string.nf_settings_section_inbox)) {
                 SettingsRow(
-                    icon = Icons.Filled.VisibilityOff,
-                    title = stringResource(R.string.nf_hidden_apps_title),
-                    subtitle = pluralStringResource(R.plurals.nf_hidden_apps_summary, hiddenAppsCount, hiddenAppsCount),
-                    onClick = onOpenHiddenApps,
-                    trailing = { NavChevron() }
-                )
-                RowDivider()
-                SettingsRow(
                     icon = Icons.Filled.Password,
                     title = stringResource(R.string.nf_otp_title),
                     subtitle = stringResource(R.string.nf_otp_desc),
@@ -366,28 +346,6 @@ fun SettingsScreen(
                         })
                     }
                 )
-                RowDivider()
-                SettingsRow(
-                    icon = Icons.Filled.Inbox,
-                    title = stringResource(R.string.nf_inbox_retention),
-                    subtitle = stringResource(R.string.nf_inbox_retention_desc, InboxSettings.MIN_DAYS, InboxSettings.MAX_DAYS),
-                    trailing = {
-                        OutlinedTextField(
-                            value = inboxDays,
-                            onValueChange = { newText ->
-                                inboxDays = newText
-                                newText.toIntOrNull()?.let { days ->
-                                    InboxSettings.setInboxDays(context, days)
-                                    InboxNotifier.requestRefresh(context)
-                                }
-                            },
-                            singleLine = true,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            suffix = { Text(stringResource(R.string.days_unit)) },
-                            modifier = Modifier.width(112.dp)
-                        )
-                    }
-                )
             }
 
             SettingsSection(title = stringResource(R.string.settings_section_general)) {
@@ -426,14 +384,6 @@ fun SettingsScreen(
                 )
                 RowDivider()
                 SettingsRow(
-                    icon = Icons.Filled.Public,
-                    title = stringResource(R.string.get_more_rules),
-                    subtitle = stringResource(R.string.get_more_rules_desc),
-                    onClick = { ExternalLinks.open(context, CommunityShare.REPO_URL) },
-                    trailing = { NavChevron() }
-                )
-                RowDivider()
-                SettingsRow(
                     icon = Icons.Filled.RestartAlt,
                     title = stringResource(R.string.reset_hit_counters),
                     subtitle = stringResource(R.string.reset_hit_counters_desc),
@@ -443,19 +393,12 @@ fun SettingsScreen(
             }
 
             SettingsSection(title = stringResource(R.string.settings_section_about)) {
-                SettingsRow(
-                    icon = Icons.Filled.Favorite,
-                    title = stringResource(R.string.support_this_app),
-                    subtitle = stringResource(R.string.support_this_app_desc),
-                    onClick = { ExternalLinks.open(context, "https://buymeacoffee.com/jainanuj") },
-                    trailing = { NavChevron() }
-                )
-                RowDivider()
+                // NotiFilter: no donation link (upstream's), issues go to the fork.
                 SettingsRow(
                     icon = Icons.Filled.BugReport,
                     title = stringResource(R.string.report_an_issue),
                     subtitle = stringResource(R.string.report_an_issue_desc),
-                    onClick = { ExternalLinks.open(context, "https://github.com/anujja/DoNotNotify/issues") },
+                    onClick = { ExternalLinks.open(context, "https://github.com/nickymcnickface/notifilter/issues") },
                     trailing = { NavChevron() }
                 )
                 RowDivider()

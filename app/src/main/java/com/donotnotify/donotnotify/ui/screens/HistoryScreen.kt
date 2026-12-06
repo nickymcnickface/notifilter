@@ -53,14 +53,14 @@ fun HistoryScreen(
     onDeleteNotification: (SimpleNotification) -> Unit,
     onStopMonitoring: (String, String) -> Unit,
     onResumeMonitoring: (String) -> Unit,
-    // NotiFilter: long-press a notification, or the app's group action, to send the app to the Inbox.
+    // NotiFilter: long-press a notification, or the app's group action, to hide the app (the
+    // caller asks which "Masquer" rule gets it). Apps a rule already hides by name aren't offered.
     onHideApp: ((packageName: String, appName: String) -> Unit)? = null,
     hiddenApps: Set<String> = emptySet(),
 ) {
     var expandedApps by remember { mutableStateOf(setOf<String>()) }
     var isUnmonitoredAppsExpanded by remember { mutableStateOf(false) }
     var showStopMonitoringDialog by remember { mutableStateOf<Pair<String, String>?>(null) }
-    var showHideAppDialog by remember { mutableStateOf<Pair<String, String>?>(null) }
     var searchQuery by remember { mutableStateOf("") }
 
     val filtered = remember(notifications, searchQuery) { filterNotifications(notifications, searchQuery) }
@@ -93,19 +93,6 @@ fun HistoryScreen(
                 showStopMonitoringDialog = null
             },
             onDismiss = { showStopMonitoringDialog = null }
-        )
-    }
-
-    showHideAppDialog?.let { (packageName, appName) ->
-        ConfirmationDialog(
-            title = stringResource(R.string.nf_hide_app_title, appName),
-            text = stringResource(R.string.nf_hide_app_confirm, appName),
-            confirmLabel = stringResource(R.string.nf_hide),
-            onConfirm = {
-                onHideApp?.invoke(packageName, appName)
-                showHideAppDialog = null
-            },
-            onDismiss = { showHideAppDialog = null }
         )
     }
 
@@ -151,7 +138,7 @@ fun HistoryScreen(
                 onLongClickNotification = if (onHideApp == null) null else { notification: SimpleNotification ->
                     val pkg = notification.packageName
                     if (pkg != null && pkg !in hiddenApps) {
-                        showHideAppDialog = pkg to (notification.appLabel ?: pkg)
+                        onHideApp(pkg, notification.appLabel ?: pkg)
                     }
                 },
                 groupAction = { group ->
@@ -168,7 +155,7 @@ fun HistoryScreen(
                         }
                         val pkg = group.packageName
                         if (onHideApp != null && pkg != null && pkg !in hiddenApps) {
-                            TextButton(onClick = { showHideAppDialog = pkg to group.appName }) {
+                            TextButton(onClick = { onHideApp(pkg, group.appName) }) {
                                 Text(stringResource(R.string.nf_hide_app_action, group.appName))
                             }
                         }

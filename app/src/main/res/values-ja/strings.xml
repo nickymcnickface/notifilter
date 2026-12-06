@@ -106,7 +106,7 @@
     <string name="choose_action">操作を選択</string>
     <string name="support_this_app">コーヒーをおごる</string>
     <string name="report_an_issue">問題を報告</string>
-    <string name="app_version">DoNotNotify v%s</string>
+    <string name="app_version">NotiFilter v%s</string>
     <string name="settings_section_general">一般</string>
     <string name="settings_section_rules">ルールとデータ</string>
     <string name="settings_section_about">サポートと情報</string>
@@ -127,7 +127,7 @@
     <string name="community_share_manual_desc">このルールは大きすぎるため Issue に自動入力できません。以下の JSON がクリップボードにコピーされるので、GitHub の Issue に貼り付けてください。</string>
     <string name="community_share_copy_open">コピーして GitHub を開く</string>
     <string name="reset_hit_counters_desc">すべてのルールのヒット数をゼロに戻します</string>
-    <string name="support_this_app_desc">DoNotNotify を無料・広告なしに保つためにご支援ください</string>
+    <string name="support_this_app_desc">NotiFilter を無料・広告なしに保つためにご支援ください</string>
     <string name="report_an_issue_desc">バグの報告や機能のリクエスト</string>
     <string name="about_desc">アプリのバージョン、ライセンスなど</string>
     <string name="status">ステータス</string>
@@ -203,44 +203,44 @@
     <string name="setup_done_check">完了</string>
     <string name="setup_step_indicator">ステップ %1$d / %2$d</string>
 
-    <string name="setup_welcome_title">DoNotNotifyを動かし続ける</string>
+    <string name="setup_welcome_title">NotiFilterを動かし続ける</string>
     <string name="setup_welcome_body">一部のAndroid端末はバッテリー節約のためバックグラウンドアプリを強制終了します — これにより通知のフィルタリングが知らないうちに停止してしまいます。次のステップでこのアプリが終了されないよう保護します。</string>
     <string name="setup_welcome_cta">はじめる</string>
 
     <string name="setup_listener_title">通知へのアクセスを許可</string>
-    <string name="setup_listener_body">DoNotNotifyはルールに従って通知をフィルタリング・ブロックするため、通知へのアクセス権が必要です。</string>
+    <string name="setup_listener_body">NotiFilterはルールに従って通知をフィルタリング・ブロックするため、通知へのアクセス権が必要です。</string>
     <string name="setup_listener_cta">設定を開く</string>
     <string name="setup_listener_granted">許可済み</string>
 
     <string name="setup_battery_title">バッテリー最適化を無効にする</string>
-    <string name="setup_battery_body">Androidはバッテリー節約のためアプリをスリープ状態にします（Doze）。DoNotNotifyがバックグラウンドでフィルタリングを続けられるよう、無制限での実行を許可してください。</string>
+    <string name="setup_battery_body">Androidはバッテリー節約のためアプリをスリープ状態にします（Doze）。NotiFilterがバックグラウンドでフィルタリングを続けられるよう、無制限での実行を許可してください。</string>
     <string name="setup_battery_cta">バッテリー使用を制限なしに許可</string>
     <string name="setup_battery_granted">許可済み</string>
 
     <string name="setup_oem_title">端末の自動起動を許可</string>
-    <string name="setup_oem_body_generic">お使いの端末メーカーは独自にバックグラウンドアプリを制限する仕組みを追加しています。下のボタンから該当する設定画面を開き、DoNotNotifyの自動起動／バックグラウンド動作を有効にしてください。</string>
-    <string name="setup_oem_body_xiaomi">Xiaomi / MIUIはバックグラウンドアプリを強制終了する傾向があります。下のボタンから自動起動の設定を開き、DoNotNotifyを有効にしてください。さらに「バッテリーとパフォーマンス → アプリのバッテリーセーバー → 制限なし」も確認してください。</string>
-    <string name="setup_oem_body_huawei">Huawei / Honorは「端末管理」でバックグラウンドアプリを制限します。下のボタンから「起動の管理」を開き、DoNotNotifyの自動起動を有効にしてください。</string>
-    <string name="setup_oem_body_oppo">OPPO / ColorOSはバックグラウンドアプリを制限します。下のボタンから「起動マネージャー」を開き、DoNotNotifyの自動起動を許可してください。</string>
-    <string name="setup_oem_body_oneplus">OnePlusは既定でバックグラウンド動作を制限します。下のボタンからDoNotNotifyのバックグラウンド起動を許可してください。</string>
-    <string name="setup_oem_body_vivo">Vivoはバックグラウンドアプリを制限します。下のボタンから「バックグラウンド起動の管理」を開き、DoNotNotifyを許可してください。</string>
-    <string name="setup_oem_body_samsung">SamsungのDevice CareはDoNotNotifyをスリープさせる場合があります。下のボタンからバッテリー設定を開き、DoNotNotifyを「制限なし」に設定してください（バッテリー → バックグラウンド使用の制限）。</string>
-    <string name="setup_oem_body_asus">ASUS Mobile Managerはバックグラウンドアプリを制限します。下のボタンから自動起動マネージャーを開き、DoNotNotifyを有効にしてください。</string>
+    <string name="setup_oem_body_generic">お使いの端末メーカーは独自にバックグラウンドアプリを制限する仕組みを追加しています。下のボタンから該当する設定画面を開き、NotiFilterの自動起動／バックグラウンド動作を有効にしてください。</string>
+    <string name="setup_oem_body_xiaomi">Xiaomi / MIUIはバックグラウンドアプリを強制終了する傾向があります。下のボタンから自動起動の設定を開き、NotiFilterを有効にしてください。さらに「バッテリーとパフォーマンス → アプリのバッテリーセーバー → 制限なし」も確認してください。</string>
+    <string name="setup_oem_body_huawei">Huawei / Honorは「端末管理」でバックグラウンドアプリを制限します。下のボタンから「起動の管理」を開き、NotiFilterの自動起動を有効にしてください。</string>
+    <string name="setup_oem_body_oppo">OPPO / ColorOSはバックグラウンドアプリを制限します。下のボタンから「起動マネージャー」を開き、NotiFilterの自動起動を許可してください。</string>
+    <string name="setup_oem_body_oneplus">OnePlusは既定でバックグラウンド動作を制限します。下のボタンからNotiFilterのバックグラウンド起動を許可してください。</string>
+    <string name="setup_oem_body_vivo">Vivoはバックグラウンドアプリを制限します。下のボタンから「バックグラウンド起動の管理」を開き、NotiFilterを許可してください。</string>
+    <string name="setup_oem_body_samsung">SamsungのDevice CareはNotiFilterをスリープさせる場合があります。下のボタンからバッテリー設定を開き、NotiFilterを「制限なし」に設定してください（バッテリー → バックグラウンド使用の制限）。</string>
+    <string name="setup_oem_body_asus">ASUS Mobile Managerはバックグラウンドアプリを制限します。下のボタンから自動起動マネージャーを開き、NotiFilterを有効にしてください。</string>
     <string name="setup_oem_body_letv">Letvはバックグラウンドアプリを制限します。下のボタンから自動起動の管理を開いてください。</string>
     <string name="setup_oem_body_meizu">Meizuはバックグラウンドアプリを制限します。下のボタンからセキュリティ設定を開いてください。</string>
-    <string name="setup_oem_body_nokia">NokiaはEvenwellの省電力レイヤーを使用しており、DoNotNotifyを終了させることがあります。下のボタンから保護対象リストに追加してください。</string>
+    <string name="setup_oem_body_nokia">NokiaはEvenwellの省電力レイヤーを使用しており、NotiFilterを終了させることがあります。下のボタンから保護対象リストに追加してください。</string>
     <string name="setup_oem_cta">設定を開く</string>
     <string name="setup_oem_done">設定しました</string>
-    <string name="setup_oem_failed">設定画面を開けませんでした。お使いの端末で自動起動またはバックグラウンド動作の設定を手動で見つけ、DoNotNotifyを許可してください。</string>
+    <string name="setup_oem_failed">設定画面を開けませんでした。お使いの端末で自動起動またはバックグラウンド動作の設定を手動で見つけ、NotiFilterを許可してください。</string>
 
     <string name="setup_done_title">準備完了</string>
-    <string name="setup_done_body">DoNotNotifyはバックグラウンドで動作し、通知をフィルタリングします。動作状況を定期的に確認します — 端末がアプリを終了させた場合は、修正のための通知が届きます。</string>
+    <string name="setup_done_body">NotiFilterはバックグラウンドで動作し、通知をフィルタリングします。動作状況を定期的に確認します — 端末がアプリを終了させた場合は、修正のための通知が届きます。</string>
 
     <!-- Health check notification -->
     <string name="health_channel_name">サービスの状態</string>
-    <string name="health_channel_description">DoNotNotifyが動作していないときに通知します。</string>
-    <string name="health_notification_title">DoNotNotifyが動作していません</string>
-    <string name="health_notification_body">端末がDoNotNotifyを終了しました。タップして再度有効にし、省電力設定を確認してください。</string>
+    <string name="health_channel_description">NotiFilterが動作していないときに通知します。</string>
+    <string name="health_notification_title">NotiFilterが動作していません</string>
+    <string name="health_notification_body">端末がNotiFilterを終了しました。タップして再度有効にし、省電力設定を確認してください。</string>
 
     <!-- Main screen -->
     <string name="toast_rule_added">ルールを追加しました</string>
@@ -273,7 +273,7 @@
     <string name="rule_wizard_step_app_title">アプリを選択</string>
     <string name="rule_wizard_step_app_body">どのアプリの通知にこのルールを適用しますか? このリストには、この端末で通知を送信したことのあるアプリと、認識済みのインストール済みアプリが表示されます。</string>
     <string name="rule_wizard_missing_app_title">アプリが見つかりませんか?</string>
-    <string name="rule_wizard_missing_app_desc">DoNotNotify に表示されるのは、インストール後に通知を送信したアプリのみです。\n\n目的のアプリがこのリストにない場合は、そのアプリから通知が届くのを待ってから、もう一度ルールを作成してください。</string>
+    <string name="rule_wizard_missing_app_desc">NotiFilter に表示されるのは、インストール後に通知を送信したアプリのみです。\n\n目的のアプリがこのリストにない場合は、そのアプリから通知が届くのを待ってから、もう一度ルールを作成してください。</string>
     <string name="rule_wizard_app_not_listed">アプリが見つかりませんか?</string>
     <string name="rule_wizard_enter_package">パッケージ名を入力</string>
     <string name="rule_wizard_package_label">パッケージ名</string>
@@ -312,10 +312,10 @@
     <string name="rule_wizard_create">ルールを作成</string>
     <string name="stack_summary_count">%d件の通知</string>
     <string name="stack_overflow_more">他%d件</string>
-    <string name="stack_warning_notifications_disabled">まとめ機能は無効です — DoNotNotify の通知がオフになっています。タップして有効にしてください。</string>
+    <string name="stack_warning_notifications_disabled">まとめ機能は無効です — NotiFilter の通知がオフになっています。タップして有効にしてください。</string>
     <string name="stack_warning_channel_disabled">まとめ機能は無効です — まとめた通知チャンネルが無効になっています。タップして有効にしてください。</string>
-    <string name="setup_post_notif_title">DoNotNotify に通知の送信を許可</string>
-    <string name="setup_post_notif_body">まとめルールは、グループ化した通知を DoNotNotify から再送信します。Android 13 以降では、このアプリに通知の送信を許可する必要があります。許可しない場合、まとめ機能は動作しません。</string>
+    <string name="setup_post_notif_title">NotiFilter に通知の送信を許可</string>
+    <string name="setup_post_notif_body">まとめルールは、グループ化した通知を NotiFilter から再送信します。Android 13 以降では、このアプリに通知の送信を許可する必要があります。許可しない場合、まとめ機能は動作しません。</string>
     <string name="setup_post_notif_cta">通知を許可</string>
     <string name="setup_post_notif_granted">許可済み</string>
     <string name="rules_file_too_large">ルールファイルが大きすぎます。</string>

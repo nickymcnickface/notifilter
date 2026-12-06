@@ -1,131 +1,100 @@
 package com.donotnotify.donotnotify.ui.screens
 
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.automirrored.outlined.Rule
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import android.content.Intent
-import android.os.Build
-import android.provider.Settings
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
-import android.widget.Toast
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.ui.text.font.FontFamily
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.donotnotify.donotnotify.BlockerRule
+import com.donotnotify.donotnotify.HideMode
+import com.donotnotify.donotnotify.HideRule
 import com.donotnotify.donotnotify.MatchType
-import com.donotnotify.donotnotify.CommunityShare
-import com.donotnotify.donotnotify.ExternalLinks
-import com.donotnotify.donotnotify.PrebuiltRuleReconciler
-import com.donotnotify.donotnotify.PrebuiltRulesRepository
 import com.donotnotify.donotnotify.R
+import com.donotnotify.donotnotify.isAllApps
 import com.donotnotify.donotnotify.RuleType
 import com.donotnotify.donotnotify.StackChannels
 import com.donotnotify.donotnotify.StackedNotificationManager
 import com.donotnotify.donotnotify.ui.components.EmptyState
 import com.donotnotify.donotnotify.ui.components.RuleOptionIcons
 import com.donotnotify.donotnotify.ui.components.appLabel
+import com.donotnotify.donotnotify.ui.components.appsSummary
 import com.donotnotify.donotnotify.ui.components.icon
 import com.donotnotify.donotnotify.ui.components.label
+import com.donotnotify.donotnotify.ui.components.rememberAppLabels
 import com.donotnotify.donotnotify.ui.components.throttleSummary
 
+/**
+ * NotiFilter (G4, G8): the Rules tab. The master switch pauses all hiding; "Masquer" lists the
+ * hide rules (NotiFilter's, plus upstream denylist rules, which also send to the Inbox); the
+ * collapsible "Avancé" section holds upstream's content rules (allowlist, stack, throttle), the
+ * upstream rule wizard and the prebuilt rules.
+ */
 @Composable
 fun RulesScreen(
+    hideRules: List<HideRule>,
     rules: List<BlockerRule>,
-    onRuleClick: (BlockerRule) -> Unit,
-    onCreateRuleClick: () -> Unit,
-    onBrowsePrebuiltRulesClick: () -> Unit,
     paused: Boolean,
-    onPausedChange: (Boolean) -> Unit
+    onPausedChange: (Boolean) -> Unit,
+    onHideRuleClick: (HideRule) -> Unit,
+    onHideRuleEnabledChange: (HideRule, Boolean) -> Unit,
+    onCreateHideRuleClick: () -> Unit,
+    onRuleClick: (BlockerRule) -> Unit,
+    onCreateAdvancedRuleClick: () -> Unit,
+    onBrowsePrebuiltRulesClick: () -> Unit,
 ) {
-    // Group rules by packageName; apps with multiple rules get a section header. All-apps rules
-    // (no package) form one group, listed first since they act on every app below.
-    val grouped = rules.groupBy { it.packageName?.takeIf { p -> p.isNotBlank() } ?: "" }
-        .entries.sortedBy { it.key.isNotEmpty() }
-
-    val context = LocalContext.current
-    val nudgePrefs = remember { context.getSharedPreferences("settings", Context.MODE_PRIVATE) }
-    var nudgeDismissed by remember {
-        mutableStateOf(
-            nudgePrefs.getStringSet(CommunityShare.PREF_NUDGE_DISMISSED, emptySet()).orEmpty().toSet()
-        )
-    }
-    fun dismissNudge(ruleId: String) {
-        // Prune ids of since-deleted rules so the persisted set stays bounded by the rule list.
-        val liveIds = rules.mapTo(HashSet()) { it.id }
-        nudgeDismissed = (nudgeDismissed intersect liveIds) + ruleId
-        nudgePrefs.edit().putStringSet(CommunityShare.PREF_NUDGE_DISMISSED, nudgeDismissed).apply()
-    }
-    // Prebuilt rules are already community-shared; their cards never nudge. Null until loaded.
-    // The repository degrades load failures to an empty list; the catalog is never genuinely
-    // empty, so treat empty as "unknown" and keep every nudge suppressed rather than nudging
-    // prebuilt rules we failed to recognize.
-    var prebuiltSignatures by remember { mutableStateOf<Set<CommunityShare.NudgeSignature>?>(null) }
-    LaunchedEffect(Unit) {
-        prebuiltSignatures = PrebuiltRulesRepository(context).getPrebuiltRules()
-            .takeIf { it.isNotEmpty() }
-            ?.map { CommunityShare.signatureOf(it) }
-            ?.toSet()
-    }
-    // Share flow: nudge → in-app preview of the exact payload → browser only on confirm.
-    var shareDialogRule by remember { mutableStateOf<BlockerRule?>(null) }
-    shareDialogRule?.let { rule ->
-        CommunitySharePreviewDialog(
-            rule = rule,
-            onConfirmed = {
-                dismissNudge(rule.id)
-                shareDialogRule = null
-            },
-            onDismiss = { shareDialogRule = null }
-        )
-    }
+    // All-apps rules first: they act on every app below.
+    val denylistRules = rules.filter { it.ruleType == RuleType.DENYLIST }.sortedBy { !it.isAllApps }
+    val advancedRules = rules.filter { it.ruleType != RuleType.DENYLIST }.sortedBy { !it.isAllApps }
+    var advancedExpanded by rememberSaveable { mutableStateOf(false) }
+    val labels = rememberAppLabels(hideRules.flatMap { it.packages })
 
     LazyColumn(
         modifier = Modifier
@@ -133,190 +102,209 @@ fun RulesScreen(
             .padding(horizontal = 16.dp),
         contentPadding = WindowInsets.navigationBars.asPaddingValues()
     ) {
-        if (rules.isEmpty()) {
-            item {
+        item(key = "master") {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 16.dp, bottom = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.rules_master_switch_label),
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium
+                )
+                Spacer(modifier = Modifier.weight(1f))
+                Switch(
+                    checked = !paused,
+                    onCheckedChange = { onPausedChange(!it) }
+                )
+            }
+            HorizontalDivider()
+            Text(
+                text = stringResource(R.string.rules_auto_block_desc),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 12.dp)
+            )
+        }
+
+        item(key = "hide_header") { SectionHeader(stringResource(R.string.nf_rules_section_hide)) }
+
+        if (hideRules.isEmpty() && denylistRules.isEmpty()) {
+            item(key = "empty") {
                 EmptyState(
-                    icon = Icons.AutoMirrored.Outlined.Rule,
+                    icon = Icons.Outlined.VisibilityOff,
                     title = stringResource(R.string.no_rules_created),
                     description = stringResource(R.string.no_rules_created_desc),
-                    actionLabel = stringResource(R.string.browse_prebuilt_rules),
-                    onAction = onBrowsePrebuiltRulesClick
                 )
             }
-        } else {
-            item {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 16.dp, bottom = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = stringResource(R.string.rules_master_switch_label),
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Medium
-                    )
-                    Spacer(modifier = Modifier.weight(1f))
-                    Switch(
-                        checked = !paused,
-                        onCheckedChange = { onPausedChange(!it) }
-                    )
-                }
-                HorizontalDivider()
+        }
+        items(hideRules, key = { "hide_${it.id}" }) { rule ->
+            HideRuleCard(
+                rule = rule,
+                labels = labels,
+                dimmed = paused,
+                onClick = { onHideRuleClick(rule) },
+                onEnabledChange = { onHideRuleEnabledChange(rule, it) },
+            )
+        }
+        items(denylistRules, key = { "rule_${it.id}" }) { rule ->
+            RuleCard(rule = rule, showAppName = true, dimmed = paused, onClick = { onRuleClick(rule) })
+        }
+        item(key = "new_rule") {
+            Button(
+                onClick = onCreateHideRuleClick,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 12.dp)
+            ) {
+                Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                Text(stringResource(R.string.add_new_rule), modifier = Modifier.padding(start = 8.dp))
+            }
+        }
+
+        item(key = "advanced_header") {
+            HorizontalDivider(modifier = Modifier.padding(top = 20.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { advancedExpanded = !advancedExpanded }
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Text(
-                    text = stringResource(R.string.rules_auto_block_desc),
-                    style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 12.dp)
+                    text = if (advancedRules.isEmpty()) {
+                        stringResource(R.string.nf_rules_section_advanced)
+                    } else {
+                        stringResource(R.string.nf_rules_section_advanced_count, advancedRules.size)
+                    },
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
                 )
-            }
-            grouped.forEach { (_, appRules) ->
-                if (appRules.size == 1) {
-                    // Single rule — show as flat card (unchanged)
-                    item(key = "rule_${appRules[0].id}") {
-                        RuleCard(
-                            rule = appRules[0],
-                            showAppName = true,
-                            dimmed = paused,
-                            showCommunityNudge = CommunityShare.isNudgeEligible(appRules[0], nudgeDismissed, prebuiltSignatures),
-                            onShareToCommunity = { shareDialogRule = appRules[0] },
-                            onDismissNudge = { dismissNudge(appRules[0].id) },
-                            onClick = { onRuleClick(appRules[0]) }
-                        )
-                    }
-                } else {
-                    // Multiple rules — show a section header then indented rule cards
-                    item(key = "header_${appRules[0].packageName ?: "all_apps"}") {
-                        Text(
-                            text = "${appRules[0].appLabel()} (${appRules.size})",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = 12.dp, bottom = 4.dp)
-                        )
-                        HorizontalDivider()
-                    }
-                    itemsIndexed(
-                        appRules,
-                        // Key on the stable id: an index-based key shifts on delete/reorder and
-                        // would strand each row's remembered channel-warning state on a sibling.
-                        key = { _, rule -> "rule_${rule.id}" }
-                    ) { _, rule ->
-                        RuleCard(
-                            rule = rule,
-                            showAppName = false,
-                            dimmed = paused,
-                            modifier = Modifier.padding(start = 8.dp),
-                            showCommunityNudge = CommunityShare.isNudgeEligible(rule, nudgeDismissed, prebuiltSignatures),
-                            onShareToCommunity = { shareDialogRule = rule },
-                            onDismissNudge = { dismissNudge(rule.id) },
-                            onClick = { onRuleClick(rule) }
-                        )
-                    }
+                IconButton(onClick = { advancedExpanded = !advancedExpanded }) {
+                    Icon(
+                        imageVector = if (advancedExpanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                        contentDescription = stringResource(if (advancedExpanded) R.string.collapse else R.string.expand)
+                    )
                 }
             }
         }
-        item {
-            Button(
-                onClick = onCreateRuleClick,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 16.dp)
-            ) {
-                Text(stringResource(R.string.add_new_rule))
+        if (advancedExpanded) {
+            item(key = "advanced_desc") {
+                Text(
+                    text = stringResource(R.string.nf_rules_advanced_desc),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
             }
-            Button(
-                onClick = onBrowsePrebuiltRulesClick,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp, bottom = 16.dp)
-            ) {
-                Text(stringResource(R.string.browse_prebuilt_rules))
+            items(advancedRules, key = { "rule_${it.id}" }) { rule ->
+                RuleCard(rule = rule, showAppName = true, dimmed = paused, onClick = { onRuleClick(rule) })
             }
+            item(key = "advanced_actions") {
+                OutlinedButton(
+                    onClick = onCreateAdvancedRuleClick,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp)
+                ) {
+                    Text(stringResource(R.string.nf_rules_new_advanced))
+                }
+                OutlinedButton(
+                    onClick = onBrowsePrebuiltRulesClick,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp, bottom = 16.dp)
+                ) {
+                    Text(stringResource(R.string.browse_prebuilt_rules))
+                }
+            }
+        } else {
+            item(key = "advanced_spacer") { Spacer(Modifier.height(16.dp)) }
         }
     }
 }
 
-/** Cap on the JSON characters rendered in the preview — display only, copy/share always carry it all. */
-private const val SHARE_PREVIEW_MAX_CHARS = 4000
-
-/**
- * In-app review step before anything reaches the network: shows the JSON that will be
- * prefilled into the rules repo's share form on GitHub. The browser is opened only from
- * here, and the nudge is marked handled only when the handoff succeeds. Rules too large to
- * prefill (payload.prefilled == false) switch to a copy-and-paste flow: the confirm button
- * first puts the JSON on the clipboard, then opens the form without it.
- */
 @Composable
-private fun CommunitySharePreviewDialog(
-    rule: BlockerRule,
-    onConfirmed: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    val context = LocalContext.current
-    val payload = remember(rule.id) {
-        CommunityShare.sharePayload(rule, PrebuiltRuleReconciler.currentLocaleTag(context))
-    }
-    fun copyJson() {
-        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        clipboard.setPrimaryClip(ClipData.newPlainText("DoNotNotify rule", payload.json))
-        // Android 13+ shows its own clipboard confirmation overlay.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            Toast.makeText(context, R.string.toast_copied_to_clipboard, Toast.LENGTH_SHORT).show()
-        }
-    }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.community_share_preview_title)) },
-        text = {
-            Column {
-                Text(
-                    text = stringResource(
-                        if (payload.prefilled) R.string.community_share_preview_desc
-                        else R.string.community_share_manual_desc
-                    ),
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-                Text(
-                    text = if (payload.json.length > SHARE_PREVIEW_MAX_CHARS) {
-                        payload.json.take(SHARE_PREVIEW_MAX_CHARS) + "…"
-                    } else {
-                        payload.json
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    fontFamily = FontFamily.Monospace,
-                    modifier = Modifier
-                        .heightIn(max = 200.dp)
-                        .verticalScroll(rememberScrollState())
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = {
-                if (!payload.prefilled) copyJson()
-                if (ExternalLinks.open(context, payload.url)) {
-                    onConfirmed()
-                }
-            }) {
-                Text(
-                    stringResource(
-                        if (payload.prefilled) R.string.community_share_open
-                        else R.string.community_share_copy_open
-                    )
-                )
-            }
-        },
-        dismissButton = {
-            Row {
-                TextButton(onClick = { copyJson() }) { Text(stringResource(R.string.copy_json)) }
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
-            }
-        }
+private fun SectionHeader(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 4.dp, bottom = 4.dp)
     )
+}
+
+/** NotiFilter: a "Masquer" rule — its name, what it hides, its apps and words, and a switch. */
+@Composable
+private fun HideRuleCard(
+    rule: HideRule,
+    labels: Map<String, String>,
+    dimmed: Boolean,
+    onClick: () -> Unit,
+    onEnabledChange: (Boolean) -> Unit,
+) {
+    ElevatedCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp)
+            .alpha(if (rule.isEnabled && !dimmed) 1f else 0.5f)
+            .clickable { onClick() }
+    ) {
+        Row(
+            modifier = Modifier.padding(start = 16.dp, end = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(vertical = 12.dp)
+            ) {
+                Text(
+                    text = rule.name.ifBlank { appsSummary(rule.packages, labels) },
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textDecoration = if (rule.isEnabled) null else TextDecoration.LineThrough
+                )
+                val scope = if (rule.isAllApps) {
+                    stringResource(R.string.nf_all_apps)
+                } else {
+                    pluralStringResource(R.plurals.nf_apps_count, rule.packages.size, rule.packages.size)
+                }
+                val what = stringResource(if (rule.mode == HideMode.ALL) R.string.nf_mode_all else R.string.nf_mode_groups_only)
+                Text(
+                    text = stringResource(R.string.nf_rule_card_kind, scope, what),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                if (!rule.isAllApps) {
+                    Text(
+                        text = appsSummary(rule.packages, labels),
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+                if (rule.keywords.isNotEmpty()) {
+                    Text(
+                        text = stringResource(R.string.nf_rule_card_words, rule.keywords.joinToString(", ")),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+            Switch(checked = rule.isEnabled, onCheckedChange = onEnabledChange)
+        }
+    }
 }
 
 @Composable
@@ -325,9 +313,6 @@ private fun RuleCard(
     showAppName: Boolean,
     dimmed: Boolean = false,
     modifier: Modifier = Modifier,
-    showCommunityNudge: Boolean = false,
-    onShareToCommunity: () -> Unit = {},
-    onDismissNudge: () -> Unit = {},
     onClick: () -> Unit
 ) {
     ElevatedCard(
@@ -346,6 +331,17 @@ private fun RuleCard(
                     .weight(1f)
                     .padding(vertical = 12.dp)
             ) {
+                // NotiFilter: says which kind of rule this is; content rules other than
+                // denylist live under "Avancé".
+                Text(
+                    text = if (rule.ruleType == RuleType.DENYLIST) {
+                        rule.ruleType.label()
+                    } else {
+                        stringResource(R.string.nf_rule_card_advanced, rule.ruleType.label())
+                    },
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
                 if (showAppName) {
                     Text(
                         text = rule.appLabel(),
@@ -440,29 +436,6 @@ private fun RuleCard(
                         text = stringResource(R.string.no_hits),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-        }
-        if (showCommunityNudge) {
-            HorizontalDivider()
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(start = 16.dp, end = 4.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.community_nudge_text, rule.hitCount),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f)
-                )
-                TextButton(onClick = onShareToCommunity) {
-                    Text(stringResource(R.string.community_nudge_share))
-                }
-                IconButton(onClick = onDismissNudge) {
-                    Icon(
-                        imageVector = Icons.Filled.Close,
-                        contentDescription = stringResource(R.string.close)
                     )
                 }
             }

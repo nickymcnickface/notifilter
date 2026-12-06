@@ -106,7 +106,7 @@
     <string name="choose_action">Wybierz akcję</string>
     <string name="support_this_app">Postaw mi kawę</string>
     <string name="report_an_issue">Zgłoś problem</string>
-    <string name="app_version">DoNotNotify v%s</string>
+    <string name="app_version">NotiFilter v%s</string>
     <string name="settings_section_general">Ogólne</string>
     <string name="settings_section_rules">Reguły i dane</string>
     <string name="settings_section_about">Wsparcie i informacje</string>
@@ -127,7 +127,7 @@
     <string name="community_share_manual_desc">Ta reguła jest zbyt duża, aby wstępnie wypełnić zgłoszenie. Poniższy JSON zostanie skopiowany do schowka — wklej go do zgłoszenia na GitHubie.</string>
     <string name="community_share_copy_open">Skopiuj i otwórz GitHub</string>
     <string name="reset_hit_counters_desc">Wyzeruj licznik trafień wszystkich reguł</string>
-    <string name="support_this_app_desc">Pomóż utrzymać DoNotNotify darmowym i bez reklam</string>
+    <string name="support_this_app_desc">Pomóż utrzymać NotiFilter darmowym i bez reklam</string>
     <string name="report_an_issue_desc">Zgłoś błąd lub zaproponuj funkcję</string>
     <string name="about_desc">Wersja aplikacji, licencje i więcej</string>
     <string name="status">Status</string>
@@ -203,44 +203,44 @@
     <string name="setup_done_check">Gotowe</string>
     <string name="setup_step_indicator">Krok %1$d z %2$d</string>
 
-    <string name="setup_welcome_title">Utrzymaj DoNotNotify przy życiu</string>
+    <string name="setup_welcome_title">Utrzymaj NotiFilter przy życiu</string>
     <string name="setup_welcome_body">Niektóre telefony z Androidem agresywnie zamykają aplikacje działające w tle, aby oszczędzać baterię — co po cichu wyłącza filtrowanie powiadomień. Kolejne kroki chronią tę aplikację przed zamknięciem.</string>
     <string name="setup_welcome_cta">Rozpocznij</string>
 
     <string name="setup_listener_title">Przyznaj dostęp do powiadomień</string>
-    <string name="setup_listener_body">DoNotNotify potrzebuje dostępu do Twoich powiadomień, aby filtrować je i blokować zgodnie z Twoimi regułami.</string>
+    <string name="setup_listener_body">NotiFilter potrzebuje dostępu do Twoich powiadomień, aby filtrować je i blokować zgodnie z Twoimi regułami.</string>
     <string name="setup_listener_cta">Otwórz ustawienia</string>
     <string name="setup_listener_granted">Przyznano</string>
 
     <string name="setup_battery_title">Wyłącz optymalizację baterii</string>
-    <string name="setup_battery_body">Android usypia aplikacje, aby oszczędzać baterię (Doze). Aby DoNotNotify nadal filtrował w tle, zezwól mu na nieograniczone działanie.</string>
+    <string name="setup_battery_body">Android usypia aplikacje, aby oszczędzać baterię (Doze). Aby NotiFilter nadal filtrował w tle, zezwól mu na nieograniczone działanie.</string>
     <string name="setup_battery_cta">Zezwól na nieograniczone użycie baterii</string>
     <string name="setup_battery_granted">Dozwolone</string>
 
     <string name="setup_oem_title">Zezwól na autostart na swoim telefonie</string>
-    <string name="setup_oem_body_generic">Producent Twojego telefonu dodaje dodatkową warstwę ograniczeń dla aplikacji w tle. Naciśnij poniżej, aby otworzyć odpowiedni ekran ustawień i włączyć autostart / aktywność w tle dla DoNotNotify.</string>
-    <string name="setup_oem_body_xiaomi">Xiaomi / MIUI agresywnie zamyka aplikacje w tle. Naciśnij poniżej, aby otworzyć ustawienia Autostartu i włączyć DoNotNotify. Sprawdź też Bateria i wydajność → oszczędzanie baterii aplikacji → Bez ograniczeń.</string>
-    <string name="setup_oem_body_huawei">Huawei / Honor ogranicza aplikacje w tle przez Menedżer telefonu. Naciśnij poniżej, aby otworzyć Zarządzanie uruchamianiem, i włącz automatyczne uruchamianie dla DoNotNotify.</string>
-    <string name="setup_oem_body_oppo">OPPO / ColorOS ogranicza aplikacje w tle. Naciśnij poniżej, aby otworzyć Menedżer uruchamiania i pozwolić DoNotNotify na automatyczne uruchamianie.</string>
-    <string name="setup_oem_body_oneplus">OnePlus domyślnie ogranicza aktywność w tle. Naciśnij poniżej, aby pozwolić DoNotNotify uruchamiać się w tle.</string>
-    <string name="setup_oem_body_vivo">Vivo ogranicza aplikacje w tle. Naciśnij poniżej, aby otworzyć Zarządzanie uruchamianiem w tle i zezwolić DoNotNotify.</string>
-    <string name="setup_oem_body_samsung">Samsung Device Care może usypiać DoNotNotify. Naciśnij poniżej, aby otworzyć ustawienia baterii i oznaczyć DoNotNotify jako Bez ograniczeń (Bateria → Ograniczenia użycia w tle).</string>
-    <string name="setup_oem_body_asus">ASUS Mobile Manager ogranicza aplikacje w tle. Naciśnij poniżej, aby otworzyć menedżer autostartu i włączyć DoNotNotify.</string>
+    <string name="setup_oem_body_generic">Producent Twojego telefonu dodaje dodatkową warstwę ograniczeń dla aplikacji w tle. Naciśnij poniżej, aby otworzyć odpowiedni ekran ustawień i włączyć autostart / aktywność w tle dla NotiFilter.</string>
+    <string name="setup_oem_body_xiaomi">Xiaomi / MIUI agresywnie zamyka aplikacje w tle. Naciśnij poniżej, aby otworzyć ustawienia Autostartu i włączyć NotiFilter. Sprawdź też Bateria i wydajność → oszczędzanie baterii aplikacji → Bez ograniczeń.</string>
+    <string name="setup_oem_body_huawei">Huawei / Honor ogranicza aplikacje w tle przez Menedżer telefonu. Naciśnij poniżej, aby otworzyć Zarządzanie uruchamianiem, i włącz automatyczne uruchamianie dla NotiFilter.</string>
+    <string name="setup_oem_body_oppo">OPPO / ColorOS ogranicza aplikacje w tle. Naciśnij poniżej, aby otworzyć Menedżer uruchamiania i pozwolić NotiFilter na automatyczne uruchamianie.</string>
+    <string name="setup_oem_body_oneplus">OnePlus domyślnie ogranicza aktywność w tle. Naciśnij poniżej, aby pozwolić NotiFilter uruchamiać się w tle.</string>
+    <string name="setup_oem_body_vivo">Vivo ogranicza aplikacje w tle. Naciśnij poniżej, aby otworzyć Zarządzanie uruchamianiem w tle i zezwolić NotiFilter.</string>
+    <string name="setup_oem_body_samsung">Samsung Device Care może usypiać NotiFilter. Naciśnij poniżej, aby otworzyć ustawienia baterii i oznaczyć NotiFilter jako Bez ograniczeń (Bateria → Ograniczenia użycia w tle).</string>
+    <string name="setup_oem_body_asus">ASUS Mobile Manager ogranicza aplikacje w tle. Naciśnij poniżej, aby otworzyć menedżer autostartu i włączyć NotiFilter.</string>
     <string name="setup_oem_body_letv">Letv ogranicza aplikacje w tle. Naciśnij poniżej, aby otworzyć Zarządzanie autostartem.</string>
     <string name="setup_oem_body_meizu">Meizu ogranicza aplikacje w tle. Naciśnij poniżej, aby otworzyć ustawienia Bezpieczeństwa.</string>
-    <string name="setup_oem_body_nokia">Nokia używa warstwy oszczędzania energii Evenwell, która może zamknąć DoNotNotify. Naciśnij poniżej, aby dodać go do listy chronionej.</string>
+    <string name="setup_oem_body_nokia">Nokia używa warstwy oszczędzania energii Evenwell, która może zamknąć NotiFilter. Naciśnij poniżej, aby dodać go do listy chronionej.</string>
     <string name="setup_oem_cta">Otwórz ustawienia</string>
     <string name="setup_oem_done">Zrobione</string>
-    <string name="setup_oem_failed">Nie udało się otworzyć ekranu ustawień. Znajdź ręcznie ustawienia autostartu lub aktywności w tle na swoim telefonie i zezwól DoNotNotify.</string>
+    <string name="setup_oem_failed">Nie udało się otworzyć ekranu ustawień. Znajdź ręcznie ustawienia autostartu lub aktywności w tle na swoim telefonie i zezwól NotiFilter.</string>
 
     <string name="setup_done_title">Gotowe</string>
-    <string name="setup_done_body">DoNotNotify będzie działać w tle i filtrować powiadomienia. Będziemy okresowo sprawdzać, czy wszystko działa — jeśli Twój telefon zamknie aplikację, otrzymasz powiadomienie, aby to naprawić.</string>
+    <string name="setup_done_body">NotiFilter będzie działać w tle i filtrować powiadomienia. Będziemy okresowo sprawdzać, czy wszystko działa — jeśli Twój telefon zamknie aplikację, otrzymasz powiadomienie, aby to naprawić.</string>
 
     <!-- Health check notification -->
     <string name="health_channel_name">Stan usługi</string>
-    <string name="health_channel_description">Powiadamia, gdy DoNotNotify nie działa.</string>
-    <string name="health_notification_title">DoNotNotify nie działa</string>
-    <string name="health_notification_body">Twój telefon zamknął DoNotNotify. Naciśnij, aby ponownie włączyć i sprawdzić ustawienia oszczędzania energii.</string>
+    <string name="health_channel_description">Powiadamia, gdy NotiFilter nie działa.</string>
+    <string name="health_notification_title">NotiFilter nie działa</string>
+    <string name="health_notification_body">Twój telefon zamknął NotiFilter. Naciśnij, aby ponownie włączyć i sprawdzić ustawienia oszczędzania energii.</string>
 
     <!-- Main screen -->
     <string name="toast_rule_added">Reguła dodana</string>
@@ -273,7 +273,7 @@
     <string name="rule_wizard_step_app_title">Wybierz aplikację</string>
     <string name="rule_wizard_step_app_body">Do powiadomień której aplikacji ma być stosowana ta reguła? Ta lista zawiera aplikacje, które wysłały powiadomienia na tym urządzeniu, oraz rozpoznane zainstalowane aplikacje.</string>
     <string name="rule_wizard_missing_app_title">Nie widzisz swojej aplikacji?</string>
-    <string name="rule_wizard_missing_app_desc">DoNotNotify może wyświetlić tylko aplikacje, które wysłały powiadomienie od czasu jego instalacji.\n\nJeśli szukanej aplikacji nie ma na tej liście, poczekaj, aż wyśle ona powiadomienie, a potem wróć i utwórz regułę.</string>
+    <string name="rule_wizard_missing_app_desc">NotiFilter może wyświetlić tylko aplikacje, które wysłały powiadomienie od czasu jego instalacji.\n\nJeśli szukanej aplikacji nie ma na tej liście, poczekaj, aż wyśle ona powiadomienie, a potem wróć i utwórz regułę.</string>
     <string name="rule_wizard_app_not_listed">Nie ma aplikacji na liście?</string>
     <string name="rule_wizard_enter_package">Wpisz nazwę jej pakietu</string>
     <string name="rule_wizard_package_label">Nazwa pakietu</string>
@@ -312,10 +312,10 @@
     <string name="rule_wizard_create">Utwórz regułę</string>
     <string name="stack_summary_count">Powiadomienia: %d</string>
     <string name="stack_overflow_more">+%d więcej</string>
-    <string name="stack_warning_notifications_disabled">Grupowanie nieaktywne — powiadomienia dla DoNotNotify są wyłączone. Dotknij, aby włączyć.</string>
+    <string name="stack_warning_notifications_disabled">Grupowanie nieaktywne — powiadomienia dla NotiFilter są wyłączone. Dotknij, aby włączyć.</string>
     <string name="stack_warning_channel_disabled">Grupowanie nieaktywne — kanał zgrupowanych powiadomień jest wyłączony. Dotknij, aby włączyć.</string>
-    <string name="setup_post_notif_title">Zezwól DoNotNotify na wysyłanie powiadomień</string>
-    <string name="setup_post_notif_body">Reguły grupowania ponownie publikują zgrupowane powiadomienia w DoNotNotify. Android 13+ wymaga zezwolenia tej aplikacji na wysyłanie powiadomień — w przeciwnym razie grupowanie będzie nieaktywne.</string>
+    <string name="setup_post_notif_title">Zezwól NotiFilter na wysyłanie powiadomień</string>
+    <string name="setup_post_notif_body">Reguły grupowania ponownie publikują zgrupowane powiadomienia w NotiFilter. Android 13+ wymaga zezwolenia tej aplikacji na wysyłanie powiadomień — w przeciwnym razie grupowanie będzie nieaktywne.</string>
     <string name="setup_post_notif_cta">Zezwól na powiadomienia</string>
     <string name="setup_post_notif_granted">Zezwolono</string>
     <string name="rules_file_too_large">Plik reguł jest za duży.</string>

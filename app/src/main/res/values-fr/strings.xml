@@ -47,7 +47,7 @@
     <string name="stop_monitoring_confirm">Êtes-vous sûr de vouloir arrêter la surveillance de %s ? Vous pouvez reprendre la surveillance depuis la section Applications non surveillées.</string>
     <string name="stop_monitoring_app">Arrêter la surveillance de %s</string>
     <string name="unmonitored_apps">Applications non surveillées (%d)</string>
-    <string name="ongoing_notification_cannot_block">C\'était une notification persistante. Il peut être impossible de la bloquer.</string>
+    <string name="ongoing_notification_cannot_block">C\'était une notification persistante. Il peut être impossible de la masquer.</string>
     <string name="collapse">Réduire</string>
     <string name="expand">Développer</string>
 
@@ -57,17 +57,17 @@
     <string name="ongoing_notification">Notification persistante</string>
 
     <!-- Rules screen -->
-    <string name="no_rules_created">Aucune règle créée</string>
-    <string name="no_rules_created_desc">Créez des règles pour bloquer automatiquement les notifications indésirables. Appuyez sur une notification dans l\'onglet Historique pour créer une règle, ou parcourez les règles prédéfinies.</string>
-    <string name="rules_auto_block_desc">Les notifications correspondant aux règles ci-dessous sont traitées automatiquement selon chaque règle.</string>
-    <string name="rules_master_switch_label">Règles actives</string>
+    <string name="no_rules_created">Aucune règle</string>
+    <string name="no_rules_created_desc">Crée une règle pour envoyer les notifications de tes applis dans l’Inbox au lieu du volet. Tu peux aussi faire un appui long sur une notification dans l’Historique.</string>
+    <string name="rules_auto_block_desc">Les notifications masquées par les règles ci-dessous attendent dans l’Inbox. Désactive pour tout afficher à nouveau.</string>
+    <string name="rules_master_switch_label">Masquage actif</string>
     <string name="more_options">Plus d\'options</string>
     <string name="rule_card_title_contains">Le titre contient \"%1$s\"</string>
     <string name="rule_card_title_regex">Le titre correspond à %1$s</string>
     <string name="rule_card_text_contains">Le texte contient \"%1$s\"</string>
     <string name="rule_card_text_regex">Le texte correspond à %1$s</string>
     <string name="rule_card_all_notifications">Toutes les notifications</string>
-    <string name="add_new_rule">Ajouter une nouvelle règle</string>
+    <string name="add_new_rule">Nouvelle règle</string>
     <string name="browse_prebuilt_rules">Parcourir les règles prédéfinies</string>
     <string name="hits_count">Correspondances : %d</string>
     <string name="no_hits">Aucune correspondance</string>
@@ -78,26 +78,26 @@
     <string name="clear_blocked_history">Effacer l\'historique des blocages</string>
     <string name="clear_blocked_history_title">Effacer l\'historique des blocages ?</string>
     <string name="clear_blocked_history_confirm">Êtes-vous sûr de vouloir effacer tout l\'historique des notifications bloquées ?</string>
-    <string name="ongoing_notification_partially_blocked">C\'était une notification persistante. Elle n\'a peut-être pas été entièrement bloquée.</string>
+    <string name="ongoing_notification_partially_blocked">C\'était une notification persistante. Elle est peut-être encore visible dans le volet.</string>
     <string name="delete_blocked_notification">Supprimer la notification bloquée</string>
 
     <!-- Pre-built rules screen -->
     <string name="prebuilt_rules">Règles prédéfinies</string>
-    <string name="prebuilt_rules_desc">Ajoutez des règles préconfigurées pour les applications installées. Ces règles bloquent les notifications promotionnelles et d\'engagement courantes.</string>
+    <string name="prebuilt_rules_desc">Ajoutez des règles préconfigurées pour les applications installées. Ces règles masquent les notifications promotionnelles et d\'engagement courantes.</string>
     <string name="no_rules_match_search">Aucune règle ne correspond à votre recherche</string>
     <string name="try_different_search">Essayez un autre terme de recherche</string>
     <string name="no_new_prebuilt_rules">Aucune nouvelle règle prédéfinie disponible</string>
     <string name="all_rules_added">Vous avez déjà ajouté toutes les règles disponibles pour vos applications installées, ou aucune application prise en charge n\'est installée.</string>
-    <string name="blocks_notifications_containing">Bloque les notifications contenant :</string>
+    <string name="blocks_notifications_containing">Masque les notifications contenant :</string>
     <string name="allows_only_notifications_containing">N\'autorise que les notifications contenant :</string>
-    <string name="denylist">Liste de blocage</string>
-    <string name="allowlist">Liste d\'autorisation</string>
+    <string name="denylist">Masquer</string>
+    <string name="allowlist">Liste blanche</string>
     <string name="unknown_app">Inconnu</string>
 
     <!-- Enable notification listener screen -->
     <string name="notifications_off">Notifications désactivées</string>
     <string name="permission_required">Autorisation requise</string>
-    <string name="permission_required_desc">Cette application a besoin d\'accéder à vos notifications pour les bloquer. Veuillez activer l\'accès dans les paramètres de votre appareil.</string>
+    <string name="permission_required_desc">NotiFilter a besoin d\'accéder à vos notifications pour les masquer. Veuillez activer l\'accès dans les paramètres de votre appareil.</string>
     <string name="enable_notification_access">Activer l\'accès aux notifications</string>
 
     <!-- Settings screen -->
@@ -106,12 +106,12 @@
     <string name="choose_action">Choisir une action</string>
     <string name="support_this_app">Offrez-moi un café</string>
     <string name="report_an_issue">Signaler un problème</string>
-    <string name="app_version">DoNotNotify v%s</string>
+    <string name="app_version">NotiFilter v%s</string>
     <string name="settings_section_general">Général</string>
     <string name="settings_section_rules">Règles et données</string>
     <string name="settings_section_about">Soutien et à propos</string>
     <string name="history_retention">Conservation de l\'historique</string>
-    <string name="history_retention_desc">Les notifications plus anciennes sont supprimées automatiquement</string>
+    <string name="history_retention_desc">Les notifications plus anciennes sont supprimées automatiquement ; les archivées comptent à partir du jour où elles ont quitté l’Inbox</string>
     <string name="days_unit">jours</string>
     <string name="export_import_rules_desc">Sauvegardez vos règles dans un fichier ou restaurez-les</string>
     <string name="get_more_rules">Obtenir plus de règles</string>
@@ -127,7 +127,7 @@
     <string name="community_share_manual_desc">Cette règle est trop volumineuse pour être préremplie dans le ticket. Le JSON ci-dessous sera copié dans le presse-papiers : collez-le dans le ticket sur GitHub.</string>
     <string name="community_share_copy_open">Copier et ouvrir GitHub</string>
     <string name="reset_hit_counters_desc">Remet à zéro le compteur de toutes les règles</string>
-    <string name="support_this_app_desc">Aidez à garder DoNotNotify gratuit et sans publicité</string>
+    <string name="support_this_app_desc">Aidez à garder NotiFilter gratuit et sans publicité</string>
     <string name="report_an_issue_desc">Signaler un bug ou proposer une fonctionnalité</string>
     <string name="about_desc">Version de l\'application, licences et plus</string>
     <string name="status">Statut</string>
@@ -169,7 +169,7 @@
     <string name="text_filter_optional">Filtre de texte (Optionnel)</string>
     <string name="edit_rule_title">Modifier la règle (%s)</string>
     <string name="rule_for">Règle pour %s</string>
-    <string name="blocked_notification_from">Notification bloquée de %s</string>
+    <string name="blocked_notification_from">Notification de %s</string>
 
     <!-- Delete confirmation dialog -->
     <string name="delete_item_title">Supprimer l\'élément ?</string>
@@ -203,44 +203,44 @@
     <string name="setup_done_check">Terminé</string>
     <string name="setup_step_indicator">Étape %1$d sur %2$d</string>
 
-    <string name="setup_welcome_title">Garder DoNotNotify actif</string>
-    <string name="setup_welcome_body">Certains téléphones Android ferment agressivement les applications en arrière-plan pour économiser la batterie — ce qui arrêterait silencieusement le filtrage des notifications. Les étapes suivantes protègent cette application contre l\'arrêt forcé.</string>
+    <string name="setup_welcome_title">Garder NotiFilter actif</string>
+    <string name="setup_welcome_body">Certains téléphones Android ferment agressivement les applications en arrière-plan pour économiser la batterie — ce qui empêcherait silencieusement NotiFilter de masquer les notifications. Les étapes suivantes protègent cette application contre l\'arrêt forcé.</string>
     <string name="setup_welcome_cta">Commencer</string>
 
     <string name="setup_listener_title">Accorder l\'accès aux notifications</string>
-    <string name="setup_listener_body">DoNotNotify a besoin d\'accéder à vos notifications pour les filtrer et les bloquer selon vos règles.</string>
+    <string name="setup_listener_body">NotiFilter a besoin d\'accéder à vos notifications pour les masquer selon vos règles.</string>
     <string name="setup_listener_cta">Ouvrir les paramètres</string>
     <string name="setup_listener_granted">Accordé</string>
 
     <string name="setup_battery_title">Désactiver l\'optimisation de la batterie</string>
-    <string name="setup_battery_body">Android met les applications en veille pour économiser la batterie (Doze). Pour que DoNotNotify continue à filtrer en arrière-plan, veuillez l\'autoriser à fonctionner sans restrictions.</string>
+    <string name="setup_battery_body">Android met les applications en veille pour économiser la batterie (Doze). Pour que NotiFilter continue à filtrer en arrière-plan, veuillez l\'autoriser à fonctionner sans restrictions.</string>
     <string name="setup_battery_cta">Autoriser une utilisation illimitée de la batterie</string>
     <string name="setup_battery_granted">Autorisé</string>
 
     <string name="setup_oem_title">Autoriser le démarrage automatique sur votre téléphone</string>
-    <string name="setup_oem_body_generic">Le fabricant de votre téléphone ajoute une couche supplémentaire de restrictions des applications en arrière-plan. Appuyez ci-dessous pour ouvrir l\'écran de paramètres correspondant et activer le démarrage automatique / l\'activité en arrière-plan pour DoNotNotify.</string>
-    <string name="setup_oem_body_xiaomi">Xiaomi / MIUI ferme agressivement les applications en arrière-plan. Appuyez ci-dessous pour ouvrir les paramètres de démarrage automatique, puis activez DoNotNotify. Vérifiez aussi Batterie et performances → économiseur de batterie de l\'application → Aucune restriction.</string>
-    <string name="setup_oem_body_huawei">Huawei / Honor restreint les applications en arrière-plan via le Gestionnaire du téléphone. Appuyez ci-dessous pour ouvrir la Gestion des démarrages, puis activez le Lancement automatique pour DoNotNotify.</string>
-    <string name="setup_oem_body_oppo">OPPO / ColorOS restreint les applications en arrière-plan. Appuyez ci-dessous pour ouvrir le Gestionnaire de démarrage, puis autorisez DoNotNotify à démarrer automatiquement.</string>
-    <string name="setup_oem_body_oneplus">OnePlus restreint l\'activité en arrière-plan par défaut. Appuyez ci-dessous pour autoriser DoNotNotify à se lancer en arrière-plan.</string>
-    <string name="setup_oem_body_vivo">Vivo restreint les applications en arrière-plan. Appuyez ci-dessous pour ouvrir la Gestion des démarrages en arrière-plan, puis autorisez DoNotNotify.</string>
-    <string name="setup_oem_body_samsung">Device Care de Samsung peut mettre DoNotNotify en veille. Appuyez ci-dessous pour ouvrir les paramètres de la batterie, puis marquez DoNotNotify comme Sans restriction (Batterie → Limites d\'utilisation en arrière-plan).</string>
-    <string name="setup_oem_body_asus">ASUS Mobile Manager restreint les applications en arrière-plan. Appuyez ci-dessous pour ouvrir le gestionnaire de démarrage automatique et activer DoNotNotify.</string>
+    <string name="setup_oem_body_generic">Le fabricant de votre téléphone ajoute une couche supplémentaire de restrictions des applications en arrière-plan. Appuyez ci-dessous pour ouvrir l\'écran de paramètres correspondant et activer le démarrage automatique / l\'activité en arrière-plan pour NotiFilter.</string>
+    <string name="setup_oem_body_xiaomi">Xiaomi / MIUI ferme agressivement les applications en arrière-plan. Appuyez ci-dessous pour ouvrir les paramètres de démarrage automatique, puis activez NotiFilter. Vérifiez aussi Batterie et performances → économiseur de batterie de l\'application → Aucune restriction.</string>
+    <string name="setup_oem_body_huawei">Huawei / Honor restreint les applications en arrière-plan via le Gestionnaire du téléphone. Appuyez ci-dessous pour ouvrir la Gestion des démarrages, puis activez le Lancement automatique pour NotiFilter.</string>
+    <string name="setup_oem_body_oppo">OPPO / ColorOS restreint les applications en arrière-plan. Appuyez ci-dessous pour ouvrir le Gestionnaire de démarrage, puis autorisez NotiFilter à démarrer automatiquement.</string>
+    <string name="setup_oem_body_oneplus">OnePlus restreint l\'activité en arrière-plan par défaut. Appuyez ci-dessous pour autoriser NotiFilter à se lancer en arrière-plan.</string>
+    <string name="setup_oem_body_vivo">Vivo restreint les applications en arrière-plan. Appuyez ci-dessous pour ouvrir la Gestion des démarrages en arrière-plan, puis autorisez NotiFilter.</string>
+    <string name="setup_oem_body_samsung">Device Care de Samsung peut mettre NotiFilter en veille. Appuyez ci-dessous pour ouvrir les paramètres de la batterie, puis marquez NotiFilter comme Sans restriction (Batterie → Limites d\'utilisation en arrière-plan).</string>
+    <string name="setup_oem_body_asus">ASUS Mobile Manager restreint les applications en arrière-plan. Appuyez ci-dessous pour ouvrir le gestionnaire de démarrage automatique et activer NotiFilter.</string>
     <string name="setup_oem_body_letv">Letv restreint les applications en arrière-plan. Appuyez ci-dessous pour ouvrir la Gestion du démarrage automatique.</string>
     <string name="setup_oem_body_meizu">Meizu restreint les applications en arrière-plan. Appuyez ci-dessous pour ouvrir les paramètres de Sécurité.</string>
-    <string name="setup_oem_body_nokia">Nokia utilise une couche d\'économie d\'énergie Evenwell qui peut fermer DoNotNotify. Appuyez ci-dessous pour l\'ajouter à la liste protégée.</string>
+    <string name="setup_oem_body_nokia">Nokia utilise une couche d\'économie d\'énergie Evenwell qui peut fermer NotiFilter. Appuyez ci-dessous pour l\'ajouter à la liste protégée.</string>
     <string name="setup_oem_cta">Ouvrir les paramètres</string>
     <string name="setup_oem_done">C\'est fait</string>
-    <string name="setup_oem_failed">Impossible d\'ouvrir l\'écran des paramètres. Veuillez trouver manuellement les paramètres de démarrage automatique ou d\'activité en arrière-plan sur votre téléphone et autoriser DoNotNotify.</string>
+    <string name="setup_oem_failed">Impossible d\'ouvrir l\'écran des paramètres. Veuillez trouver manuellement les paramètres de démarrage automatique ou d\'activité en arrière-plan sur votre téléphone et autoriser NotiFilter.</string>
 
     <string name="setup_done_title">Tout est prêt</string>
-    <string name="setup_done_body">DoNotNotify s\'exécutera en arrière-plan et filtrera les notifications. Nous vérifierons régulièrement que tout fonctionne — si votre téléphone ferme l\'application, vous recevrez une notification pour la corriger.</string>
+    <string name="setup_done_body">NotiFilter s\'exécutera en arrière-plan et filtrera les notifications. Nous vérifierons régulièrement que tout fonctionne — si votre téléphone ferme l\'application, vous recevrez une notification pour la corriger.</string>
 
     <!-- Health check notification -->
     <string name="health_channel_name">Santé du service</string>
-    <string name="health_channel_description">Vous alerte lorsque DoNotNotify ne fonctionne pas.</string>
-    <string name="health_notification_title">DoNotNotify ne fonctionne pas</string>
-    <string name="health_notification_body">Votre téléphone a fermé DoNotNotify. Appuyez pour le réactiver et vérifier les paramètres d\'économie d\'énergie.</string>
+    <string name="health_channel_description">Vous alerte lorsque NotiFilter ne fonctionne pas.</string>
+    <string name="health_notification_title">NotiFilter ne fonctionne pas</string>
+    <string name="health_notification_body">Votre téléphone a fermé NotiFilter. Appuyez pour le réactiver et vérifier les paramètres d\'économie d\'énergie.</string>
 
     <!-- Main screen -->
     <string name="toast_rule_added">Règle ajoutée</string>
@@ -258,22 +258,22 @@
     <string name="stack">Grouper</string>
     <string name="match_type_contains">Contient</string>
     <string name="match_type_regex">Regex</string>
-    <string name="rule_type_desc_denylist">Bloque toutes les notifications correspondant à cette règle.</string>
-    <string name="rule_type_desc_allowlist">N\'autorise que les notifications correspondant à cette règle. Toutes les autres de cette application sont bloquées.</string>
+    <string name="rule_type_desc_denylist">Masque toutes les notifications correspondant à cette règle : elles attendent dans l’Inbox.</string>
+    <string name="rule_type_desc_allowlist">N\'affiche que les notifications correspondant à cette règle. Toutes les autres de cette application sont masquées.</string>
     <string name="rule_type_desc_stack">Regroupe les notifications correspondantes en un seul résumé. Les originaux sont supprimés.</string>
     <string name="throttle">Limiter</string>
-    <string name="rule_type_desc_throttle">Laisse passer une notification correspondante, puis bloque les répétitions pendant un moment. Réglez la durée dans Configuration avancée.</string>
+    <string name="rule_type_desc_throttle">Affiche une notification correspondante, puis masque les répétitions pendant un moment. Réglez la durée dans Configuration avancée.</string>
     <string name="throttles_notifications_containing">Limite les notifications contenant :</string>
     <string name="rule_type_label">Type de règle</string>
     <string name="throttle_duration">Durée de la limitation</string>
-    <string name="throttle_help">Après une notification correspondante, les suivantes qui correspondent sont bloquées pendant cette durée.</string>
+    <string name="throttle_help">Après une notification correspondante affichée, les suivantes qui correspondent sont masquées pendant cette durée.</string>
     <string name="throttle_summary">Au plus une toutes les %s</string>
 
     <!-- Rule creation wizard -->
     <string name="rule_wizard_step_app_title">Choisissez une application</string>
     <string name="rule_wizard_step_app_body">Aux notifications de quelle application cette règle doit-elle s\'appliquer ? Cette liste affiche les applications ayant déjà affiché des notifications sur cet appareil, ainsi que les applications installées reconnues.</string>
     <string name="rule_wizard_missing_app_title">Vous ne trouvez pas votre application ?</string>
-    <string name="rule_wizard_missing_app_desc">DoNotNotify ne peut afficher que les applications ayant envoyé une notification depuis son installation.\n\nSi l\'application que vous cherchez n\'apparaît pas dans cette liste, attendez qu\'elle envoie une notification, puis revenez créer votre règle.</string>
+    <string name="rule_wizard_missing_app_desc">NotiFilter ne peut afficher que les applications ayant envoyé une notification depuis son installation.\n\nSi l\'application que vous cherchez n\'apparaît pas dans cette liste, attendez qu\'elle envoie une notification, puis revenez créer votre règle.</string>
     <string name="rule_wizard_app_not_listed">Application absente de la liste ?</string>
     <string name="rule_wizard_enter_package">Saisissez son nom de paquet</string>
     <string name="rule_wizard_package_label">Nom de paquet</string>
@@ -286,7 +286,7 @@
     <string name="all_apps_desc">Notifications de toutes les applications</string>
     <string name="rule_wizard_preview_count_all_apps">Correspondent : %1$d sur %2$d notifications récentes de toutes les applications</string>
     <string name="rule_wizard_all_apps_needs_filter">Une règle pour toutes les applications nécessite un filtre de titre ou de texte. Sans cela, elle s\'appliquerait à toutes les notifications de ce téléphone.</string>
-    <string name="rule_wizard_allowlist_not_for_all_apps">La liste d\'autorisation n\'est pas disponible pour toutes les applications : elle bloquerait toutes les notifications de ce téléphone qui ne correspondent pas.</string>
+    <string name="rule_wizard_allowlist_not_for_all_apps">La liste blanche n\'est pas disponible pour toutes les applications : elle masquerait toutes les notifications de ce téléphone qui ne correspondent pas.</string>
     <string name="rule_wizard_selected">Sélectionnée</string>
     <string name="rule_wizard_step_type_title">Choisissez un type de règle</string>
     <string name="rule_wizard_step_type_body">Que faire des notifications correspondantes ?</string>
@@ -312,10 +312,10 @@
     <string name="rule_wizard_create">Créer la règle</string>
     <string name="stack_summary_count">%d notifications</string>
     <string name="stack_overflow_more">+%d de plus</string>
-    <string name="stack_warning_notifications_disabled">Groupement inactif — les notifications sont désactivées pour DoNotNotify. Appuyez pour activer.</string>
+    <string name="stack_warning_notifications_disabled">Groupement inactif — les notifications sont désactivées pour NotiFilter. Appuyez pour activer.</string>
     <string name="stack_warning_channel_disabled">Groupement inactif — le canal des notifications groupées est désactivé. Appuyez pour activer.</string>
-    <string name="setup_post_notif_title">Autoriser DoNotNotify à envoyer des notifications</string>
-    <string name="setup_post_notif_body">Les règles de groupement republient les notifications groupées sous DoNotNotify. Android 13+ exige que vous autorisiez cette application à envoyer des notifications, sinon le groupement sera inactif.</string>
+    <string name="setup_post_notif_title">Autoriser NotiFilter à envoyer des notifications</string>
+    <string name="setup_post_notif_body">Les règles de groupement republient les notifications groupées sous NotiFilter. Android 13+ exige que vous autorisiez cette application à envoyer des notifications, sinon le groupement sera inactif.</string>
     <string name="setup_post_notif_cta">Autoriser les notifications</string>
     <string name="setup_post_notif_granted">Autorisé</string>
     <string name="rules_file_too_large">Le fichier de règles est trop volumineux.</string>

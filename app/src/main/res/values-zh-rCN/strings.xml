@@ -111,7 +111,7 @@
     <string name="rule_wizard_step_app_title">选择应用</string>
     <string name="rule_wizard_step_app_body">此规则要应用于哪个应用的通知？此列表显示在此设备上发送过通知的应用，以及已识别的已安装应用。</string>
     <string name="rule_wizard_missing_app_title">找不到您的应用？</string>
-    <string name="rule_wizard_missing_app_desc">DoNotNotify 只能列出自安装以来发送过通知的应用。\n\n如果您要的应用不在此列表中，请等待该应用发送一条通知，然后再回来创建规则。</string>
+    <string name="rule_wizard_missing_app_desc">NotiFilter 只能列出自安装以来发送过通知的应用。\n\n如果您要的应用不在此列表中，请等待该应用发送一条通知，然后再回来创建规则。</string>
     <string name="rule_wizard_app_not_listed">找不到应用？</string>
     <string name="rule_wizard_enter_package">输入其包名</string>
     <string name="rule_wizard_package_label">包名</string>
@@ -152,7 +152,7 @@
     <!-- Stacked notifications -->
     <string name="stack_summary_count">%d 条通知</string>
     <string name="stack_overflow_more">+%d 条更多</string>
-    <string name="stack_warning_notifications_disabled">堆叠未生效——DoNotNotify 的通知已关闭。点按以启用。</string>
+    <string name="stack_warning_notifications_disabled">堆叠未生效——NotiFilter 的通知已关闭。点按以启用。</string>
     <string name="stack_warning_channel_disabled">堆叠未生效——堆叠通知渠道已被停用。点按以启用。</string>
     <string name="unknown_app">未知</string>
 
@@ -168,7 +168,7 @@
     <string name="choose_action">选择操作</string>
     <string name="support_this_app">请我喝杯咖啡</string>
     <string name="report_an_issue">报告问题</string>
-    <string name="app_version">DoNotNotify v%s</string>
+    <string name="app_version">NotiFilter v%s</string>
     <!-- Settings sections and descriptions -->
     <string name="settings_section_general">常规</string>
     <string name="settings_section_rules">规则与数据</string>
@@ -190,7 +190,7 @@
     <string name="community_share_manual_desc">此规则太大，无法预填到 issue 中。以下 JSON 将复制到剪贴板，请将其粘贴到 GitHub 的 issue 中。</string>
     <string name="community_share_copy_open">复制并打开 GitHub</string>
     <string name="reset_hit_counters_desc">将每条规则的命中计数重置为零</string>
-    <string name="support_this_app_desc">帮助 DoNotNotify 保持免费且无广告</string>
+    <string name="support_this_app_desc">帮助 NotiFilter 保持免费且无广告</string>
     <string name="report_an_issue_desc">报告错误或请求新功能</string>
     <string name="about_desc">应用版本、许可证等</string>
     <string name="status">状态</string>
@@ -266,49 +266,49 @@
     <string name="setup_done_check">完成</string>
     <string name="setup_step_indicator">第 %1$d 步，共 %2$d 步</string>
 
-    <string name="setup_welcome_title">让 DoNotNotify 保持运行</string>
+    <string name="setup_welcome_title">让 NotiFilter 保持运行</string>
     <string name="setup_welcome_body">某些 Android 手机会主动关闭后台应用以节省电量——这会悄悄停止通知拦截。接下来的步骤可保护此应用不被终止。</string>
     <string name="setup_welcome_cta">开始</string>
 
     <string name="setup_listener_title">授予通知访问权限</string>
-    <string name="setup_listener_body">DoNotNotify 需要访问您的通知，才能根据您的规则筛选和拦截它们。</string>
+    <string name="setup_listener_body">NotiFilter 需要访问您的通知，才能根据您的规则筛选和拦截它们。</string>
     <string name="setup_listener_cta">打开设置</string>
     <string name="setup_listener_granted">已授予</string>
 
     <string name="setup_battery_title">关闭电池优化</string>
-    <string name="setup_battery_body">Android 会让应用进入休眠以节省电量（Doze）。为了让 DoNotNotify 在后台持续筛选，请允许其不受限制地运行。</string>
+    <string name="setup_battery_body">Android 会让应用进入休眠以节省电量（Doze）。为了让 NotiFilter 在后台持续筛选，请允许其不受限制地运行。</string>
     <string name="setup_battery_cta">允许不受限制的电池使用</string>
     <string name="setup_battery_granted">已允许</string>
 
     <string name="setup_oem_title">允许手机上的自启动</string>
-    <string name="setup_oem_body_generic">您手机的制造商额外增加了一层后台应用限制。点按下方打开相关设置界面，并为 DoNotNotify 启用自启动/后台活动。</string>
-    <string name="setup_oem_body_xiaomi">小米 / MIUI 会主动关闭后台应用。点按下方打开自启动设置，然后启用 DoNotNotify。另请检查“省电与电池 → 应用省电 → 无限制”。</string>
-    <string name="setup_oem_body_huawei">华为 / 荣耀通过手机管家限制后台应用。点按下方打开启动管理，然后为 DoNotNotify 开启自动启动。</string>
-    <string name="setup_oem_body_oppo">OPPO / ColorOS 会限制后台应用。点按下方打开启动管理器，然后允许 DoNotNotify 自动启动。</string>
-    <string name="setup_oem_body_oneplus">一加默认限制后台活动。点按下方允许 DoNotNotify 在后台启动。</string>
-    <string name="setup_oem_body_vivo">vivo 会限制后台应用。点按下方打开后台启动管理，然后允许 DoNotNotify。</string>
-    <string name="setup_oem_body_samsung">三星的设备维护可能会让 DoNotNotify 进入休眠。点按下方打开电池设置，然后将 DoNotNotify 设为“无限制”（电池 → 后台使用限制）。</string>
-    <string name="setup_oem_body_asus">华硕移动管理器会限制后台应用。点按下方打开自启动管理器并启用 DoNotNotify。</string>
+    <string name="setup_oem_body_generic">您手机的制造商额外增加了一层后台应用限制。点按下方打开相关设置界面，并为 NotiFilter 启用自启动/后台活动。</string>
+    <string name="setup_oem_body_xiaomi">小米 / MIUI 会主动关闭后台应用。点按下方打开自启动设置，然后启用 NotiFilter。另请检查“省电与电池 → 应用省电 → 无限制”。</string>
+    <string name="setup_oem_body_huawei">华为 / 荣耀通过手机管家限制后台应用。点按下方打开启动管理，然后为 NotiFilter 开启自动启动。</string>
+    <string name="setup_oem_body_oppo">OPPO / ColorOS 会限制后台应用。点按下方打开启动管理器，然后允许 NotiFilter 自动启动。</string>
+    <string name="setup_oem_body_oneplus">一加默认限制后台活动。点按下方允许 NotiFilter 在后台启动。</string>
+    <string name="setup_oem_body_vivo">vivo 会限制后台应用。点按下方打开后台启动管理，然后允许 NotiFilter。</string>
+    <string name="setup_oem_body_samsung">三星的设备维护可能会让 NotiFilter 进入休眠。点按下方打开电池设置，然后将 NotiFilter 设为“无限制”（电池 → 后台使用限制）。</string>
+    <string name="setup_oem_body_asus">华硕移动管理器会限制后台应用。点按下方打开自启动管理器并启用 NotiFilter。</string>
     <string name="setup_oem_body_letv">乐视会限制后台应用。点按下方打开自启动管理。</string>
     <string name="setup_oem_body_meizu">魅族会限制后台应用。点按下方打开安全设置。</string>
-    <string name="setup_oem_body_nokia">诺基亚使用 Evenwell 省电层，可能会终止 DoNotNotify。点按下方将其添加到受保护列表。</string>
+    <string name="setup_oem_body_nokia">诺基亚使用 Evenwell 省电层，可能会终止 NotiFilter。点按下方将其添加到受保护列表。</string>
     <string name="setup_oem_cta">打开设置</string>
     <string name="setup_oem_done">我已完成</string>
-    <string name="setup_oem_failed">无法打开设置界面。请在您的手机上手动找到自启动或后台活动设置，并允许 DoNotNotify。</string>
+    <string name="setup_oem_failed">无法打开设置界面。请在您的手机上手动找到自启动或后台活动设置，并允许 NotiFilter。</string>
 
-    <string name="setup_post_notif_title">允许 DoNotNotify 发送通知</string>
-    <string name="setup_post_notif_body">堆叠规则会以 DoNotNotify 的名义重新发送分组通知。Android 13 及以上版本要求您允许此应用发送通知，否则堆叠将无法生效。</string>
+    <string name="setup_post_notif_title">允许 NotiFilter 发送通知</string>
+    <string name="setup_post_notif_body">堆叠规则会以 NotiFilter 的名义重新发送分组通知。Android 13 及以上版本要求您允许此应用发送通知，否则堆叠将无法生效。</string>
     <string name="setup_post_notif_cta">允许通知</string>
     <string name="setup_post_notif_granted">已允许</string>
 
     <string name="setup_done_title">全部完成</string>
-    <string name="setup_done_body">DoNotNotify 将在后台运行并筛选通知。我们会定期检查一切是否正常——如果您的手机关闭了该应用，您将收到一条提醒以便修复。</string>
+    <string name="setup_done_body">NotiFilter 将在后台运行并筛选通知。我们会定期检查一切是否正常——如果您的手机关闭了该应用，您将收到一条提醒以便修复。</string>
 
     <!-- Health check notification -->
     <string name="health_channel_name">服务运行状况</string>
-    <string name="health_channel_description">当 DoNotNotify 未运行时提醒您。</string>
-    <string name="health_notification_title">DoNotNotify 未在运行</string>
-    <string name="health_notification_body">您的手机关闭了 DoNotNotify。点按以重新启用它并检查省电设置。</string>
+    <string name="health_channel_description">当 NotiFilter 未运行时提醒您。</string>
+    <string name="health_notification_title">NotiFilter 未在运行</string>
+    <string name="health_notification_body">您的手机关闭了 NotiFilter。点按以重新启用它并检查省电设置。</string>
 
     <!-- Main screen -->
     <string name="toast_rule_added">规则已添加</string>

@@ -106,7 +106,7 @@
     <string name="choose_action">Выберите действие</string>
     <string name="support_this_app">Угостить меня кофе</string>
     <string name="report_an_issue">Сообщить о проблеме</string>
-    <string name="app_version">DoNotNotify v%s</string>
+    <string name="app_version">NotiFilter v%s</string>
     <string name="settings_section_general">Общие</string>
     <string name="settings_section_rules">Правила и данные</string>
     <string name="settings_section_about">Поддержка и о приложении</string>
@@ -127,7 +127,7 @@
     <string name="community_share_manual_desc">Это правило слишком большое для автоматической подстановки в задачу. Приведённый ниже JSON будет скопирован в буфер обмена — вставьте его в задачу на GitHub.</string>
     <string name="community_share_copy_open">Скопировать и открыть GitHub</string>
     <string name="reset_hit_counters_desc">Обнулить счётчик срабатываний всех правил</string>
-    <string name="support_this_app_desc">Помогите сохранить DoNotNotify бесплатным и без рекламы</string>
+    <string name="support_this_app_desc">Помогите сохранить NotiFilter бесплатным и без рекламы</string>
     <string name="report_an_issue_desc">Сообщить об ошибке или предложить функцию</string>
     <string name="about_desc">Версия приложения, лицензии и другое</string>
     <string name="status">Статус</string>
@@ -203,44 +203,44 @@
     <string name="setup_done_check">Готово</string>
     <string name="setup_step_indicator">Шаг %1$d из %2$d</string>
 
-    <string name="setup_welcome_title">Не дайте отключить DoNotNotify</string>
+    <string name="setup_welcome_title">Не дайте отключить NotiFilter</string>
     <string name="setup_welcome_body">Некоторые телефоны Android агрессивно отключают фоновые приложения для экономии заряда — из-за чего фильтрация уведомлений тихо прекращается. Следующие шаги защитят это приложение от принудительного завершения.</string>
     <string name="setup_welcome_cta">Начать</string>
 
     <string name="setup_listener_title">Предоставьте доступ к уведомлениям</string>
-    <string name="setup_listener_body">DoNotNotify нужен доступ к вашим уведомлениям, чтобы фильтровать и блокировать их по вашим правилам.</string>
+    <string name="setup_listener_body">NotiFilter нужен доступ к вашим уведомлениям, чтобы фильтровать и блокировать их по вашим правилам.</string>
     <string name="setup_listener_cta">Открыть настройки</string>
     <string name="setup_listener_granted">Предоставлен</string>
 
     <string name="setup_battery_title">Отключите оптимизацию батареи</string>
-    <string name="setup_battery_body">Android усыпляет приложения для экономии заряда (Doze). Чтобы DoNotNotify продолжал фильтрацию в фоне, разрешите ему работать без ограничений.</string>
+    <string name="setup_battery_body">Android усыпляет приложения для экономии заряда (Doze). Чтобы NotiFilter продолжал фильтрацию в фоне, разрешите ему работать без ограничений.</string>
     <string name="setup_battery_cta">Разрешить неограниченное использование батареи</string>
     <string name="setup_battery_granted">Разрешено</string>
 
     <string name="setup_oem_title">Разрешите автозапуск на вашем телефоне</string>
-    <string name="setup_oem_body_generic">Производитель вашего телефона добавляет дополнительный уровень ограничений для фоновых приложений. Нажмите ниже, чтобы открыть соответствующий экран настроек и включить автозапуск / фоновую активность для DoNotNotify.</string>
-    <string name="setup_oem_body_xiaomi">Xiaomi / MIUI агрессивно завершает фоновые приложения. Нажмите ниже, чтобы открыть настройки автозапуска, и включите DoNotNotify. Также проверьте Батарея и производительность → энергосбережение приложения → Без ограничений.</string>
-    <string name="setup_oem_body_huawei">Huawei / Honor ограничивает фоновые приложения через Диспетчер телефона. Нажмите ниже, чтобы открыть Управление запуском, и включите Автозапуск для DoNotNotify.</string>
-    <string name="setup_oem_body_oppo">OPPO / ColorOS ограничивает фоновые приложения. Нажмите ниже, чтобы открыть Диспетчер запуска, и разрешите DoNotNotify запускаться автоматически.</string>
-    <string name="setup_oem_body_oneplus">OnePlus по умолчанию ограничивает фоновую активность. Нажмите ниже, чтобы разрешить DoNotNotify запускаться в фоне.</string>
-    <string name="setup_oem_body_vivo">Vivo ограничивает фоновые приложения. Нажмите ниже, чтобы открыть Управление фоновым запуском, и разрешите DoNotNotify.</string>
-    <string name="setup_oem_body_samsung">Device Care от Samsung может усыплять DoNotNotify. Нажмите ниже, чтобы открыть настройки батареи, и отметьте DoNotNotify как Без ограничений (Батарея → Ограничения фонового использования).</string>
-    <string name="setup_oem_body_asus">ASUS Mobile Manager ограничивает фоновые приложения. Нажмите ниже, чтобы открыть менеджер автозапуска и включить DoNotNotify.</string>
+    <string name="setup_oem_body_generic">Производитель вашего телефона добавляет дополнительный уровень ограничений для фоновых приложений. Нажмите ниже, чтобы открыть соответствующий экран настроек и включить автозапуск / фоновую активность для NotiFilter.</string>
+    <string name="setup_oem_body_xiaomi">Xiaomi / MIUI агрессивно завершает фоновые приложения. Нажмите ниже, чтобы открыть настройки автозапуска, и включите NotiFilter. Также проверьте Батарея и производительность → энергосбережение приложения → Без ограничений.</string>
+    <string name="setup_oem_body_huawei">Huawei / Honor ограничивает фоновые приложения через Диспетчер телефона. Нажмите ниже, чтобы открыть Управление запуском, и включите Автозапуск для NotiFilter.</string>
+    <string name="setup_oem_body_oppo">OPPO / ColorOS ограничивает фоновые приложения. Нажмите ниже, чтобы открыть Диспетчер запуска, и разрешите NotiFilter запускаться автоматически.</string>
+    <string name="setup_oem_body_oneplus">OnePlus по умолчанию ограничивает фоновую активность. Нажмите ниже, чтобы разрешить NotiFilter запускаться в фоне.</string>
+    <string name="setup_oem_body_vivo">Vivo ограничивает фоновые приложения. Нажмите ниже, чтобы открыть Управление фоновым запуском, и разрешите NotiFilter.</string>
+    <string name="setup_oem_body_samsung">Device Care от Samsung может усыплять NotiFilter. Нажмите ниже, чтобы открыть настройки батареи, и отметьте NotiFilter как Без ограничений (Батарея → Ограничения фонового использования).</string>
+    <string name="setup_oem_body_asus">ASUS Mobile Manager ограничивает фоновые приложения. Нажмите ниже, чтобы открыть менеджер автозапуска и включить NotiFilter.</string>
     <string name="setup_oem_body_letv">Letv ограничивает фоновые приложения. Нажмите ниже, чтобы открыть Управление автозапуском.</string>
     <string name="setup_oem_body_meizu">Meizu ограничивает фоновые приложения. Нажмите ниже, чтобы открыть настройки безопасности.</string>
-    <string name="setup_oem_body_nokia">Nokia использует слой энергосбережения Evenwell, который может завершить DoNotNotify. Нажмите ниже, чтобы добавить его в защищённый список.</string>
+    <string name="setup_oem_body_nokia">Nokia использует слой энергосбережения Evenwell, который может завершить NotiFilter. Нажмите ниже, чтобы добавить его в защищённый список.</string>
     <string name="setup_oem_cta">Открыть настройки</string>
     <string name="setup_oem_done">Я это сделал</string>
-    <string name="setup_oem_failed">Не удалось открыть экран настроек. Пожалуйста, найдите настройки автозапуска или фоновой активности на телефоне вручную и разрешите DoNotNotify.</string>
+    <string name="setup_oem_failed">Не удалось открыть экран настроек. Пожалуйста, найдите настройки автозапуска или фоновой активности на телефоне вручную и разрешите NotiFilter.</string>
 
     <string name="setup_done_title">Всё готово</string>
-    <string name="setup_done_body">DoNotNotify будет работать в фоне и фильтровать уведомления. Мы будем периодически проверять, что всё работает — если телефон отключит приложение, вы получите уведомление, чтобы это исправить.</string>
+    <string name="setup_done_body">NotiFilter будет работать в фоне и фильтровать уведомления. Мы будем периодически проверять, что всё работает — если телефон отключит приложение, вы получите уведомление, чтобы это исправить.</string>
 
     <!-- Health check notification -->
     <string name="health_channel_name">Состояние службы</string>
-    <string name="health_channel_description">Предупреждает, когда DoNotNotify не работает.</string>
-    <string name="health_notification_title">DoNotNotify не работает</string>
-    <string name="health_notification_body">Ваш телефон отключил DoNotNotify. Нажмите, чтобы снова включить и проверить настройки энергосбережения.</string>
+    <string name="health_channel_description">Предупреждает, когда NotiFilter не работает.</string>
+    <string name="health_notification_title">NotiFilter не работает</string>
+    <string name="health_notification_body">Ваш телефон отключил NotiFilter. Нажмите, чтобы снова включить и проверить настройки энергосбережения.</string>
 
     <!-- Main screen -->
     <string name="toast_rule_added">Правило добавлено</string>
@@ -273,7 +273,7 @@
     <string name="rule_wizard_step_app_title">Выберите приложение</string>
     <string name="rule_wizard_step_app_body">К уведомлениям какого приложения применять это правило? В этом списке — приложения, отправлявшие уведомления на этом устройстве, а также распознанные установленные приложения.</string>
     <string name="rule_wizard_missing_app_title">Не видите нужное приложение?</string>
-    <string name="rule_wizard_missing_app_desc">DoNotNotify может показать только приложения, которые отправляли уведомления после его установки.\n\nЕсли нужного приложения нет в этом списке, дождитесь, пока оно отправит уведомление, а затем вернитесь и создайте правило.</string>
+    <string name="rule_wizard_missing_app_desc">NotiFilter может показать только приложения, которые отправляли уведомления после его установки.\n\nЕсли нужного приложения нет в этом списке, дождитесь, пока оно отправит уведомление, а затем вернитесь и создайте правило.</string>
     <string name="rule_wizard_app_not_listed">Приложения нет в списке?</string>
     <string name="rule_wizard_enter_package">Введите имя его пакета</string>
     <string name="rule_wizard_package_label">Имя пакета</string>
@@ -312,10 +312,10 @@
     <string name="rule_wizard_create">Создать правило</string>
     <string name="stack_summary_count">Уведомлений: %d</string>
     <string name="stack_overflow_more">+%d ещё</string>
-    <string name="stack_warning_notifications_disabled">Группировка неактивна — уведомления для DoNotNotify отключены. Нажмите, чтобы включить.</string>
+    <string name="stack_warning_notifications_disabled">Группировка неактивна — уведомления для NotiFilter отключены. Нажмите, чтобы включить.</string>
     <string name="stack_warning_channel_disabled">Группировка неактивна — канал сгруппированных уведомлений отключён. Нажмите, чтобы включить.</string>
-    <string name="setup_post_notif_title">Разрешить DoNotNotify отправлять уведомления</string>
-    <string name="setup_post_notif_body">Правила группировки повторно публикуют сгруппированные уведомления от имени DoNotNotify. В Android 13+ необходимо разрешить этому приложению отправлять уведомления, иначе группировка не будет работать.</string>
+    <string name="setup_post_notif_title">Разрешить NotiFilter отправлять уведомления</string>
+    <string name="setup_post_notif_body">Правила группировки повторно публикуют сгруппированные уведомления от имени NotiFilter. В Android 13+ необходимо разрешить этому приложению отправлять уведомления, иначе группировка не будет работать.</string>
     <string name="setup_post_notif_cta">Разрешить уведомления</string>
     <string name="setup_post_notif_granted">Разрешено</string>
     <string name="rules_file_too_large">Файл правил слишком большой.</string>

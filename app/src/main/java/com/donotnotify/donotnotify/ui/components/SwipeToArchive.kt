@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -31,14 +31,14 @@ import kotlin.math.roundToInt
 import kotlin.math.sign
 
 /**
- * NotiFilter (F3): swipe an Inbox entry left or right to delete it, as in Spren. Past 35 % of
- * the width the card slides out and [onDelete] runs (the screen then offers "Annuler");
+ * NotiFilter (G5): swipe an Inbox entry left or right to archive it, as in Spren. Past 35 % of
+ * the width the card slides out and [onArchive] runs (the screen then offers "Annuler");
  * otherwise it springs back. Built on plain drag gestures so it does not depend on the
  * Material 3 swipe API, which changes between versions.
  */
 @Composable
-fun SwipeToDelete(
-    onDelete: () -> Unit,
+fun SwipeToArchive(
+    onArchive: () -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
@@ -56,7 +56,7 @@ fun SwipeToDelete(
                         scope.launch {
                             if (width > 0 && abs(offsetX.value) > width * 0.35f) {
                                 offsetX.animateTo(sign(offsetX.value) * width)
-                                onDelete()
+                                onArchive()
                             } else {
                                 offsetX.animateTo(0f)
                             }
@@ -76,14 +76,14 @@ fun SwipeToDelete(
                     .matchParentSize()
                     .padding(vertical = 4.dp, horizontal = 8.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.errorContainer)
+                    .background(MaterialTheme.colorScheme.secondaryContainer)
                     .padding(horizontal = 20.dp),
                 contentAlignment = if (offsetX.value > 0) Alignment.CenterStart else Alignment.CenterEnd
             ) {
                 Icon(
-                    imageVector = Icons.Default.Delete,
+                    imageVector = Icons.Outlined.Archive,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onErrorContainer
+                    tint = MaterialTheme.colorScheme.onSecondaryContainer
                 )
             }
         }

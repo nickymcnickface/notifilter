@@ -111,7 +111,7 @@
     <string name="rule_wizard_step_app_title">Elige una aplicación</string>
     <string name="rule_wizard_step_app_body">¿A las notificaciones de qué aplicación se aplicará esta regla? Esta lista muestra las aplicaciones que han publicado notificaciones en este dispositivo, además de aplicaciones instaladas reconocidas.</string>
     <string name="rule_wizard_missing_app_title">¿No ves tu aplicación?</string>
-    <string name="rule_wizard_missing_app_desc">DoNotNotify solo puede mostrar las aplicaciones que han enviado una notificación desde que se instaló.\n\nSi la aplicación que buscas no aparece en esta lista, espera a que envíe una notificación y vuelve después para crear tu regla.</string>
+    <string name="rule_wizard_missing_app_desc">NotiFilter solo puede mostrar las aplicaciones que han enviado una notificación desde que se instaló.\n\nSi la aplicación que buscas no aparece en esta lista, espera a que envíe una notificación y vuelve después para crear tu regla.</string>
     <string name="rule_wizard_app_not_listed">¿No aparece la aplicación?</string>
     <string name="rule_wizard_enter_package">Introduce su nombre de paquete</string>
     <string name="rule_wizard_package_label">Nombre del paquete</string>
@@ -152,7 +152,7 @@
     <!-- Stacked notifications -->
     <string name="stack_summary_count">%d notificaciones</string>
     <string name="stack_overflow_more">+%d más</string>
-    <string name="stack_warning_notifications_disabled">Agrupación inactiva: las notificaciones están desactivadas para DoNotNotify. Toca para activarlas.</string>
+    <string name="stack_warning_notifications_disabled">Agrupación inactiva: las notificaciones están desactivadas para NotiFilter. Toca para activarlas.</string>
     <string name="stack_warning_channel_disabled">Agrupación inactiva: el canal de notificaciones agrupadas está desactivado. Toca para activarlo.</string>
     <string name="unknown_app">Desconocida</string>
 
@@ -168,7 +168,7 @@
     <string name="choose_action">Elige una acción</string>
     <string name="support_this_app">Invítame a un café</string>
     <string name="report_an_issue">Informar de un problema</string>
-    <string name="app_version">DoNotNotify v%s</string>
+    <string name="app_version">NotiFilter v%s</string>
     <!-- Settings sections and descriptions -->
     <string name="settings_section_general">General</string>
     <string name="settings_section_rules">Reglas y datos</string>
@@ -190,7 +190,7 @@
     <string name="community_share_manual_desc">Esta regla es demasiado grande para rellenarla automáticamente en la incidencia. El JSON siguiente se copiará al portapapeles: pégalo en la incidencia en GitHub.</string>
     <string name="community_share_copy_open">Copiar y abrir GitHub</string>
     <string name="reset_hit_counters_desc">Restablece a cero el contador de coincidencias de cada regla</string>
-    <string name="support_this_app_desc">Ayuda a mantener DoNotNotify gratuita y sin anuncios</string>
+    <string name="support_this_app_desc">Ayuda a mantener NotiFilter gratuita y sin anuncios</string>
     <string name="report_an_issue_desc">Informa de un error o solicita una función</string>
     <string name="about_desc">Versión de la aplicación, licencias y más</string>
     <string name="status">Estado</string>
@@ -266,49 +266,49 @@
     <string name="setup_done_check">Listo</string>
     <string name="setup_step_indicator">Paso %1$d de %2$d</string>
 
-    <string name="setup_welcome_title">Mantén DoNotNotify activa</string>
+    <string name="setup_welcome_title">Mantén NotiFilter activa</string>
     <string name="setup_welcome_body">Algunos teléfonos Android cierran de forma agresiva las aplicaciones en segundo plano para ahorrar batería, lo que detendría silenciosamente el bloqueo de notificaciones. Los siguientes pasos protegen esta aplicación para que no se cierre.</string>
     <string name="setup_welcome_cta">Empezar</string>
 
     <string name="setup_listener_title">Conceder acceso a las notificaciones</string>
-    <string name="setup_listener_body">DoNotNotify necesita acceso a tus notificaciones para poder filtrarlas y bloquearlas según tus reglas.</string>
+    <string name="setup_listener_body">NotiFilter necesita acceso a tus notificaciones para poder filtrarlas y bloquearlas según tus reglas.</string>
     <string name="setup_listener_cta">Abrir ajustes</string>
     <string name="setup_listener_granted">Concedido</string>
 
     <string name="setup_battery_title">Desactivar la optimización de batería</string>
-    <string name="setup_battery_body">Android pone las aplicaciones en suspensión para ahorrar batería (Doze). Para que DoNotNotify siga filtrando en segundo plano, permite que se ejecute sin restricciones.</string>
+    <string name="setup_battery_body">Android pone las aplicaciones en suspensión para ahorrar batería (Doze). Para que NotiFilter siga filtrando en segundo plano, permite que se ejecute sin restricciones.</string>
     <string name="setup_battery_cta">Permitir batería sin restricciones</string>
     <string name="setup_battery_granted">Permitido</string>
 
     <string name="setup_oem_title">Permitir el inicio automático en tu teléfono</string>
-    <string name="setup_oem_body_generic">El fabricante de tu teléfono añade una capa adicional de restricciones para las aplicaciones en segundo plano. Toca abajo para abrir la pantalla de ajustes correspondiente y activar el inicio automático o la actividad en segundo plano de DoNotNotify.</string>
-    <string name="setup_oem_body_xiaomi">Xiaomi / MIUI cierra de forma agresiva las aplicaciones en segundo plano. Toca abajo para abrir los ajustes de Inicio automático y activa DoNotNotify. Comprueba también Batería y rendimiento → ahorro de batería de la aplicación → Sin restricciones.</string>
-    <string name="setup_oem_body_huawei">Huawei / Honor restringe las aplicaciones en segundo plano a través del Administrador del teléfono. Toca abajo para abrir la gestión de inicio y activa el inicio automático de DoNotNotify.</string>
-    <string name="setup_oem_body_oppo">OPPO / ColorOS restringe las aplicaciones en segundo plano. Toca abajo para abrir el administrador de inicio y permite que DoNotNotify se inicie automáticamente.</string>
-    <string name="setup_oem_body_oneplus">OnePlus restringe la actividad en segundo plano de forma predeterminada. Toca abajo para permitir que DoNotNotify se inicie en segundo plano.</string>
-    <string name="setup_oem_body_vivo">Vivo restringe las aplicaciones en segundo plano. Toca abajo para abrir la gestión de inicio en segundo plano y permite DoNotNotify.</string>
-    <string name="setup_oem_body_samsung">El cuidado del dispositivo de Samsung puede poner DoNotNotify en suspensión. Toca abajo para abrir los ajustes de Batería y marca DoNotNotify como Sin restricciones (Batería → Límites de uso en segundo plano).</string>
-    <string name="setup_oem_body_asus">El Administrador móvil de ASUS restringe las aplicaciones en segundo plano. Toca abajo para abrir el administrador de inicio automático y activa DoNotNotify.</string>
+    <string name="setup_oem_body_generic">El fabricante de tu teléfono añade una capa adicional de restricciones para las aplicaciones en segundo plano. Toca abajo para abrir la pantalla de ajustes correspondiente y activar el inicio automático o la actividad en segundo plano de NotiFilter.</string>
+    <string name="setup_oem_body_xiaomi">Xiaomi / MIUI cierra de forma agresiva las aplicaciones en segundo plano. Toca abajo para abrir los ajustes de Inicio automático y activa NotiFilter. Comprueba también Batería y rendimiento → ahorro de batería de la aplicación → Sin restricciones.</string>
+    <string name="setup_oem_body_huawei">Huawei / Honor restringe las aplicaciones en segundo plano a través del Administrador del teléfono. Toca abajo para abrir la gestión de inicio y activa el inicio automático de NotiFilter.</string>
+    <string name="setup_oem_body_oppo">OPPO / ColorOS restringe las aplicaciones en segundo plano. Toca abajo para abrir el administrador de inicio y permite que NotiFilter se inicie automáticamente.</string>
+    <string name="setup_oem_body_oneplus">OnePlus restringe la actividad en segundo plano de forma predeterminada. Toca abajo para permitir que NotiFilter se inicie en segundo plano.</string>
+    <string name="setup_oem_body_vivo">Vivo restringe las aplicaciones en segundo plano. Toca abajo para abrir la gestión de inicio en segundo plano y permite NotiFilter.</string>
+    <string name="setup_oem_body_samsung">El cuidado del dispositivo de Samsung puede poner NotiFilter en suspensión. Toca abajo para abrir los ajustes de Batería y marca NotiFilter como Sin restricciones (Batería → Límites de uso en segundo plano).</string>
+    <string name="setup_oem_body_asus">El Administrador móvil de ASUS restringe las aplicaciones en segundo plano. Toca abajo para abrir el administrador de inicio automático y activa NotiFilter.</string>
     <string name="setup_oem_body_letv">Letv restringe las aplicaciones en segundo plano. Toca abajo para abrir la gestión de inicio automático.</string>
     <string name="setup_oem_body_meizu">Meizu restringe las aplicaciones en segundo plano. Toca abajo para abrir los ajustes de seguridad.</string>
-    <string name="setup_oem_body_nokia">Nokia usa una capa de ahorro de energía de Evenwell que puede cerrar DoNotNotify. Toca abajo para añadirla a la lista de protegidas.</string>
+    <string name="setup_oem_body_nokia">Nokia usa una capa de ahorro de energía de Evenwell que puede cerrar NotiFilter. Toca abajo para añadirla a la lista de protegidas.</string>
     <string name="setup_oem_cta">Abrir ajustes</string>
     <string name="setup_oem_done">Ya lo he hecho</string>
-    <string name="setup_oem_failed">No se pudo abrir la pantalla de ajustes. Busca manualmente los ajustes de inicio automático o actividad en segundo plano en tu teléfono y permite DoNotNotify.</string>
+    <string name="setup_oem_failed">No se pudo abrir la pantalla de ajustes. Busca manualmente los ajustes de inicio automático o actividad en segundo plano en tu teléfono y permite NotiFilter.</string>
 
-    <string name="setup_post_notif_title">Permitir que DoNotNotify envíe notificaciones</string>
-    <string name="setup_post_notif_body">Las reglas de agrupación vuelven a publicar las notificaciones agrupadas con DoNotNotify. Android 13 y versiones posteriores requieren que permitas a esta aplicación enviar notificaciones, o la agrupación no estará activa.</string>
+    <string name="setup_post_notif_title">Permitir que NotiFilter envíe notificaciones</string>
+    <string name="setup_post_notif_body">Las reglas de agrupación vuelven a publicar las notificaciones agrupadas con NotiFilter. Android 13 y versiones posteriores requieren que permitas a esta aplicación enviar notificaciones, o la agrupación no estará activa.</string>
     <string name="setup_post_notif_cta">Permitir notificaciones</string>
     <string name="setup_post_notif_granted">Permitido</string>
 
     <string name="setup_done_title">Todo listo</string>
-    <string name="setup_done_body">DoNotNotify se ejecutará en segundo plano y filtrará las notificaciones. Comprobaremos periódicamente que todo siga funcionando; si tu teléfono cierra la aplicación, recibirás una notificación para solucionarlo.</string>
+    <string name="setup_done_body">NotiFilter se ejecutará en segundo plano y filtrará las notificaciones. Comprobaremos periódicamente que todo siga funcionando; si tu teléfono cierra la aplicación, recibirás una notificación para solucionarlo.</string>
 
     <!-- Health check notification -->
     <string name="health_channel_name">Estado del servicio</string>
-    <string name="health_channel_description">Te avisa cuando DoNotNotify no se está ejecutando.</string>
-    <string name="health_notification_title">DoNotNotify no se está ejecutando</string>
-    <string name="health_notification_body">Tu teléfono cerró DoNotNotify. Toca para volver a activarla y revisar los ajustes de ahorro de energía.</string>
+    <string name="health_channel_description">Te avisa cuando NotiFilter no se está ejecutando.</string>
+    <string name="health_notification_title">NotiFilter no se está ejecutando</string>
+    <string name="health_notification_body">Tu teléfono cerró NotiFilter. Toca para volver a activarla y revisar los ajustes de ahorro de energía.</string>
 
     <!-- Main screen -->
     <string name="toast_rule_added">Regla añadida</string>

@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.HourglassTop
 import androidx.compose.material.icons.filled.Layers
@@ -27,7 +27,7 @@ import com.donotnotify.donotnotify.RuleType
 
 /** The app-wide icon for a rule type (also used at larger sizes than the badge). */
 fun RuleType.icon(): ImageVector = when (this) {
-    RuleType.DENYLIST -> Icons.Filled.Block
+    RuleType.DENYLIST -> Icons.Filled.VisibilityOff
     RuleType.ALLOWLIST -> Icons.Filled.CheckCircle
     RuleType.STACK -> Icons.Filled.Layers
     RuleType.THROTTLE -> Icons.Filled.HourglassTop

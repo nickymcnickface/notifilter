@@ -30,9 +30,9 @@ data class NotificationFacts(
 )
 
 /**
- * NotiFilter's hiding decision (F1 hidden apps, F4 groups only, F5 exceptions). It runs before
- * the upstream rules: a hidden notification skips them entirely, a shown one is judged by them
- * as usual.
+ * NotiFilter's hiding decision: the "Masquer" rules ([HideRule], with their mode and words) and
+ * the exceptions that always reach the user. It runs before the upstream rules: a hidden
+ * notification skips them entirely, a shown one is judged by them as usual.
  */
 object HidingPolicy {
 
@@ -63,19 +63,28 @@ object HidingPolicy {
 
     fun decide(
         facts: NotificationFacts,
-        mode: HideMode?,
+        rules: List<HideRule>,
         paused: Boolean,
         otpPassthrough: Boolean,
         priorityKeywords: List<String>,
     ): Decision {
-        if (paused || mode == null) return Decision.SHOW
+        if (paused) return Decision.SHOW
+        val covering = rules.filter { it.isEnabled && it.covers(facts.packageName) }
+        if (covering.isEmpty()) return Decision.SHOW
         if (isAlwaysShown(facts)) return Decision.SHOW
-        if (facts.isGroupSummary) return Decision.SUMMARY
-        if (mode == HideMode.GROUPS_ONLY && !facts.isGroupConversation) return Decision.SHOW
-        if (otpPassthrough && looksLikeOtp(facts.title, facts.text, facts.bigText)) return Decision.SHOW
-        if (matchesPriorityKeyword(priorityKeywords, facts.title, facts.text, facts.bigText)) return Decision.SHOW
+        // A summary carries no message of its own; a rule narrowed by words can't judge it.
+        if (facts.isGroupSummary) {
+            return if (covering.any { it.keywords.isEmpty() }) Decision.SUMMARY else Decision.SHOW
+        }
+        if (covering.none { it.matches(facts) }) return Decision.SHOW
+        if (isException(facts, otpPassthrough, priorityKeywords)) return Decision.SHOW
         return Decision.HIDE
     }
+
+    /** One-time codes and priority keywords: they reach the user even when a rule would hide them. */
+    fun isException(facts: NotificationFacts, otpPassthrough: Boolean, priorityKeywords: List<String>): Boolean =
+        (otpPassthrough && looksLikeOtp(facts.title, facts.text, facts.bigText)) ||
+            matchesPriorityKeyword(priorityKeywords, facts.title, facts.text, facts.bigText)
 
     /** Calls, alarms, media, navigation, running services and notifications that can't be cleared. */
     fun isAlwaysShown(facts: NotificationFacts): Boolean =

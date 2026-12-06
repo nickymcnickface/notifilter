@@ -127,7 +127,7 @@ object RuleImport {
                 // NotiFilter: optional; a malformed block is ignored rather than failing the rules.
                 notifilter = obj.get("notifilter")?.takeIf { it.isJsonObject }?.let { el ->
                     try {
-                        NotiFilterBackup.sanitize(gson.fromJson(el, NotiFilterBackup::class.java))
+                        NotiFilterBackup.fromJson(el.asJsonObject)
                     } catch (e: Exception) {
                         null
                     }

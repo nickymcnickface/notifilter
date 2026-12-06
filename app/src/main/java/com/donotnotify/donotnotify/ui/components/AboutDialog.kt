@@ -2,6 +2,7 @@ package com.donotnotify.donotnotify.ui.components
 
 import android.content.pm.PackageManager
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
@@ -11,7 +12,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.donotnotify.donotnotify.ExternalLinks
 import com.donotnotify.donotnotify.R
+
+private const val UPSTREAM_URL = "https://github.com/anujja/DoNotNotify"
 
 @Composable
 fun AboutDialog(onDismiss: () -> Unit) {
@@ -24,7 +28,6 @@ fun AboutDialog(onDismiss: () -> Unit) {
 
     val appName = context.getString(context.applicationInfo.labelRes)
     val appVersion = packageInfo?.versionName ?: stringResource(R.string.not_applicable)
-    val developerEmail = "aj@donotnotify.com"
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -33,7 +36,17 @@ fun AboutDialog(onDismiss: () -> Unit) {
             Column {
                 Text(stringResource(R.string.about_app, appName))
                 Text(stringResource(R.string.about_version, appVersion))
-                Text(stringResource(R.string.about_developer, developerEmail))
+                // NotiFilter: the credit the MIT licence asks for, and where the original lives.
+                Text(
+                    stringResource(R.string.nf_about_based_on),
+                    modifier = Modifier.padding(top = 12.dp)
+                )
+                TextButton(
+                    onClick = { ExternalLinks.open(context, UPSTREAM_URL) },
+                    contentPadding = PaddingValues(0.dp)
+                ) {
+                    Text(stringResource(R.string.nf_about_upstream_link))
+                }
             }
         },
         confirmButton = {
