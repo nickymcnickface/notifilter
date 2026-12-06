@@ -17,7 +17,10 @@ internal object NotiFilterPrefs {
         context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 }
 
-/** F1/F4: the apps whose notifications go to the Inbox, each with its [HideMode]. */
+/**
+ * V1's hidden-app list (F1/F4). Since V2 the "Masquer" rules ([HideRuleStorage]) replace it:
+ * it is read once to migrate, then emptied, and still parses V1 export files.
+ */
 class HiddenAppsStorage(context: Context) {
 
     companion object {
@@ -64,6 +67,11 @@ class HiddenAppsStorage(context: Context) {
         }
     }
 
+    /** V2: emptied once its apps have become [HideRule]s. */
+    fun clear() {
+        synchronized(lock) { save(emptyMap()) }
+    }
+
     /** Adds every entry of [apps]; an imported mode replaces the current one. */
     fun merge(apps: Map<String, HideMode>) {
         synchronized(lock) { save(getAll() + apps) }
@@ -80,11 +88,6 @@ object InboxSettings {
     private const val KEY_OTP = "otp_passthrough"
     private const val KEY_KEYWORDS = "priority_keywords"
     private const val KEY_HIDE_WHEN_EMPTY = "hide_notification_when_empty"
-    private const val KEY_DAYS = "inbox_days"
-
-    const val DEFAULT_DAYS = 14
-    const val MIN_DAYS = 1
-    const val MAX_DAYS = 30
 
     fun otpPassthrough(context: Context): Boolean =
         NotiFilterPrefs.get(context).getBoolean(KEY_OTP, true)
@@ -103,12 +106,6 @@ object InboxSettings {
 
     fun setHideNotificationWhenEmpty(context: Context, value: Boolean) =
         NotiFilterPrefs.get(context).edit().putBoolean(KEY_HIDE_WHEN_EMPTY, value).apply()
-
-    fun inboxDays(context: Context): Int =
-        NotiFilterPrefs.get(context).getInt(KEY_DAYS, DEFAULT_DAYS).coerceIn(MIN_DAYS, MAX_DAYS)
-
-    fun setInboxDays(context: Context, days: Int) =
-        NotiFilterPrefs.get(context).edit().putInt(KEY_DAYS, days.coerceIn(MIN_DAYS, MAX_DAYS)).apply()
 }
 
 /**

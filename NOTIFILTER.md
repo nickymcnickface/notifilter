@@ -8,15 +8,18 @@ official app.
 
 | | Feature |
 | --- | --- |
-| F1 | **Hidden apps**: tick apps; their notifications skip the shade and go to the Inbox. Also from History (long-press a notification, or the app's group). |
-| F2 | **Permanent Inbox notification**: silent, count per app, 5 latest entries, only "Inbox (N)" on the lock screen, "Pause 1 h" / "Resume" button. |
-| F3 | **Inbox tab** (first tab, replaces Blocked): grouped by app, swipe to delete with Undo, "Clear inbox", search, 14-day retention (1–30). Rule-blocked notifications land here too. |
-| F4 | **Groups only** per hidden app: group chats go to the Inbox, private messages still show. |
-| F5 | **Exceptions**: one-time codes and priority keywords always reach the shade. Calls, alarms, media, navigation and running services are never hidden. |
-| F6 | **Quick-settings tile** to pause or resume hiding; hidden apps and Inbox settings are included in the export file. |
+| Rules | **"Masquer" (Hide) rules**, made in the Rules tab with a 4-step wizard: as many apps as you like in one rule (or every app, narrowed by words), everything or group conversations only, optional words, a name. Each rule has its own switch; the tab's master switch pauses all hiding. From History: long-press a notification to add its app to a rule. |
+| Inbox | **Inbox tab** (first tab): hidden notifications grouped by app, search. Swipe or tap to **archive** (with Undo), "Archive all" per app or for everything. Archived entries move to History (kept 14 days from archiving, marked "Archived", can be put back). Entries left 30 days are archived by themselves. Nothing is ever deleted from the Inbox directly. |
+| Notification | **Permanent Inbox notification**: silent, count per app, 5 latest entries, only "Inbox (N)" on the lock screen, "Pause 1 h" / "Resume" button. Quick-settings tile to pause or resume. |
+| Exceptions | One-time codes and priority keywords are always shown, even against a rule. Calls, alarms, media, navigation and running services are never hidden. |
+| Advanced | DoNotNotify's content rules (allowlist, stack, throttle) and its prebuilt rules, under Rules → Advanced. Prebuilt rules are never added automatically. Denylist rules are shown as "Hide" rules: what they match also goes to the Inbox. |
+| Backup | Hide rules and Inbox settings are part of the export file; V1 files (hidden apps) still import. |
 
-Everything from DoNotNotify (rules, Stack, Throttle, History) still works. The app still has no
-INTERNET permission; CI fails the build if one appears.
+Vocabulary: a notification is **shown** (it reaches the notification shade) or **hidden** (it
+waits in the Inbox); leaving the Inbox is **archiving**. On first start, V2 turns V1's hidden
+apps into rules: "Applis masquées" (everything) and "Groupes masqués" (groups only).
+
+The app still has no INTERNET permission; CI fails the build if one appears.
 
 ## Build and release
 

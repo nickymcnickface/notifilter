@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DeleteSweep
+import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.Inbox
 import androidx.compose.material.icons.outlined.PauseCircle
 import androidx.compose.material.icons.outlined.SearchOff
@@ -43,7 +43,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.donotnotify.donotnotify.AppInfoStorage
-import com.donotnotify.donotnotify.HideMode
 import com.donotnotify.donotnotify.InboxPause
 import com.donotnotify.donotnotify.R
 import com.donotnotify.donotnotify.SimpleNotification
@@ -57,29 +56,31 @@ import kotlinx.coroutines.launch
 import java.util.Date
 
 /**
- * NotiFilter (F3): the Inbox. Notifications from hidden apps and those blocked by a rule,
- * grouped by app. An entry leaves only when it is swiped away (with "Annuler") or deleted;
- * "Vider l'inbox" removes everything after confirmation. Opening or leaving the screen never
- * removes anything.
+ * NotiFilter: the Inbox. Notifications hidden by a "Masquer" rule, grouped by app. An entry
+ * leaves only when it is archived (swipe or button, with "Annuler"), all at once with "Tout
+ * archiver", or by itself after [com.donotnotify.donotnotify.InboxArchive.AUTO_ARCHIVE_DAYS]
+ * days. Archived entries stay in History. Opening or leaving the screen never removes anything.
  */
 @Composable
 fun InboxScreen(
     notifications: List<SimpleNotification>,
-    hiddenApps: Map<String, HideMode>,
+    /** Apps some enabled rule hides by name: their group offers "Ne plus masquer". */
+    hiddenPackages: Set<String>,
+    hideRuleCount: Int,
     pausedUntil: Long,
     onNotificationClick: (SimpleNotification) -> Unit,
-    onDeleteNotification: (SimpleNotification) -> Unit,
-    onRestoreNotification: (SimpleNotification) -> Unit,
-    onDeleteApp: (packageName: String) -> Unit,
-    onUnhideApp: (packageName: String) -> Unit,
-    onClearInbox: () -> Unit,
-    onOpenHiddenApps: () -> Unit,
+    onArchive: (SimpleNotification) -> List<SimpleNotification>,
+    onArchiveApp: (packageName: String) -> List<SimpleNotification>,
+    onArchiveAll: () -> List<SimpleNotification>,
+    onUnarchive: (List<SimpleNotification>) -> Unit,
+    onUnhideApp: (packageName: String, appName: String) -> Unit,
+    onOpenRules: () -> Unit,
     onResumeHiding: () -> Unit,
 ) {
     var expandedApps by remember { mutableStateOf(setOf<String>()) }
     var searchQuery by remember { mutableStateOf("") }
-    var confirmClear by remember { mutableStateOf(false) }
-    var confirmDeleteApp by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var confirmArchiveAll by remember { mutableStateOf(false) }
+    var confirmUnhide by remember { mutableStateOf<Pair<String, String>?>(null) }
 
     val filtered = remember(notifications, searchQuery) { filterNotifications(notifications, searchQuery) }
     val groups = remember(filtered) { groupNotificationsByApp(filtered) }
@@ -88,47 +89,49 @@ fun InboxScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val ongoingMessage = stringResource(R.string.ongoing_notification_partially_blocked)
-    val deleteDescription = stringResource(R.string.nf_delete_entry)
-    val deletedMessage = stringResource(R.string.nf_entry_deleted)
+    val archiveDescription = stringResource(R.string.nf_archive)
     val undoLabel = stringResource(R.string.nf_undo)
     val paused = InboxPause.isPausedAt(pausedUntil, System.currentTimeMillis())
 
-    fun deleteWithUndo(notification: SimpleNotification) {
-        onDeleteNotification(notification)
+    /** Archives, then offers "Annuler" for exactly what was archived. */
+    fun archiveWithUndo(archive: () -> List<SimpleNotification>) {
+        val archived = archive()
+        if (archived.isEmpty()) return
+        val message = context.resources.getQuantityString(R.plurals.nf_archived_count, archived.size, archived.size)
         scope.launch {
             snackbarHostState.currentSnackbarData?.dismiss()
             val result = snackbarHostState.showSnackbar(
-                message = deletedMessage,
+                message = message,
                 actionLabel = undoLabel,
                 duration = SnackbarDuration.Short
             )
-            if (result == SnackbarResult.ActionPerformed) onRestoreNotification(notification)
+            if (result == SnackbarResult.ActionPerformed) onUnarchive(archived)
         }
     }
 
-    if (confirmClear) {
+    if (confirmArchiveAll) {
         ConfirmationDialog(
-            title = stringResource(R.string.nf_clear_inbox_title),
-            text = pluralStringResource(R.plurals.nf_clear_inbox_confirm, notifications.size, notifications.size),
-            confirmLabel = stringResource(R.string.nf_clear_inbox),
+            title = stringResource(R.string.nf_archive_all_title),
+            text = pluralStringResource(R.plurals.nf_archive_all_confirm, notifications.size, notifications.size),
+            confirmLabel = stringResource(R.string.nf_archive_all),
             onConfirm = {
-                onClearInbox()
-                confirmClear = false
+                confirmArchiveAll = false
+                archiveWithUndo(onArchiveAll)
             },
-            onDismiss = { confirmClear = false }
+            onDismiss = { confirmArchiveAll = false }
         )
     }
 
-    confirmDeleteApp?.let { (packageName, appName) ->
+    confirmUnhide?.let { (packageName, appName) ->
         ConfirmationDialog(
-            title = stringResource(R.string.nf_delete_app_entries_title),
-            text = stringResource(R.string.nf_delete_app_entries_confirm, appName),
-            confirmLabel = stringResource(R.string.delete),
+            title = stringResource(R.string.nf_unhide_app_title, appName),
+            text = stringResource(R.string.nf_unhide_app_confirm, appName),
+            confirmLabel = stringResource(R.string.nf_unhide_app),
             onConfirm = {
-                onDeleteApp(packageName)
-                confirmDeleteApp = null
+                onUnhideApp(packageName, appName)
+                confirmUnhide = null
             },
-            onDismiss = { confirmDeleteApp = null }
+            onDismiss = { confirmUnhide = null }
         )
     }
 
@@ -153,17 +156,17 @@ fun InboxScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    TextButton(onClick = onOpenHiddenApps) {
+                    TextButton(onClick = onOpenRules) {
                         Icon(Icons.Outlined.VisibilityOff, contentDescription = null, modifier = Modifier.size(18.dp))
                         Text(
-                            text = stringResource(R.string.nf_hidden_apps_count, hiddenApps.size),
+                            text = pluralStringResource(R.plurals.nf_hide_rules_count, hideRuleCount, hideRuleCount),
                             modifier = Modifier.padding(start = 6.dp)
                         )
                     }
-                    TextButton(onClick = { confirmClear = true }, enabled = notifications.isNotEmpty()) {
-                        Icon(Icons.Outlined.DeleteSweep, contentDescription = null, modifier = Modifier.size(18.dp))
+                    TextButton(onClick = { confirmArchiveAll = true }, enabled = notifications.isNotEmpty()) {
+                        Icon(Icons.Outlined.Archive, contentDescription = null, modifier = Modifier.size(18.dp))
                         Text(
-                            text = stringResource(R.string.nf_clear_inbox),
+                            text = stringResource(R.string.nf_archive_all),
                             modifier = Modifier.padding(start = 6.dp)
                         )
                     }
@@ -199,10 +202,10 @@ fun InboxScreen(
                     },
                     appInfoStorage = appInfoStorage,
                     ongoingMessage = ongoingMessage,
-                    deleteContentDescription = deleteDescription,
+                    deleteContentDescription = archiveDescription,
                     onNotificationClick = onNotificationClick,
-                    onDeleteNotification = { deleteWithUndo(it) },
-                    swipeToDelete = true,
+                    onDeleteNotification = { notification -> archiveWithUndo { onArchive(notification) } },
+                    archiveMode = true,
                     groupAction = { group ->
                         val packageName = group.packageName
                         Row(
@@ -212,13 +215,13 @@ fun InboxScreen(
                             horizontalArrangement = Arrangement.Center
                         ) {
                             if (packageName != null) {
-                                TextButton(onClick = { confirmDeleteApp = packageName to group.appName }) {
-                                    Text(stringResource(R.string.nf_delete_app_entries))
+                                TextButton(onClick = { archiveWithUndo { onArchiveApp(packageName) } }) {
+                                    Text(stringResource(R.string.nf_archive_app))
                                 }
                             }
-                            if (packageName != null && packageName in hiddenApps) {
+                            if (packageName != null && packageName in hiddenPackages) {
                                 Box(modifier = Modifier.width(8.dp))
-                                TextButton(onClick = { onUnhideApp(packageName) }) {
+                                TextButton(onClick = { confirmUnhide = packageName to group.appName }) {
                                     Text(stringResource(R.string.nf_unhide_app))
                                 }
                             }

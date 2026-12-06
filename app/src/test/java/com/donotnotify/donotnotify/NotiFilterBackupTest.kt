@@ -6,7 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** NotiFilter's part of the export file, hidden-app storage format and pause deadline. */
+/** NotiFilter's part of the export file ("Masquer" rules, V1 hidden apps), and the pause deadline. */
 class NotiFilterBackupTest {
 
     private fun successOf(json: String): ImportResult.Success {
@@ -16,13 +16,16 @@ class NotiFilterBackupTest {
     }
 
     @Test
-    fun `an export round-trips hidden apps and settings`() {
+    fun `an export round-trips the hide rules and settings`() {
         val backup = NotiFilterBackup(
-            hiddenApps = mapOf("com.whatsapp" to "GROUPS_ONLY", "com.temu" to "ALL"),
+            hideRules = listOf(
+                HideRule(id = "a", name = "Shops", packages = listOf("com.temu", "com.shein")),
+                HideRule(id = "b", name = "Groups", packages = listOf("com.whatsapp"), mode = HideMode.GROUPS_ONLY),
+                HideRule(id = "c", name = "Promo", keywords = listOf("promo"), isEnabled = false),
+            ),
             otpPassthrough = false,
             priorityKeywords = listOf("urgent"),
             hideNotificationWhenEmpty = true,
-            inboxDays = 21,
         )
         val json = RuleExportSerializer.toJson(
             RuleExport(
@@ -33,11 +36,23 @@ class NotiFilterBackupTest {
         )
         val s = successOf(json)
         assertEquals(1, s.rules.size)
-        assertEquals(backup, s.notifilter)
+        // Like the other rules, hide rules travel without their ids and get new ones on import.
+        val imported = s.notifilter!!
+        assertEquals(backup.copy(hideRules = null), imported.copy(hideRules = null))
+        assertEquals(backup.hideRules!!.map { it.copy(id = "") }, imported.hideRules!!.map { it.copy(id = "") })
+        assertTrue(imported.hideRules!!.all { it.id.isNotBlank() && it.id !in setOf("a", "b", "c") })
+    }
+
+    @Test
+    fun `a V1 file's hidden apps still import`() {
+        val s = successOf(
+            """{"rules":[],"notifilter":{"hiddenApps":{"com.whatsapp":"GROUPS_ONLY","com.temu":"ALL"},"inboxDays":21}}"""
+        )
         assertEquals(
             mapOf("com.whatsapp" to HideMode.GROUPS_ONLY, "com.temu" to HideMode.ALL),
             s.notifilter!!.hiddenAppModes()
         )
+        assertNull(s.notifilter!!.hideRules)
     }
 
     @Test
@@ -59,17 +74,21 @@ class NotiFilterBackupTest {
     }
 
     @Test
-    fun `unknown modes, blank packages and blank keywords are dropped, retention is clamped`() {
+    fun `unknown modes, blank packages, blank keywords and invalid rules are dropped`() {
         val s = successOf(
             """{"rules":[{"packageName":"com.x","textFilter":"a"}],
                "notifilter":{"hiddenApps":{"com.a":"ALL","com.b":"SOMETIMES"," ":"ALL","com.c":null},
                              "priorityKeywords":["  urgent ","", "   "],
-                             "inboxDays":400}}"""
+                             "hideRules":[{"name":"ok","packages":["com.a"," "],"mode":"NOPE"},
+                                          {"name":"everything","packages":[]},
+                                          "junk"]}}"""
         )
         val n = s.notifilter!!
         assertEquals(mapOf("com.a" to HideMode.ALL), n.hiddenAppModes())
         assertEquals(listOf("urgent"), n.priorityKeywords)
-        assertEquals(InboxSettings.MAX_DAYS, n.inboxDays)
+        val rule = n.hideRules!!.single()
+        assertEquals(listOf("com.a"), rule.packages)
+        assertEquals(HideMode.ALL, rule.mode)
     }
 
     @Test

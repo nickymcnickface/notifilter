@@ -26,13 +26,19 @@ class NotificationBlockerService : NotificationListenerService() {
     private lateinit var unmonitoredAppsStorage: UnmonitoredAppsStorage
     private lateinit var appInfoStorage: AppInfoStorage
     private lateinit var throttleStorage: ThrottleStorage
-    private lateinit var hiddenAppsStorage: HiddenAppsStorage
+    private lateinit var hideRuleStorage: HideRuleStorage
+
+    /** NotiFilter: when entries waiting too long in the Inbox were last archived. */
+    @Volatile
+    private var lastAutoArchiveAt = 0L
     private lateinit var powerManager: PowerManager
     private lateinit var keyguardManager: KeyguardManager
 
     companion object {
         const val ACTION_HISTORY_UPDATED = "com.donotnotify.donotnotify.HISTORY_UPDATED"
         private const val DEBOUNCE_PERIOD_MS = 5000L
+        /** NotiFilter: how often the listener moves Inbox entries older than 30 days to History. */
+        private val AUTO_ARCHIVE_EVERY_MS = TimeUnit.HOURS.toMillis(6)
         private val ALIVE_RECORD_INTERVAL_MS = TimeUnit.MINUTES.toMillis(15)
 
         /**
@@ -91,7 +97,7 @@ class NotificationBlockerService : NotificationListenerService() {
         unmonitoredAppsStorage = UnmonitoredAppsStorage(this)
         appInfoStorage = AppInfoStorage(this)
         throttleStorage = ThrottleStorage(this)
-        hiddenAppsStorage = HiddenAppsStorage(this)
+        hideRuleStorage = HideRuleStorage(this)
         powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
         keyguardManager = getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
     }
@@ -120,15 +126,15 @@ class NotificationBlockerService : NotificationListenerService() {
         var text = notification.extras.getCharSequence("android.text")?.toString()
         val currentTime = System.currentTimeMillis()
 
-        // NotiFilter (F1, F4, F5): a hidden app's notification goes to the Inbox before any rule
-        // is consulted. Settings are only read for apps on the hidden list.
-        val hideMode = hiddenAppsStorage.modeFor(packageName)
-        val hideDecision = if (hideMode == null) {
+        // NotiFilter (G4): a notification hidden by a "Masquer" rule goes to the Inbox before any
+        // other rule is consulted. Settings are only read for apps that some rule covers.
+        val hideRules = hideRuleStorage.getAll()
+        val hideDecision = if (hideRules.none { it.isEnabled && it.covers(packageName) }) {
             HidingPolicy.Decision.SHOW
         } else {
             HidingPolicy.decide(
                 notificationFacts(sbn, title, text),
-                hideMode,
+                hideRules,
                 InboxPause.isPaused(this),
                 InboxSettings.otpPassthrough(this),
                 InboxSettings.priorityKeywords(this),
@@ -206,7 +212,13 @@ class NotificationBlockerService : NotificationListenerService() {
         val decision = RuleMatcher.planNotificationDecision(
             rules, packageName, title, text, wasOngoing, matchContext
         )
-        val isBlocked = decision.isBlocked
+        // NotiFilter (G4): one-time codes and priority keywords also pass the advanced rules.
+        val excepted = decision.isBlocked && HidingPolicy.isException(
+            notificationFacts(sbn, title, text),
+            InboxSettings.otpPassthrough(this),
+            InboxSettings.priorityKeywords(this),
+        )
+        val isBlocked = decision.isBlocked && !excepted
         val matchedRule: BlockerRule? = decision.matchedDenylistRule
         val matchedRuleIndices = decision.matchedRuleIndices
 
@@ -325,6 +337,12 @@ class NotificationBlockerService : NotificationListenerService() {
                         if (!unmonitoredAppsStorage.isAppUnmonitored(packageName)) {
                             notificationHistoryStorage.saveNotification(simpleNotification)
                         }
+                    }
+                    // NotiFilter (G5): what waited too long in the Inbox moves to History, a few
+                    // times a day at most.
+                    if (currentTime - lastAutoArchiveAt > AUTO_ARCHIVE_EVERY_MS) {
+                        lastAutoArchiveAt = currentTime
+                        InboxArchive.autoArchiveExpired(this, currentTime)
                     }
                     sendBroadcast(Intent(ACTION_HISTORY_UPDATED).setPackage(BuildConfig.APPLICATION_ID))
                 } catch (e: Exception) {

@@ -16,8 +16,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -44,7 +46,11 @@ fun HistoryNotificationDetailsDialog(
     isActionAvailable: Boolean,
     onDismiss: () -> Unit,
     onTriggerAction: () -> Unit,
-    onCreateRule: () -> Unit
+    onCreateRule: () -> Unit,
+    // NotiFilter: hide the app (primary action; "Créer une règle" becomes the advanced rule),
+    // and put an archived entry back in the Inbox.
+    onHideApp: (() -> Unit)? = null,
+    onUnarchive: (() -> Unit)? = null,
 ) {
     val dateFormat = remember { SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()) }
     val scrollState = rememberScrollState()
@@ -66,23 +72,61 @@ fun HistoryNotificationDetailsDialog(
                 DetailRow(stringResource(R.string.label_title), notification.title.orEmpty())
                 DetailRow(stringResource(R.string.label_text), notification.text.orEmpty())
                 DetailRow(stringResource(R.string.label_time), dateFormat.format(Date(notification.timestamp)))
+                notification.archivedAt?.let {
+                    DetailRow(stringResource(R.string.nf_label_archived), dateFormat.format(Date(it)))
+                }
 
                 // Create Rule is the dialog's primary action: the only filled
                 // button, full-width so the label never wraps. Open appears only
                 // when the notification's action is still available.
-                Button(
-                    onClick = onCreateRule,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 24.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Add,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.create_rule))
+                if (onHideApp != null) {
+                    Button(
+                        onClick = onHideApp,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 24.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.VisibilityOff,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(stringResource(R.string.nf_hide_this_app))
+                    }
+                    OutlinedButton(
+                        onClick = onCreateRule,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 8.dp)
+                    ) {
+                        Text(stringResource(R.string.nf_rules_new_advanced))
+                    }
+                } else {
+                    Button(
+                        onClick = onCreateRule,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 24.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Add,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(stringResource(R.string.create_rule))
+                    }
+                }
+                if (onUnarchive != null) {
+                    OutlinedButton(
+                        onClick = onUnarchive,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 8.dp)
+                    ) {
+                        Text(stringResource(R.string.nf_unarchive))
+                    }
                 }
 
                 if (isActionAvailable) {

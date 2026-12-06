@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.ElevatedCard
@@ -36,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -138,9 +140,10 @@ fun LazyListScope.notificationGroups(
     onNotificationClick: (SimpleNotification) -> Unit,
     onDeleteNotification: (SimpleNotification) -> Unit,
     groupAction: (@Composable (NotificationGroup) -> Unit)? = null,
-    // NotiFilter: long-press (History → "Masquer cette appli") and swipe-to-delete (Inbox).
+    // NotiFilter: long-press (History → "Masquer cette appli"); in the Inbox the card's button
+    // and a swipe archive the entry instead of deleting it.
     onLongClickNotification: ((SimpleNotification) -> Unit)? = null,
-    swipeToDelete: Boolean = false,
+    archiveMode: Boolean = false,
 ) {
     groups.forEach { group ->
         val expanded = group.appName in expandedApps
@@ -164,10 +167,11 @@ fun LazyListScope.notificationGroups(
                     onClick = { onNotificationClick(notification) },
                     onDelete = { onDeleteNotification(notification) },
                     onLongClick = onLongClickNotification?.let { handler -> { handler(notification) } },
+                    deleteIcon = if (archiveMode) Icons.Outlined.Archive else Icons.Default.Delete,
                 )
             }
-            if (swipeToDelete) {
-                SwipeToDelete(onDelete = { onDeleteNotification(notification) }) { card() }
+            if (archiveMode) {
+                SwipeToArchive(onArchive = { onDeleteNotification(notification) }) { card() }
             } else {
                 card()
             }
@@ -227,6 +231,7 @@ fun NotificationCard(
     onClick: () -> Unit,
     onDelete: () -> Unit,
     onLongClick: (() -> Unit)? = null,
+    deleteIcon: ImageVector = Icons.Default.Delete,
 ) {
     val context = LocalContext.current
     ElevatedCard(
@@ -269,8 +274,15 @@ fun NotificationCard(
                         overflow = TextOverflow.Ellipsis
                     )
                 }
+                // NotiFilter (G6): an entry archived from the Inbox says so in History.
+                val archivedAt = notification.archivedAt
+                val time = DateUtils.getRelativeTimeSpanString(notification.timestamp).toString()
                 Text(
-                    text = DateUtils.getRelativeTimeSpanString(notification.timestamp).toString(),
+                    text = if (archivedAt != null) {
+                        stringResource(R.string.nf_archived_label, time)
+                    } else {
+                        time
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.End,
@@ -291,7 +303,7 @@ fun NotificationCard(
                 }
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, contentDescription = deleteContentDescription)
+                Icon(deleteIcon, contentDescription = deleteContentDescription)
             }
         }
     }

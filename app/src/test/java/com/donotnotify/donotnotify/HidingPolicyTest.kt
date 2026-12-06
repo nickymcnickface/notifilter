@@ -6,7 +6,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** NotiFilter's hiding decision: hidden apps (F1), groups only (F4), exceptions (F5). */
+/** NotiFilter's hiding decision: "Masquer" rules (apps, mode, words) and the exceptions. */
 class HidingPolicyTest {
 
     private fun facts(
@@ -32,13 +32,23 @@ class HidingPolicyTest {
         isGroupConversation = isGroupConversation,
     )
 
+    /** [mode] null: no rule covers the app. Otherwise one rule naming it, with that mode. */
     private fun decide(
         f: NotificationFacts,
         mode: HideMode? = HideMode.ALL,
         paused: Boolean = false,
         otp: Boolean = true,
         keywords: List<String> = emptyList(),
-    ) = HidingPolicy.decide(f, mode, paused, otp, keywords)
+    ) = HidingPolicy.decide(
+        f,
+        listOfNotNull(mode?.let { HideRule(name = "r", packages = listOf("com.shop"), mode = it) }),
+        paused,
+        otp,
+        keywords,
+    )
+
+    private fun decideWith(f: NotificationFacts, vararg rules: HideRule) =
+        HidingPolicy.decide(f, rules.toList(), paused = false, otpPassthrough = true, priorityKeywords = emptyList())
 
     // ---- F1: hidden apps --------------------------------------------------------------------
 
@@ -171,5 +181,57 @@ class HidingPolicyTest {
             listOf("Loulia", "urgent", "colis"),
             HidingPolicy.parseKeywords("Loulia\nurgent, colis;\n urgent ")
         )
+    }
+
+    // ---- V2: rules ---------------------------------------------------------------------------
+
+    @Test
+    fun `a rule hides only the apps it names`() {
+        val rule = HideRule(packages = listOf("com.other", "com.shop"))
+        assertEquals(Decision.HIDE, decideWith(facts(), rule))
+        assertEquals(Decision.SHOW, decideWith(facts(), HideRule(packages = listOf("com.other"))))
+    }
+
+    @Test
+    fun `a disabled rule hides nothing`() {
+        assertEquals(Decision.SHOW, decideWith(facts(), HideRule(packages = listOf("com.shop"), isEnabled = false)))
+    }
+
+    @Test
+    fun `a rule with words hides only notifications containing one`() {
+        val rule = HideRule(packages = listOf("com.shop"), keywords = listOf("promo"))
+        assertEquals(Decision.HIDE, decideWith(facts(title = "PROMO du jour"), rule))
+        assertEquals(Decision.SHOW, decideWith(facts(title = "Your parcel", text = "is on its way"), rule))
+    }
+
+    @Test
+    fun `an all-apps rule needs a word and hides any app's matching notification`() {
+        val rule = HideRule(packages = emptyList(), keywords = listOf("newsletter"))
+        assertTrue(rule.isValid)
+        assertFalse(HideRule(packages = emptyList()).isValid)
+        assertEquals(Decision.HIDE, decideWith(facts(text = "Our weekly newsletter"), rule))
+        assertEquals(Decision.SHOW, decideWith(facts(), rule))
+    }
+
+    @Test
+    fun `any matching rule hides, whatever the others say`() {
+        val groups = HideRule(packages = listOf("com.shop"), mode = HideMode.GROUPS_ONLY)
+        val words = HideRule(packages = listOf("com.shop"), keywords = listOf("-20%"))
+        assertEquals(Decision.HIDE, decideWith(facts(isGroupConversation = false), groups, words))
+        assertEquals(Decision.SHOW, decideWith(facts(text = "hello", isGroupConversation = false), groups, words))
+    }
+
+    @Test
+    fun `a summary is held back only by a rule without words`() {
+        val words = HideRule(packages = listOf("com.shop"), keywords = listOf("promo"))
+        assertEquals(Decision.SHOW, decideWith(facts(isGroupSummary = true), words))
+        assertEquals(Decision.SUMMARY, decideWith(facts(isGroupSummary = true), words, HideRule(packages = listOf("com.shop"))))
+    }
+
+    @Test
+    fun `exceptions also pass the rules' words`() {
+        val rule = HideRule(packages = emptyList(), keywords = listOf("code"))
+        assertTrue(HidingPolicy.isException(facts(text = "Votre code est 482913"), otpPassthrough = true, priorityKeywords = emptyList()))
+        assertEquals(Decision.SHOW, decideWith(facts(text = "Votre code est 482913"), rule))
     }
 }

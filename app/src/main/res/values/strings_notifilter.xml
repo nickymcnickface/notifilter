@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- NotiFilter strings, kept apart from upstream's strings.xml so merges stay clean.
-     English and French only; other languages fall back to English. -->
+     English and French only; other languages fall back to English.
+     Vocabulary: a notification is "shown" (reaches the notification shade) or "hidden" (waits in
+     the Inbox); nothing is "blocked". Leaving the Inbox is "archiving": the entry goes to History. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="nf_tab_inbox">Inbox</string>
 
-    <!-- Inbox notification (F2) -->
+    <!-- Inbox notification -->
     <string name="nf_channel_inbox">Inbox</string>
-    <string name="nf_channel_inbox_desc">The permanent summary of notifications NotiFilter kept for later.</string>
+    <string name="nf_channel_inbox_desc">The permanent summary of the notifications NotiFilter hid for later.</string>
     <string name="nf_inbox_empty">Inbox empty</string>
     <plurals name="nf_inbox_count">
         <item quantity="one">Inbox · %1$d notification</item>
@@ -19,57 +21,125 @@
     <string name="nf_action_pause_1h">Pause 1 h</string>
     <string name="nf_action_resume">Resume</string>
 
-    <!-- Quick-settings tile (F6) -->
+    <!-- Quick-settings tile -->
     <string name="nf_tile_label">NotiFilter</string>
     <string name="nf_tile_active">Hiding on</string>
     <string name="nf_tile_paused">Paused</string>
 
-    <!-- Inbox screen (F3) -->
+    <!-- Inbox screen -->
     <string name="nf_inbox_empty_title">Your Inbox is empty</string>
-    <string name="nf_inbox_empty_desc">Notifications from hidden apps, and those blocked by a rule, wait here until you swipe them away.</string>
-    <string name="nf_clear_inbox">Clear inbox</string>
-    <string name="nf_clear_inbox_title">Clear the Inbox?</string>
-    <plurals name="nf_clear_inbox_confirm">
-        <item quantity="one">%1$d notification will be deleted.</item>
-        <item quantity="other">All %1$d notifications will be deleted.</item>
+    <string name="nf_inbox_empty_desc">Notifications hidden by your rules wait here until you archive them. Archived notifications stay in History.</string>
+    <plurals name="nf_hide_rules_count">
+        <item quantity="one">%1$d rule</item>
+        <item quantity="other">%1$d rules</item>
     </plurals>
-    <string name="nf_delete_entry">Delete</string>
-    <string name="nf_entry_deleted">Notification deleted</string>
+    <string name="nf_archive">Archive</string>
+    <string name="nf_archive_all">Archive all</string>
+    <string name="nf_archive_inbox_menu">Archive the Inbox</string>
+    <string name="nf_archive_all_title">Archive everything?</string>
+    <plurals name="nf_archive_all_confirm">
+        <item quantity="one">%1$d notification will leave the Inbox. You will find it in History.</item>
+        <item quantity="other">All %1$d notifications will leave the Inbox. You will find them in History.</item>
+    </plurals>
+    <plurals name="nf_archived_count">
+        <item quantity="one">%1$d notification archived</item>
+        <item quantity="other">%1$d notifications archived</item>
+    </plurals>
     <string name="nf_undo">Undo</string>
-    <string name="nf_delete_app_entries">Delete all</string>
-    <string name="nf_delete_app_entries_title">Delete all?</string>
-    <string name="nf_delete_app_entries_confirm">All notifications from %1$s will leave the Inbox.</string>
+    <string name="nf_archive_app">Archive all</string>
     <string name="nf_unhide_app">Stop hiding</string>
+    <string name="nf_unhide_app_title">Stop hiding %1$s?</string>
+    <string name="nf_unhide_app_confirm">%1$s leaves your rules: its next notifications will be shown. What is already in the Inbox stays there.</string>
     <string name="nf_copy">Copy</string>
-    <string name="nf_toast_inbox_cleared">Inbox cleared</string>
-    <string name="nf_toast_app_unhidden">App no longer hidden</string>
+    <string name="nf_toast_app_unhidden">%1$s is no longer hidden</string>
     <string name="nf_toast_app_hidden">%1$s now goes to the Inbox</string>
+    <string name="nf_toast_unarchived">Back in the Inbox</string>
 
-    <!-- Hidden apps (F1, F4) -->
-    <string name="nf_hidden_apps_title">Hidden apps</string>
-    <string name="nf_hidden_apps_count">Hidden apps (%1$d)</string>
-    <plurals name="nf_hidden_apps_summary">
-        <item quantity="one">%1$d app goes to the Inbox</item>
-        <item quantity="other">%1$d apps go to the Inbox</item>
-    </plurals>
-    <string name="nf_hidden_apps_desc">Notifications from ticked apps never reach the notification shade: they wait in the Inbox. Calls, alarms, media and one-time codes still get through.</string>
-    <string name="nf_mode_all">Everything</string>
-    <string name="nf_mode_groups_only">Groups only</string>
-    <string name="nf_hide">Hide</string>
-    <string name="nf_hide_app_title">Hide %1$s?</string>
-    <string name="nf_hide_app_confirm">Notifications from %1$s will go straight to the Inbox.</string>
+    <!-- History -->
+    <string name="nf_archived_label">Archived · %1$s</string>
+    <string name="nf_label_archived">Archived</string>
+    <string name="nf_unarchive">Put back in the Inbox</string>
+    <string name="nf_hide_this_app">Hide this app</string>
     <string name="nf_hide_app_action">Hide %1$s</string>
+    <string name="nf_hide_app_title">Hide %1$s</string>
+    <string name="nf_hide_app_desc">Its notifications will go to the Inbox instead of the notification shade. Add it to a rule:</string>
+    <string name="nf_hide_app_add_to">Add to “%1$s”</string>
+    <string name="nf_hide_app_new_rule">New rule</string>
+    <string name="nf_hide_app_new_rule_desc">Start a rule with this app, then add others</string>
+
+    <!-- Rules tab -->
+    <string name="nf_rules_section_hide">Hide</string>
+    <string name="nf_rules_section_advanced">Advanced</string>
+    <string name="nf_rules_section_advanced_count">Advanced (%1$d)</string>
+    <string name="nf_rules_advanced_desc">Rules on the content of notifications: allowlist (only matching notifications are shown), stack (group them into one), throttle (show one, hide repeats for a while). Also the prebuilt rules for popular apps.</string>
+    <string name="nf_rules_new_advanced">Advanced rule</string>
+    <string name="nf_rule_card_kind">%1$s · %2$s</string>
+    <string name="nf_rule_card_words">Words: %1$s</string>
+    <string name="nf_rule_card_advanced">Advanced · %1$s</string>
+    <string name="nf_all_apps">All apps</string>
+    <string name="nf_apps_two">%1$s and %2$s</string>
+    <plurals name="nf_apps_many">
+        <item quantity="one">%1$s, %2$s and %3$d other</item>
+        <item quantity="other">%1$s, %2$s and %3$d others</item>
+    </plurals>
+    <plurals name="nf_apps_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <string name="nf_rule_migrated_all">Hidden apps</string>
+    <string name="nf_rule_migrated_groups">Hidden groups</string>
+    <string name="nf_rule_enabled">Rule on</string>
+    <string name="nf_rule_create">Create the rule</string>
+    <string name="nf_rule_delete">Delete this rule</string>
+    <string name="nf_rule_delete_title">Delete this rule?</string>
+    <string name="nf_rule_delete_confirm">Its apps will be shown again. What is already in the Inbox stays there.</string>
+
+    <!-- Hide-rule wizard -->
+    <string name="nf_wizard_apps_title">Which apps?</string>
+    <string name="nf_wizard_apps_body">Their notifications will go to the Inbox instead of the notification shade. Tick as many as you like.</string>
+    <string name="nf_wizard_all_apps_desc">Every app, but only notifications containing one of the words of step 3</string>
+    <plurals name="nf_wizard_selected_count">
+        <item quantity="one">%1$d app selected</item>
+        <item quantity="other">%1$d apps selected</item>
+    </plurals>
+    <string name="nf_wizard_mode_title">What to hide?</string>
+    <string name="nf_wizard_mode_body">For messaging apps you can hide only group conversations and keep private messages.</string>
+    <string name="nf_mode_all">Everything</string>
+    <string name="nf_mode_all_desc">All their notifications</string>
+    <string name="nf_mode_groups_only">Groups only</string>
+    <string name="nf_mode_groups_only_desc">Group conversations (WhatsApp, Messenger, Signal…); private messages are still shown</string>
+    <string name="nf_wizard_words_title">Only with certain words?</string>
+    <string name="nf_wizard_words_body">Optional. With words, only the notifications containing one of them are hidden. Without, all of them are.</string>
+    <string name="nf_wizard_words_body_required">A rule for all apps needs at least one word: only the notifications containing one of them are hidden.</string>
+    <string name="nf_wizard_words_placeholder">promo, newsletter</string>
+    <string name="nf_wizard_words_none">No word</string>
+    <string name="nf_wizard_words_needed">Add at least one word</string>
+    <plurals name="nf_wizard_words_count">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
+    <string name="nf_wizard_recap_title">Name and check</string>
+    <string name="nf_wizard_recap_title_edit">Edit the rule</string>
+    <string name="nf_wizard_recap_body">Tap a line to change it.</string>
+    <string name="nf_wizard_name">Name</string>
+    <string name="nf_wizard_recap_apps">Apps</string>
+    <string name="nf_wizard_recap_mode">Hidden</string>
+    <string name="nf_wizard_recap_words">Words</string>
+    <string name="nf_wizard_change">Change</string>
+    <string name="nf_wizard_recap_exceptions">Calls, alarms, media, one-time codes and your priority keywords are always shown.</string>
 
     <!-- Settings -->
     <string name="nf_settings_section_inbox">Inbox</string>
-    <string name="nf_otp_title">Let one-time codes through</string>
-    <string name="nf_otp_desc">Verification codes reach the shade even from a hidden app.</string>
+    <string name="nf_otp_title">Show one-time codes</string>
+    <string name="nf_otp_desc">Verification codes reach the notification shade even when a rule would hide them.</string>
     <string name="nf_keywords_title">Priority keywords</string>
-    <string name="nf_keywords_desc">A notification containing one of these words always reaches the shade. One per line or separated by commas.</string>
+    <string name="nf_keywords_desc">A notification containing one of these words is always shown. One per line or separated by commas.</string>
     <string name="nf_keywords_placeholder">urgent, school</string>
     <string name="nf_hide_when_empty_title">Hide the Inbox notification when empty</string>
-    <string name="nf_hide_when_empty_desc">Otherwise it stays in the shade at all times.</string>
-    <string name="nf_inbox_retention">Inbox retention</string>
-    <string name="nf_inbox_retention_desc">Entries older than this are deleted (%1$d to %2$d days).</string>
-    <string name="nf_imported_hidden_apps">Hidden apps imported: %1$d</string>
+    <string name="nf_hide_when_empty_desc">Otherwise it stays in the notification shade at all times.</string>
+    <string name="nf_imported_hide_rules">Hide rules imported: %1$d</string>
+
+    <!-- About: credit to the upstream project (this is the one place its name stays) -->
+    <string name="nf_about_based_on">Based on DoNotNotify (MIT licence)</string>
+    <string name="nf_about_upstream_link">View the original project</string>
 </resources>

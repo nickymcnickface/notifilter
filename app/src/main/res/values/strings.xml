@@ -47,7 +47,7 @@
     <string name="stop_monitoring_confirm">Are you sure you want to stop monitoring %s? You can resume monitoring later from the Unmonitored Apps section.</string>
     <string name="stop_monitoring_app">Stop monitoring %s</string>
     <string name="unmonitored_apps">Unmonitored Apps (%d)</string>
-    <string name="ongoing_notification_cannot_block">This was an ongoing notification. It may not be possible to block it.</string>
+    <string name="ongoing_notification_cannot_block">This was an ongoing notification. It may not be possible to hide it.</string>
     <string name="collapse">Collapse</string>
     <string name="expand">Expand</string>
 
@@ -57,18 +57,18 @@
     <string name="ongoing_notification">Ongoing Notification</string>
 
     <!-- Rules screen -->
-    <string name="no_rules_created">No Rules Created</string>
-    <string name="no_rules_created_desc">Create rules to automatically block unwanted notifications. Tap a notification in the History tab to create a rule, or browse pre-built rules.</string>
-    <string name="rules_auto_block_desc">Notifications matching the rules below are handled automatically according to each rule.</string>
-    <string name="rules_master_switch_label">Rules active</string>
+    <string name="no_rules_created">No rules yet</string>
+    <string name="no_rules_created_desc">Create a rule to send your apps\' notifications to the Inbox instead of the notification shade. You can also long-press a notification in History.</string>
+    <string name="rules_auto_block_desc">Notifications hidden by the rules below wait in the Inbox. Turn off to show everything again.</string>
+    <string name="rules_master_switch_label">Hiding on</string>
     <string name="more_options">More options</string>
     <string name="rule_card_title_contains">Title contains \"%1$s\"</string>
     <string name="rule_card_title_regex">Title matches %1$s</string>
     <string name="rule_card_text_contains">Text contains \"%1$s\"</string>
     <string name="rule_card_text_regex">Text matches %1$s</string>
     <string name="rule_card_all_notifications">All notifications</string>
-    <string name="add_new_rule">Add a New Rule</string>
-    <string name="browse_prebuilt_rules">Browse Pre-built Rules</string>
+    <string name="add_new_rule">New rule</string>
+    <string name="browse_prebuilt_rules">Browse prebuilt rules</string>
     <string name="hits_count">Hits: %d</string>
     <string name="no_hits">No hits</string>
 
@@ -78,40 +78,40 @@
     <string name="clear_blocked_history">Clear Blocked History</string>
     <string name="clear_blocked_history_title">Clear Blocked History?</string>
     <string name="clear_blocked_history_confirm">Are you sure you want to clear all blocked notification history?</string>
-    <string name="ongoing_notification_partially_blocked">This was an ongoing notification. It may not have been fully blocked.</string>
+    <string name="ongoing_notification_partially_blocked">This was an ongoing notification. It may still be visible in the notification shade.</string>
     <string name="delete_blocked_notification">Delete Blocked Notification</string>
 
     <!-- Pre-built rules screen -->
     <string name="prebuilt_rules">Pre-built Rules</string>
-    <string name="prebuilt_rules_desc">Add pre-configured rules for apps you have installed. These rules block common promotional and engagement notifications.</string>
+    <string name="prebuilt_rules_desc">Add pre-configured rules for apps you have installed. These rules hide common promotional and engagement notifications.</string>
     <string name="no_rules_match_search">No rules match your search</string>
     <string name="try_different_search">Try a different search term</string>
     <string name="no_new_prebuilt_rules">No new pre-built rules available</string>
     <string name="all_rules_added">You\'ve already added all available rules for your installed apps, or no supported apps are installed.</string>
-    <string name="blocks_notifications_containing">Blocks notifications containing:</string>
+    <string name="blocks_notifications_containing">Hides notifications containing:</string>
     <string name="allows_only_notifications_containing">Allows only notifications containing:</string>
     <string name="stacks_notifications_containing">Stacks notifications containing:</string>
-    <string name="denylist">Denylist</string>
+    <string name="denylist">Hide</string>
     <string name="allowlist">Allowlist</string>
     <string name="stack">Stack</string>
     <string name="match_type_contains">Contains</string>
     <string name="match_type_regex">Regex</string>
-    <string name="rule_type_desc_denylist">Block all notifications matching this rule.</string>
-    <string name="rule_type_desc_allowlist">Only allow notifications matching this rule. All others from this app are blocked.</string>
+    <string name="rule_type_desc_denylist">Hide every notification matching this rule: it waits in the Inbox.</string>
+    <string name="rule_type_desc_allowlist">Show only the notifications matching this rule. All others from this app are hidden.</string>
     <string name="rule_type_desc_stack">Group matching notifications into one summary. The originals are dismissed.</string>
     <string name="throttle">Throttle</string>
-    <string name="rule_type_desc_throttle">Let one matching notification through, then block repeats for a while. Set how long in Advanced Configuration.</string>
+    <string name="rule_type_desc_throttle">Show one matching notification, then hide repeats for a while. Set how long in Advanced Configuration.</string>
     <string name="throttles_notifications_containing">Throttles notifications containing:</string>
     <string name="rule_type_label">Rule type</string>
     <string name="throttle_duration">Throttle duration</string>
-    <string name="throttle_help">After a matching notification comes through, further matches are blocked for this long.</string>
+    <string name="throttle_help">After a matching notification is shown, further matches are hidden for this long.</string>
     <string name="throttle_summary">At most one every %s</string>
 
     <!-- Rule creation wizard -->
     <string name="rule_wizard_step_app_title">Choose an app</string>
     <string name="rule_wizard_step_app_body">Which app\'s notifications should this rule apply to? This list shows apps that have posted notifications on this device, plus recognized installed apps.</string>
     <string name="rule_wizard_missing_app_title">Don\'t see your app?</string>
-    <string name="rule_wizard_missing_app_desc">DoNotNotify can only list apps that have sent a notification since it was installed.\n\nIf the app you\'re looking for isn\'t in this list, wait for it to send a notification, then come back and create your rule.</string>
+    <string name="rule_wizard_missing_app_desc">NotiFilter can only list apps that have sent a notification since it was installed.\n\nIf the app you\'re looking for isn\'t in this list, wait for it to send a notification, then come back and create your rule.</string>
     <string name="rule_wizard_app_not_listed">App not listed?</string>
     <string name="rule_wizard_enter_package">Enter its package name</string>
     <string name="rule_wizard_package_label">Package name</string>
@@ -124,7 +124,7 @@
     <string name="all_apps_desc">Notifications from every app</string>
     <string name="rule_wizard_preview_count_all_apps">Matches %1$d of %2$d recent notifications from all apps</string>
     <string name="rule_wizard_all_apps_needs_filter">A rule for all apps needs a title or text filter. Without one it would apply to every notification on this phone.</string>
-    <string name="rule_wizard_allowlist_not_for_all_apps">Allowlist isn\'t available for all apps: it would block every notification on this phone that doesn\'t match.</string>
+    <string name="rule_wizard_allowlist_not_for_all_apps">Allowlist isn\'t available for all apps: it would hide every notification on this phone that doesn\'t match.</string>
     <string name="rule_wizard_selected">Selected</string>
     <string name="rule_wizard_step_type_title">Choose a rule type</string>
     <string name="rule_wizard_step_type_body">What should happen to matching notifications?</string>
@@ -152,14 +152,14 @@
     <!-- Stacked notifications -->
     <string name="stack_summary_count">%d notifications</string>
     <string name="stack_overflow_more">+%d more</string>
-    <string name="stack_warning_notifications_disabled">Stacking inactive — notifications are turned off for DoNotNotify. Tap to enable.</string>
+    <string name="stack_warning_notifications_disabled">Stacking inactive — notifications are turned off for NotiFilter. Tap to enable.</string>
     <string name="stack_warning_channel_disabled">Stacking inactive — the stacked-notifications channel is disabled. Tap to enable.</string>
     <string name="unknown_app">Unknown</string>
 
     <!-- Enable notification listener screen -->
     <string name="notifications_off">Notifications Off</string>
     <string name="permission_required">Permission Required</string>
-    <string name="permission_required_desc">This app needs access to your notifications to block them. Please enable the access in your device settings.</string>
+    <string name="permission_required_desc">NotiFilter needs access to your notifications to hide them. Please enable the access in your device settings.</string>
     <string name="enable_notification_access">Enable Notification Access</string>
 
     <!-- Settings screen -->
@@ -168,13 +168,13 @@
     <string name="choose_action">Choose an action</string>
     <string name="support_this_app">Buy Me a Coffee</string>
     <string name="report_an_issue">Report an Issue</string>
-    <string name="app_version">DoNotNotify v%s</string>
+    <string name="app_version">NotiFilter v%s</string>
     <!-- Settings sections and descriptions -->
     <string name="settings_section_general">General</string>
     <string name="settings_section_rules">Rules &amp; Data</string>
     <string name="settings_section_about">Support &amp; About</string>
     <string name="history_retention">History retention</string>
-    <string name="history_retention_desc">Notifications older than this are deleted automatically</string>
+    <string name="history_retention_desc">Older notifications are deleted automatically; archived ones count from the day they left the Inbox</string>
     <string name="days_unit">days</string>
     <string name="export_import_rules_desc">Back up your rules to a file or restore them</string>
     <string name="get_more_rules">Get more rules</string>
@@ -190,7 +190,7 @@
     <string name="community_share_manual_desc">This rule is too large to prefill into the issue. The JSON below will be copied to your clipboard — paste it into the issue on GitHub.</string>
     <string name="community_share_copy_open">Copy &amp; open GitHub</string>
     <string name="reset_hit_counters_desc">Set every rule\'s hit count back to zero</string>
-    <string name="support_this_app_desc">Help keep DoNotNotify free and ad-free</string>
+    <string name="support_this_app_desc">Help keep NotiFilter free and ad-free</string>
     <string name="report_an_issue_desc">Report a bug or request a feature</string>
     <string name="about_desc">App version, licenses and more</string>
     <string name="status">Status</string>
@@ -235,7 +235,7 @@
     <string name="text_filter_optional">Text Filter (Optional)</string>
     <string name="edit_rule_title">Edit Rule (%s)</string>
     <string name="rule_for">Rule for %s</string>
-    <string name="blocked_notification_from">Blocked notification from %s</string>
+    <string name="blocked_notification_from">Notification from %s</string>
 
     <!-- Delete confirmation dialog -->
     <string name="delete_item_title">Delete Item?</string>
@@ -269,49 +269,49 @@
     <string name="setup_done_check">Done</string>
     <string name="setup_step_indicator">Step %1$d of %2$d</string>
 
-    <string name="setup_welcome_title">Keep DoNotNotify alive</string>
-    <string name="setup_welcome_body">Some Android phones aggressively shut down background apps to save battery — which would silently stop notification blocking. The next steps protect this app from being killed.</string>
+    <string name="setup_welcome_title">Keep NotiFilter alive</string>
+    <string name="setup_welcome_body">Some Android phones aggressively shut down background apps to save battery — which would silently stop NotiFilter from hiding notifications. The next steps protect this app from being killed.</string>
     <string name="setup_welcome_cta">Get started</string>
 
     <string name="setup_listener_title">Grant notification access</string>
-    <string name="setup_listener_body">DoNotNotify needs access to your notifications so it can filter and block them according to your rules.</string>
+    <string name="setup_listener_body">NotiFilter needs access to your notifications so it can hide them according to your rules.</string>
     <string name="setup_listener_cta">Open settings</string>
     <string name="setup_listener_granted">Granted</string>
 
     <string name="setup_battery_title">Disable battery optimization</string>
-    <string name="setup_battery_body">Android puts apps to sleep to save battery (Doze). For DoNotNotify to keep filtering in the background, please allow it to run unrestricted.</string>
+    <string name="setup_battery_body">Android puts apps to sleep to save battery (Doze). For NotiFilter to keep filtering in the background, please allow it to run unrestricted.</string>
     <string name="setup_battery_cta">Allow unrestricted battery</string>
     <string name="setup_battery_granted">Allowed</string>
 
     <string name="setup_oem_title">Allow autostart on your phone</string>
-    <string name="setup_oem_body_generic">Your phone\'s manufacturer adds an extra layer of background app restrictions. Tap below to open the relevant settings screen and enable autostart / background activity for DoNotNotify.</string>
-    <string name="setup_oem_body_xiaomi">Xiaomi / MIUI aggressively kills background apps. Tap below to open Autostart settings, then enable DoNotNotify. Also check Battery &amp; performance → app battery saver → No restrictions.</string>
-    <string name="setup_oem_body_huawei">Huawei / Honor restricts background apps via Phone Manager. Tap below to open Startup management, then turn on Auto-launch for DoNotNotify.</string>
-    <string name="setup_oem_body_oppo">OPPO / ColorOS restricts background apps. Tap below to open Startup manager, then allow DoNotNotify to start automatically.</string>
-    <string name="setup_oem_body_oneplus">OnePlus restricts background activity by default. Tap below to allow DoNotNotify to launch in the background.</string>
-    <string name="setup_oem_body_vivo">Vivo restricts background apps. Tap below to open Background startup management, then allow DoNotNotify.</string>
-    <string name="setup_oem_body_samsung">Samsung\'s Device Care can put DoNotNotify to sleep. Tap below to open Battery settings, then mark DoNotNotify as Unrestricted (Battery → Background usage limits).</string>
-    <string name="setup_oem_body_asus">ASUS Mobile Manager restricts background apps. Tap below to open Auto-start manager and enable DoNotNotify.</string>
+    <string name="setup_oem_body_generic">Your phone\'s manufacturer adds an extra layer of background app restrictions. Tap below to open the relevant settings screen and enable autostart / background activity for NotiFilter.</string>
+    <string name="setup_oem_body_xiaomi">Xiaomi / MIUI aggressively kills background apps. Tap below to open Autostart settings, then enable NotiFilter. Also check Battery &amp; performance → app battery saver → No restrictions.</string>
+    <string name="setup_oem_body_huawei">Huawei / Honor restricts background apps via Phone Manager. Tap below to open Startup management, then turn on Auto-launch for NotiFilter.</string>
+    <string name="setup_oem_body_oppo">OPPO / ColorOS restricts background apps. Tap below to open Startup manager, then allow NotiFilter to start automatically.</string>
+    <string name="setup_oem_body_oneplus">OnePlus restricts background activity by default. Tap below to allow NotiFilter to launch in the background.</string>
+    <string name="setup_oem_body_vivo">Vivo restricts background apps. Tap below to open Background startup management, then allow NotiFilter.</string>
+    <string name="setup_oem_body_samsung">Samsung\'s Device Care can put NotiFilter to sleep. Tap below to open Battery settings, then mark NotiFilter as Unrestricted (Battery → Background usage limits).</string>
+    <string name="setup_oem_body_asus">ASUS Mobile Manager restricts background apps. Tap below to open Auto-start manager and enable NotiFilter.</string>
     <string name="setup_oem_body_letv">Letv restricts background apps. Tap below to open Autoboot management.</string>
     <string name="setup_oem_body_meizu">Meizu restricts background apps. Tap below to open Security settings.</string>
-    <string name="setup_oem_body_nokia">Nokia uses an Evenwell power-saving layer that can kill DoNotNotify. Tap below to add it to the protected list.</string>
+    <string name="setup_oem_body_nokia">Nokia uses an Evenwell power-saving layer that can kill NotiFilter. Tap below to add it to the protected list.</string>
     <string name="setup_oem_cta">Open settings</string>
     <string name="setup_oem_done">I\'ve done this</string>
-    <string name="setup_oem_failed">Couldn\'t open the settings screen. Please find the autostart or background-activity settings on your phone manually and allow DoNotNotify.</string>
+    <string name="setup_oem_failed">Couldn\'t open the settings screen. Please find the autostart or background-activity settings on your phone manually and allow NotiFilter.</string>
 
-    <string name="setup_post_notif_title">Allow DoNotNotify to post notifications</string>
-    <string name="setup_post_notif_body">Stack rules re-post grouped notifications under DoNotNotify. Android 13+ requires you to allow this app to post notifications, or stacking will be inactive.</string>
+    <string name="setup_post_notif_title">Allow NotiFilter to post notifications</string>
+    <string name="setup_post_notif_body">Stack rules re-post grouped notifications under NotiFilter. Android 13+ requires you to allow this app to post notifications, or stacking will be inactive.</string>
     <string name="setup_post_notif_cta">Allow notifications</string>
     <string name="setup_post_notif_granted">Allowed</string>
 
     <string name="setup_done_title">All set</string>
-    <string name="setup_done_body">DoNotNotify will run in the background and filter notifications. We\'ll periodically check that everything is still working — if your phone shuts the app down, you\'ll get a notification to fix it.</string>
+    <string name="setup_done_body">NotiFilter will run in the background and filter notifications. We\'ll periodically check that everything is still working — if your phone shuts the app down, you\'ll get a notification to fix it.</string>
 
     <!-- Health check notification -->
     <string name="health_channel_name">Service health</string>
-    <string name="health_channel_description">Alerts you when DoNotNotify isn\'t running.</string>
-    <string name="health_notification_title">DoNotNotify isn\'t running</string>
-    <string name="health_notification_body">Your phone shut DoNotNotify down. Tap to re-enable it and review power-saving settings.</string>
+    <string name="health_channel_description">Alerts you when NotiFilter isn\'t running.</string>
+    <string name="health_notification_title">NotiFilter isn\'t running</string>
+    <string name="health_notification_body">Your phone shut NotiFilter down. Tap to re-enable it and review power-saving settings.</string>
 
     <!-- Main screen -->
     <string name="toast_rule_added">Rule added</string>

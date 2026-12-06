@@ -27,8 +27,8 @@ android {
         minSdk = 24
         targetSdk = 36
         // NotiFilter: upstream versionCode x 100 + fork build, so every fork build upgrades in place.
-        versionCode = 6601
-        versionName = "7.4-nf.1"
+        versionCode = 6602
+        versionName = "7.4-nf.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

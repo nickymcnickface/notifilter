@@ -111,7 +111,7 @@
     <string name="rule_wizard_step_app_title">Bir uygulama seçin</string>
     <string name="rule_wizard_step_app_body">Bu kural hangi uygulamanın bildirimlerine uygulansın? Bu listede, bu cihazda bildirim göndermiş uygulamalar ve tanınan yüklü uygulamalar yer alır.</string>
     <string name="rule_wizard_missing_app_title">Uygulamanızı göremiyor musunuz?</string>
-    <string name="rule_wizard_missing_app_desc">DoNotNotify yalnızca yüklendikten sonra bildirim göndermiş uygulamaları listeleyebilir.\n\nAradığınız uygulama bu listede yoksa bir bildirim göndermesini bekleyin, ardından geri gelip kuralınızı oluşturun.</string>
+    <string name="rule_wizard_missing_app_desc">NotiFilter yalnızca yüklendikten sonra bildirim göndermiş uygulamaları listeleyebilir.\n\nAradığınız uygulama bu listede yoksa bir bildirim göndermesini bekleyin, ardından geri gelip kuralınızı oluşturun.</string>
     <string name="rule_wizard_app_not_listed">Uygulama listede yok mu?</string>
     <string name="rule_wizard_enter_package">Paket adını girin</string>
     <string name="rule_wizard_package_label">Paket adı</string>
@@ -152,7 +152,7 @@
     <!-- Stacked notifications -->
     <string name="stack_summary_count">%d bildirim</string>
     <string name="stack_overflow_more">+%d tane daha</string>
-    <string name="stack_warning_notifications_disabled">Gruplama devre dışı — DoNotNotify için bildirimler kapalı. Etkinleştirmek için dokunun.</string>
+    <string name="stack_warning_notifications_disabled">Gruplama devre dışı — NotiFilter için bildirimler kapalı. Etkinleştirmek için dokunun.</string>
     <string name="stack_warning_channel_disabled">Gruplama devre dışı — gruplanmış bildirimler kanalı kapalı. Etkinleştirmek için dokunun.</string>
     <string name="unknown_app">Bilinmiyor</string>
 
@@ -168,7 +168,7 @@
     <string name="choose_action">Bir işlem seçin</string>
     <string name="support_this_app">Bana Bir Kahve Ismarla</string>
     <string name="report_an_issue">Sorun Bildir</string>
-    <string name="app_version">DoNotNotify v%s</string>
+    <string name="app_version">NotiFilter v%s</string>
     <!-- Settings sections and descriptions -->
     <string name="settings_section_general">Genel</string>
     <string name="settings_section_rules">Kurallar &amp; Veriler</string>
@@ -190,7 +190,7 @@
     <string name="community_share_manual_desc">Bu kural, konuya önceden doldurulamayacak kadar büyük. Aşağıdaki JSON panonuza kopyalanacak — GitHub\'daki konuya yapıştırın.</string>
     <string name="community_share_copy_open">Kopyala &amp; GitHub\'ı aç</string>
     <string name="reset_hit_counters_desc">Her kuralın eşleşme sayısını sıfıra döndürün</string>
-    <string name="support_this_app_desc">DoNotNotify\'ın ücretsiz ve reklamsız kalmasına yardımcı olun</string>
+    <string name="support_this_app_desc">NotiFilter\'ın ücretsiz ve reklamsız kalmasına yardımcı olun</string>
     <string name="report_an_issue_desc">Hata bildirin veya özellik isteyin</string>
     <string name="about_desc">Uygulama sürümü, lisanslar ve daha fazlası</string>
     <string name="status">Durum</string>
@@ -269,49 +269,49 @@
     <string name="setup_done_check">Tamamlandı</string>
     <string name="setup_step_indicator">Adım %1$d / %2$d</string>
 
-    <string name="setup_welcome_title">DoNotNotify\'ı çalışır durumda tutun</string>
+    <string name="setup_welcome_title">NotiFilter\'ı çalışır durumda tutun</string>
     <string name="setup_welcome_body">Bazı Android telefonlar, pil tasarrufu için arka plandaki uygulamaları agresif biçimde kapatır — bu da bildirim engellemeyi sessizce durdurur. Sonraki adımlar, bu uygulamanın kapatılmasını önler.</string>
     <string name="setup_welcome_cta">Başlayın</string>
 
     <string name="setup_listener_title">Bildirim erişimi verin</string>
-    <string name="setup_listener_body">DoNotNotify\'ın bildirimlerinizi kurallarınıza göre filtreleyip engelleyebilmesi için onlara erişmesi gerekir.</string>
+    <string name="setup_listener_body">NotiFilter\'ın bildirimlerinizi kurallarınıza göre filtreleyip engelleyebilmesi için onlara erişmesi gerekir.</string>
     <string name="setup_listener_cta">Ayarları aç</string>
     <string name="setup_listener_granted">Verildi</string>
 
     <string name="setup_battery_title">Pil optimizasyonunu kapatın</string>
-    <string name="setup_battery_body">Android, pil tasarrufu için uygulamaları uykuya alır (Doze). DoNotNotify\'ın arka planda filtrelemeyi sürdürebilmesi için lütfen kısıtlamasız çalışmasına izin verin.</string>
+    <string name="setup_battery_body">Android, pil tasarrufu için uygulamaları uykuya alır (Doze). NotiFilter\'ın arka planda filtrelemeyi sürdürebilmesi için lütfen kısıtlamasız çalışmasına izin verin.</string>
     <string name="setup_battery_cta">Kısıtlamasız pil kullanımına izin ver</string>
     <string name="setup_battery_granted">İzin verildi</string>
 
     <string name="setup_oem_title">Telefonunuzda otomatik başlatmaya izin verin</string>
-    <string name="setup_oem_body_generic">Telefonunuzun üreticisi, arka plan uygulamalarına ek bir kısıtlama katmanı ekler. İlgili ayar ekranını açmak ve DoNotNotify için otomatik başlatmayı / arka plan etkinliğini etkinleştirmek üzere aşağıya dokunun.</string>
-    <string name="setup_oem_body_xiaomi">Xiaomi / MIUI, arka plan uygulamalarını agresif biçimde kapatır. Otomatik başlatma ayarlarını açmak için aşağıya dokunun, ardından DoNotNotify\'ı etkinleştirin. Ayrıca Pil &amp; performans → uygulama pil tasarrufu → Kısıtlama yok yolunu da kontrol edin.</string>
-    <string name="setup_oem_body_huawei">Huawei / Honor, arka plan uygulamalarını Telefon Yöneticisi üzerinden kısıtlar. Başlatma yönetimini açmak için aşağıya dokunun, ardından DoNotNotify için otomatik başlatmayı açın.</string>
-    <string name="setup_oem_body_oppo">OPPO / ColorOS, arka plan uygulamalarını kısıtlar. Başlatma yöneticisini açmak için aşağıya dokunun, ardından DoNotNotify\'ın otomatik başlamasına izin verin.</string>
-    <string name="setup_oem_body_oneplus">OnePlus, arka plan etkinliğini varsayılan olarak kısıtlar. DoNotNotify\'ın arka planda başlamasına izin vermek için aşağıya dokunun.</string>
-    <string name="setup_oem_body_vivo">Vivo, arka plan uygulamalarını kısıtlar. Arka planda başlatma yönetimini açmak için aşağıya dokunun, ardından DoNotNotify\'a izin verin.</string>
-    <string name="setup_oem_body_samsung">Samsung Cihaz Bakımı, DoNotNotify\'ı uykuya alabilir. Pil ayarlarını açmak için aşağıya dokunun, ardından DoNotNotify\'ı Kısıtlanmamış olarak işaretleyin (Pil → Arka plan kullanım sınırları).</string>
-    <string name="setup_oem_body_asus">ASUS Mobile Manager, arka plan uygulamalarını kısıtlar. Otomatik başlatma yöneticisini açmak ve DoNotNotify\'ı etkinleştirmek için aşağıya dokunun.</string>
+    <string name="setup_oem_body_generic">Telefonunuzun üreticisi, arka plan uygulamalarına ek bir kısıtlama katmanı ekler. İlgili ayar ekranını açmak ve NotiFilter için otomatik başlatmayı / arka plan etkinliğini etkinleştirmek üzere aşağıya dokunun.</string>
+    <string name="setup_oem_body_xiaomi">Xiaomi / MIUI, arka plan uygulamalarını agresif biçimde kapatır. Otomatik başlatma ayarlarını açmak için aşağıya dokunun, ardından NotiFilter\'ı etkinleştirin. Ayrıca Pil &amp; performans → uygulama pil tasarrufu → Kısıtlama yok yolunu da kontrol edin.</string>
+    <string name="setup_oem_body_huawei">Huawei / Honor, arka plan uygulamalarını Telefon Yöneticisi üzerinden kısıtlar. Başlatma yönetimini açmak için aşağıya dokunun, ardından NotiFilter için otomatik başlatmayı açın.</string>
+    <string name="setup_oem_body_oppo">OPPO / ColorOS, arka plan uygulamalarını kısıtlar. Başlatma yöneticisini açmak için aşağıya dokunun, ardından NotiFilter\'ın otomatik başlamasına izin verin.</string>
+    <string name="setup_oem_body_oneplus">OnePlus, arka plan etkinliğini varsayılan olarak kısıtlar. NotiFilter\'ın arka planda başlamasına izin vermek için aşağıya dokunun.</string>
+    <string name="setup_oem_body_vivo">Vivo, arka plan uygulamalarını kısıtlar. Arka planda başlatma yönetimini açmak için aşağıya dokunun, ardından NotiFilter\'a izin verin.</string>
+    <string name="setup_oem_body_samsung">Samsung Cihaz Bakımı, NotiFilter\'ı uykuya alabilir. Pil ayarlarını açmak için aşağıya dokunun, ardından NotiFilter\'ı Kısıtlanmamış olarak işaretleyin (Pil → Arka plan kullanım sınırları).</string>
+    <string name="setup_oem_body_asus">ASUS Mobile Manager, arka plan uygulamalarını kısıtlar. Otomatik başlatma yöneticisini açmak ve NotiFilter\'ı etkinleştirmek için aşağıya dokunun.</string>
     <string name="setup_oem_body_letv">Letv, arka plan uygulamalarını kısıtlar. Otomatik başlatma yönetimini açmak için aşağıya dokunun.</string>
     <string name="setup_oem_body_meizu">Meizu, arka plan uygulamalarını kısıtlar. Güvenlik ayarlarını açmak için aşağıya dokunun.</string>
-    <string name="setup_oem_body_nokia">Nokia, DoNotNotify\'ı kapatabilen Evenwell güç tasarrufu katmanını kullanır. Uygulamayı korunan listeye eklemek için aşağıya dokunun.</string>
+    <string name="setup_oem_body_nokia">Nokia, NotiFilter\'ı kapatabilen Evenwell güç tasarrufu katmanını kullanır. Uygulamayı korunan listeye eklemek için aşağıya dokunun.</string>
     <string name="setup_oem_cta">Ayarları aç</string>
     <string name="setup_oem_done">Bunu yaptım</string>
-    <string name="setup_oem_failed">Ayar ekranı açılamadı. Lütfen telefonunuzdaki otomatik başlatma veya arka plan etkinliği ayarlarını elle bulup DoNotNotify\'a izin verin.</string>
+    <string name="setup_oem_failed">Ayar ekranı açılamadı. Lütfen telefonunuzdaki otomatik başlatma veya arka plan etkinliği ayarlarını elle bulup NotiFilter\'a izin verin.</string>
 
-    <string name="setup_post_notif_title">DoNotNotify\'ın bildirim göndermesine izin verin</string>
-    <string name="setup_post_notif_body">Gruplama kuralları, gruplanan bildirimleri DoNotNotify altında yeniden yayınlar. Android 13 ve üzeri, bu uygulamanın bildirim göndermesine izin vermenizi gerektirir; aksi halde gruplama devre dışı kalır.</string>
+    <string name="setup_post_notif_title">NotiFilter\'ın bildirim göndermesine izin verin</string>
+    <string name="setup_post_notif_body">Gruplama kuralları, gruplanan bildirimleri NotiFilter altında yeniden yayınlar. Android 13 ve üzeri, bu uygulamanın bildirim göndermesine izin vermenizi gerektirir; aksi halde gruplama devre dışı kalır.</string>
     <string name="setup_post_notif_cta">Bildirimlere izin ver</string>
     <string name="setup_post_notif_granted">İzin verildi</string>
 
     <string name="setup_done_title">Her şey hazır</string>
-    <string name="setup_done_body">DoNotNotify arka planda çalışacak ve bildirimleri filtreleyecek. Her şeyin çalışmayı sürdürdüğünü düzenli olarak kontrol edeceğiz — telefonunuz uygulamayı kapatırsa, bunu düzeltmeniz için bir bildirim alırsınız.</string>
+    <string name="setup_done_body">NotiFilter arka planda çalışacak ve bildirimleri filtreleyecek. Her şeyin çalışmayı sürdürdüğünü düzenli olarak kontrol edeceğiz — telefonunuz uygulamayı kapatırsa, bunu düzeltmeniz için bir bildirim alırsınız.</string>
 
     <!-- Health check notification -->
     <string name="health_channel_name">Servis durumu</string>
-    <string name="health_channel_description">DoNotNotify çalışmadığında sizi uyarır.</string>
-    <string name="health_notification_title">DoNotNotify çalışmıyor</string>
-    <string name="health_notification_body">Telefonunuz DoNotNotify\'ı kapattı. Yeniden etkinleştirmek ve güç tasarrufu ayarlarını gözden geçirmek için dokunun.</string>
+    <string name="health_channel_description">NotiFilter çalışmadığında sizi uyarır.</string>
+    <string name="health_notification_title">NotiFilter çalışmıyor</string>
+    <string name="health_notification_body">Telefonunuz NotiFilter\'ı kapattı. Yeniden etkinleştirmek ve güç tasarrufu ayarlarını gözden geçirmek için dokunun.</string>
 
     <!-- Main screen -->
     <string name="toast_rule_added">Kural eklendi</string>

@@ -14,5 +14,7 @@ data class SimpleNotification(
     val text: String?,
     val timestamp: Long,
     val wasOngoing: Boolean = false,
-    val id: String? = UUID.randomUUID().toString()
+    val id: String? = UUID.randomUUID().toString(),
+    /** NotiFilter (G5): when the entry was archived out of the Inbox into History; null otherwise. */
+    val archivedAt: Long? = null
 ) : Parcelable

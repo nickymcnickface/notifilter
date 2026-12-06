@@ -8,10 +8,10 @@ import com.google.gson.reflect.TypeToken
 import java.io.File
 
 /**
- * NotiFilter's Inbox (F3): notifications from hidden apps and those blocked by a rule. Same file
- * as upstream's blocked history (kept out of every backup transport by data_extraction_rules),
- * with its own retention ([InboxSettings.inboxDays], 14 days by default) and a process-wide lock
- * because the listener and the UI both read-modify-write it.
+ * NotiFilter's Inbox: notifications hidden by a rule. Same file as upstream's blocked history
+ * (kept out of every backup transport by data_extraction_rules), with a process-wide lock
+ * because the listener and the UI both read-modify-write it. Entries never expire here: they
+ * leave by being archived ([InboxArchive]), by hand or after [InboxArchive.AUTO_ARCHIVE_DAYS].
  */
 class BlockedNotificationHistoryStorage(private val context: Context) {
 
@@ -22,10 +22,6 @@ class BlockedNotificationHistoryStorage(private val context: Context) {
 
     private val gson = Gson()
     private val historyFile = File(context.filesDir, "blocked_notification_history.json")
-    private val retentionDays get() = InboxSettings.inboxDays(context)
-
-    private fun cutoff(): Long = System.currentTimeMillis() - (retentionDays * 24 * 60 * 60 * 1000L)
-
     fun getHistory(): List<SimpleNotification> = synchronized(lock) { readUnlocked() }
 
     private fun readUnlocked(): List<SimpleNotification> {
@@ -35,10 +31,7 @@ class BlockedNotificationHistoryStorage(private val context: Context) {
         return try {
             val json = historyFile.readText()
             val type = object : TypeToken<List<SimpleNotification>>() {}.type
-            val history: List<SimpleNotification> = gson.fromJson(json, type) ?: emptyList()
-            // Filter out notifications older than the Inbox retention
-            val cutoff = cutoff()
-            history.filter { it.timestamp >= cutoff }
+            gson.fromJson<List<SimpleNotification>>(json, type) ?: emptyList()
         } catch (e: JsonSyntaxException) {
             Log.e(TAG, "Corrupted blocked notification history file, deleting", e)
             historyFile.delete()
@@ -72,19 +65,18 @@ class BlockedNotificationHistoryStorage(private val context: Context) {
 
         // Add the new or updated notification to the top of the list
         history.add(0, notification)
-
-        // Prune notifications older than the Inbox retention
-        val cutoff = cutoff()
-        writeUnlocked(history.filter { it.timestamp >= cutoff })
+        writeUnlocked(history)
 
         isNew
     }
 
-    /** Puts back an entry removed by a swipe ("Annuler"), at its place in time. */
-    fun restoreNotification(notification: SimpleNotification) {
+    /** Puts back entries taken out by archiving ("Annuler"), at their place in time. */
+    fun restoreAll(notifications: List<SimpleNotification>) {
+        if (notifications.isEmpty()) return
         synchronized(lock) {
-            val history = readUnlocked().filterNot { it.id != null && it.id == notification.id }
-            writeUnlocked((history + notification).sortedByDescending { it.timestamp })
+            val ids = notifications.mapNotNull { it.id }.toSet()
+            val history = readUnlocked().filterNot { it.id != null && it.id in ids }
+            writeUnlocked((history + notifications).sortedByDescending { it.timestamp })
         }
     }
 
@@ -96,12 +88,13 @@ class BlockedNotificationHistoryStorage(private val context: Context) {
         }
     }
 
-    /** "Tout supprimer" for one app in the Inbox. */
-    fun deleteNotificationsFromPackage(packageName: String) {
+    /** Removes and returns the entries matching [predicate] (archiving moves them to History). */
+    fun takeWhere(predicate: (SimpleNotification) -> Boolean): List<SimpleNotification> =
         synchronized(lock) {
-            writeUnlocked(readUnlocked().filterNot { it.packageName == packageName })
+            val (taken, kept) = readUnlocked().partition(predicate)
+            if (taken.isNotEmpty()) writeUnlocked(kept)
+            taken
         }
-    }
 
     fun clearHistory() {
         synchronized(lock) {
