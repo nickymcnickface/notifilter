@@ -3,8 +3,6 @@ package com.donotnotify.donotnotify.ui.screens
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,6 +56,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import com.donotnotify.donotnotify.R
 import com.donotnotify.donotnotify.setup.OemAutostart
 import com.donotnotify.donotnotify.setup.SetupState
+import com.donotnotify.donotnotify.ui.components.rememberNotificationAccessRequest
 import kotlinx.coroutines.launch
 
 private enum class WizardStep { WELCOME, LISTENER, POST_NOTIF, BATTERY, OEM, DONE }
@@ -75,21 +74,23 @@ fun SetupWizardScreen(
     var batteryIgnored by remember { mutableStateOf(SetupState.isIgnoringBatteryOptimizations(context)) }
     var oemSeen by remember { mutableStateOf(SetupState.hasSeenOemAutostart(context)) }
     var oemFailed by remember { mutableStateOf(false) }
-    var postNotifGranted by remember { mutableStateOf(SetupState.isPostNotificationsGranted(context)) }
+    // NotiFilter: "granted" = the Inbox notification can reach the shade (permission, app
+    // switch and Inbox category), not just the Android 13 permission.
+    var postNotifGranted by remember { mutableStateOf(SetupState.canShowInboxNotification(context)) }
 
     DisposableLifecycleResume(lifecycleOwner) {
         listenerEnabled = SetupState.isNotificationListenerEnabled(context)
         batteryIgnored = SetupState.isIgnoringBatteryOptimizations(context)
         oemSeen = SetupState.hasSeenOemAutostart(context)
-        postNotifGranted = SetupState.isPostNotificationsGranted(context)
+        postNotifGranted = SetupState.canShowInboxNotification(context)
     }
 
-    val postNotifLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { granted -> postNotifGranted = granted || SetupState.isPostNotificationsGranted(context) }
+    val requestNotificationAccess = rememberNotificationAccessRequest {
+        postNotifGranted = SetupState.canShowInboxNotification(context)
+    }
 
     val oemApplies = remember { OemAutostart.applies() }
-    // The POST_NOTIFICATIONS step is only relevant on API 33+ when not yet granted;
+    // The notification step shows when NotiFilter can't post its Inbox notification;
     // membership is fixed at first composition so the pager stays stable (a later
     // grant just auto-advances the step).
     val needsPostNotif = remember { SetupState.needsPostNotificationsStep(context) }
@@ -169,11 +170,7 @@ fun SetupWizardScreen(
                 )
                 WizardStep.POST_NOTIF -> PostNotifStep(
                     granted = postNotifGranted,
-                    onRequest = {
-                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-                            postNotifLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
-                        }
-                    },
+                    onRequest = requestNotificationAccess,
                 )
                 WizardStep.BATTERY -> BatteryStep(
                     granted = batteryIgnored,
@@ -211,7 +208,7 @@ fun SetupWizardScreen(
         WizardNavRow(
             isFirst = currentIndex == 0,
             isLast = currentIndex == steps.lastIndex,
-            canAdvance = canAdvance(steps[currentIndex], listenerEnabled, batteryIgnored, oemSeen),
+            canAdvance = canAdvance(steps[currentIndex], listenerEnabled, postNotifGranted, batteryIgnored, oemSeen),
             onBack = { goBack() },
             onNext = {
                 if (currentIndex == steps.lastIndex) {
@@ -233,19 +230,21 @@ fun SetupWizardScreen(
 private fun canAdvance(
     step: WizardStep,
     listenerEnabled: Boolean,
+    postNotifGranted: Boolean,
     batteryIgnored: Boolean,
     oemSeen: Boolean,
 ): Boolean = when (step) {
     WizardStep.WELCOME -> true
     WizardStep.LISTENER -> listenerEnabled
-    WizardStep.POST_NOTIF -> true
+    // NotiFilter: required, as the Inbox notification is what the app is for.
+    WizardStep.POST_NOTIF -> postNotifGranted
     WizardStep.BATTERY -> true
     WizardStep.OEM -> true
     WizardStep.DONE -> true
 }
 
 private fun canSkip(step: WizardStep): Boolean = when (step) {
-    WizardStep.POST_NOTIF, WizardStep.BATTERY, WizardStep.OEM -> true
+    WizardStep.BATTERY, WizardStep.OEM -> true
     else -> false
 }
 

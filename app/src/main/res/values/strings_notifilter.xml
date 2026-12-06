@@ -27,6 +27,8 @@
     <string name="nf_tile_paused">Paused</string>
 
     <!-- Inbox screen -->
+    <string name="nf_inbox_notification_off">NotiFilter isn\'t allowed to post notifications: the Inbox doesn\'t show in the notification shade.</string>
+    <string name="nf_inbox_notification_allow">Allow</string>
     <string name="nf_inbox_empty_title">Your Inbox is empty</string>
     <string name="nf_inbox_empty_desc">Notifications hidden by your rules wait here until you archive them. Archived notifications stay in History.</string>
     <plurals name="nf_hide_rules_count">

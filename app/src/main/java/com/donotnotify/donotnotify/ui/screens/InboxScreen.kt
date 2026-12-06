@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.Inbox
+import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material.icons.outlined.PauseCircle
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material.icons.outlined.VisibilityOff
@@ -49,6 +50,7 @@ import com.donotnotify.donotnotify.SimpleNotification
 import com.donotnotify.donotnotify.ui.components.ConfirmationDialog
 import com.donotnotify.donotnotify.ui.components.EmptyState
 import com.donotnotify.donotnotify.ui.components.NotificationSearchField
+import com.donotnotify.donotnotify.ui.components.rememberNotificationAccessRequest
 import com.donotnotify.donotnotify.ui.components.filterNotifications
 import com.donotnotify.donotnotify.ui.components.groupNotificationsByApp
 import com.donotnotify.donotnotify.ui.components.notificationGroups
@@ -76,6 +78,9 @@ fun InboxScreen(
     onUnhideApp: (packageName: String, appName: String) -> Unit,
     onOpenRules: () -> Unit,
     onResumeHiding: () -> Unit,
+    /** False when Android keeps the Inbox notification out of the shade (see SetupState). */
+    notificationShown: Boolean = true,
+    onNotificationAccessChecked: () -> Unit = {},
 ) {
     var expandedApps by remember { mutableStateOf(setOf<String>()) }
     var searchQuery by remember { mutableStateOf("") }
@@ -92,6 +97,7 @@ fun InboxScreen(
     val archiveDescription = stringResource(R.string.nf_archive)
     val undoLabel = stringResource(R.string.nf_undo)
     val paused = InboxPause.isPausedAt(pausedUntil, System.currentTimeMillis())
+    val requestNotificationAccess = rememberNotificationAccessRequest(onNotificationAccessChecked)
 
     /** Archives, then offers "Annuler" for exactly what was archived. */
     fun archiveWithUndo(archive: () -> List<SimpleNotification>) {
@@ -142,6 +148,12 @@ fun InboxScreen(
                 .padding(horizontal = 16.dp),
             contentPadding = WindowInsets.navigationBars.asPaddingValues()
         ) {
+            if (!notificationShown) {
+                item(contentType = "notificationBanner") {
+                    NotificationOffBanner(onAllow = requestNotificationAccess)
+                }
+            }
+
             if (paused) {
                 item(contentType = "pauseBanner") {
                     PauseBanner(pausedUntil = pausedUntil, onResume = onResumeHiding)
@@ -274,6 +286,39 @@ private fun PauseBanner(pausedUntil: Long, onResume: () -> Unit) {
             }
             TextButton(onClick = onResume) {
                 Text(stringResource(R.string.nf_action_resume))
+            }
+        }
+    }
+}
+
+/** NotiFilter: says so when the Inbox notification can't reach the shade, with the fix one tap away. */
+@Composable
+private fun NotificationOffBanner(onAllow: () -> Unit) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)
+    ) {
+        Row(
+            modifier = Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                Icons.Outlined.NotificationsOff,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onErrorContainer
+            )
+            Text(
+                text = stringResource(R.string.nf_inbox_notification_off),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onErrorContainer,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 12.dp)
+            )
+            TextButton(onClick = onAllow) {
+                Text(stringResource(R.string.nf_inbox_notification_allow))
             }
         }
     }
