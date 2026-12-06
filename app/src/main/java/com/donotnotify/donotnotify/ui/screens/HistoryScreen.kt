@@ -2,6 +2,7 @@ package com.donotnotify.donotnotify.ui.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -51,11 +52,15 @@ fun HistoryScreen(
     onNotificationClick: (SimpleNotification) -> Unit,
     onDeleteNotification: (SimpleNotification) -> Unit,
     onStopMonitoring: (String, String) -> Unit,
-    onResumeMonitoring: (String) -> Unit
+    onResumeMonitoring: (String) -> Unit,
+    // NotiFilter: long-press a notification, or the app's group action, to send the app to the Inbox.
+    onHideApp: ((packageName: String, appName: String) -> Unit)? = null,
+    hiddenApps: Set<String> = emptySet(),
 ) {
     var expandedApps by remember { mutableStateOf(setOf<String>()) }
     var isUnmonitoredAppsExpanded by remember { mutableStateOf(false) }
     var showStopMonitoringDialog by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var showHideAppDialog by remember { mutableStateOf<Pair<String, String>?>(null) }
     var searchQuery by remember { mutableStateOf("") }
 
     val filtered = remember(notifications, searchQuery) { filterNotifications(notifications, searchQuery) }
@@ -88,6 +93,19 @@ fun HistoryScreen(
                 showStopMonitoringDialog = null
             },
             onDismiss = { showStopMonitoringDialog = null }
+        )
+    }
+
+    showHideAppDialog?.let { (packageName, appName) ->
+        ConfirmationDialog(
+            title = stringResource(R.string.nf_hide_app_title, appName),
+            text = stringResource(R.string.nf_hide_app_confirm, appName),
+            confirmLabel = stringResource(R.string.nf_hide),
+            onConfirm = {
+                onHideApp?.invoke(packageName, appName)
+                showHideAppDialog = null
+            },
+            onDismiss = { showHideAppDialog = null }
         )
     }
 
@@ -130,17 +148,29 @@ fun HistoryScreen(
                 deleteContentDescription = deleteDescription,
                 onNotificationClick = onNotificationClick,
                 onDeleteNotification = onDeleteNotification,
+                onLongClickNotification = if (onHideApp == null) null else { notification: SimpleNotification ->
+                    val pkg = notification.packageName
+                    if (pkg != null && pkg !in hiddenApps) {
+                        showHideAppDialog = pkg to (notification.appLabel ?: pkg)
+                    }
+                },
                 groupAction = { group ->
-                    Row(
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(8.dp),
-                        horizontalArrangement = Arrangement.Center
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         TextButton(onClick = {
                             group.packageName?.let { showStopMonitoringDialog = it to group.appName }
                         }) {
                             Text(stringResource(R.string.stop_monitoring_app, group.appName))
+                        }
+                        val pkg = group.packageName
+                        if (onHideApp != null && pkg != null && pkg !in hiddenApps) {
+                            TextButton(onClick = { showHideAppDialog = pkg to group.appName }) {
+                                Text(stringResource(R.string.nf_hide_app_action, group.appName))
+                            }
                         }
                     }
                 }

@@ -1,0 +1,133 @@
+# NotiFilter: tests, builds and publishes the APK of this fork.
+# - Every push and pull request: unit tests + release build + "no INTERNET permission" check.
+# - Merge into main with the signing secrets set: signed APK published as a GitHub Release.
+# Only official actions, pinned to a commit; write access only in the release job.
+name: Build NotiFilter
+
+on:
+  push:
+    branches: [main, notifilter]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notifilter-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Never runs on the upstream repository.
+    if: github.repository != 'anujja/DoNotNotify'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      signed: ${{ steps.apk.outputs.signed }}
+      version: ${{ steps.apk.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Unit tests
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Load signing key (main only)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          NF_KEYSTORE_B64: ${{ secrets.NF_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$NF_KEYSTORE_B64" ]; then
+            echo "::warning::NF_KEYSTORE_B64 is not set: the APK stays unsigned and no release is published."
+            exit 0
+          fi
+          echo "$NF_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/notifilter.jks"
+          echo "NF_KEYSTORE_FILE=$RUNNER_TEMP/notifilter.jks" >> "$GITHUB_ENV"
+
+      - name: Build release APK
+        env:
+          NF_KEYSTORE_PASSWORD: ${{ secrets.NF_KEYSTORE_PASSWORD }}
+          NF_KEY_ALIAS: ${{ secrets.NF_KEY_ALIAS }}
+          NF_KEY_PASSWORD: ${{ secrets.NF_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/notifilter.jks"
+
+      - name: Check permissions and signature
+        id: apk
+        run: |
+          set -euo pipefail
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          VERSION=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          if [ -f app/build/outputs/apk/release/app-release.apk ]; then
+            SRC=app/build/outputs/apk/release/app-release.apk; SIGNED=true
+          else
+            SRC=app/build/outputs/apk/release/app-release-unsigned.apk; SIGNED=false
+          fi
+          mkdir -p out
+          DEST="out/NotiFilter-$VERSION$( [ "$SIGNED" = true ] || echo -unsigned ).apk"
+          cp "$SRC" "$DEST"
+
+          echo "## Permissions" >> "$GITHUB_STEP_SUMMARY"
+          "$BUILD_TOOLS/aapt2" dump permissions "$DEST" | tee permissions.txt
+          sed 's/^/    /' permissions.txt >> "$GITHUB_STEP_SUMMARY"
+          if grep -q "android.permission.INTERNET" permissions.txt; then
+            echo "::error::The APK requests the INTERNET permission. NotiFilter must stay offline."
+            exit 1
+          fi
+
+          if [ "$SIGNED" = true ]; then
+            echo "## Signing certificate" >> "$GITHUB_STEP_SUMMARY"
+            "$BUILD_TOOLS/apksigner" verify --print-certs "$DEST" | tee certs.txt
+            sed 's/^/    /' certs.txt >> "$GITHUB_STEP_SUMMARY"
+          fi
+          (cd out && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          echo "signed=$SIGNED" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: notifilter-apk
+          path: out/
+          retention-days: 14
+
+  release:
+    needs: build
+    if: >-
+      needs.build.outputs.signed == 'true' &&
+      github.event_name != 'pull_request' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download APK
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: notifilter-apk
+          path: out
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          TAG="v$VERSION"
+          NOTES="NotiFilter $VERSION, built from ${GITHUB_SHA::7}. Check the APK against SHA256SUMS.txt before installing."
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$TAG" out/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" out/* --title "NotiFilter $VERSION" --notes "$NOTES" --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY"
+          fi

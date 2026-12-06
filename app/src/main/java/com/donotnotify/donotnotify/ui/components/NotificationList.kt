@@ -3,8 +3,10 @@ package com.donotnotify.donotnotify.ui.components
 import android.graphics.Bitmap
 import android.text.format.DateUtils
 import android.widget.Toast
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -136,6 +138,9 @@ fun LazyListScope.notificationGroups(
     onNotificationClick: (SimpleNotification) -> Unit,
     onDeleteNotification: (SimpleNotification) -> Unit,
     groupAction: (@Composable (NotificationGroup) -> Unit)? = null,
+    // NotiFilter: long-press (History → "Masquer cette appli") and swipe-to-delete (Inbox).
+    onLongClickNotification: ((SimpleNotification) -> Unit)? = null,
+    swipeToDelete: Boolean = false,
 ) {
     groups.forEach { group ->
         val expanded = group.appName in expandedApps
@@ -151,13 +156,21 @@ fun LazyListScope.notificationGroups(
             key = { index, n -> "${group.appName}_${index}_${n.id ?: n.timestamp}" },
             contentType = { _, _ -> "notification" }
         ) { _, notification ->
-            NotificationCard(
-                notification = notification,
-                ongoingMessage = ongoingMessage,
-                deleteContentDescription = deleteContentDescription,
-                onClick = { onNotificationClick(notification) },
-                onDelete = { onDeleteNotification(notification) },
-            )
+            val card = @Composable {
+                NotificationCard(
+                    notification = notification,
+                    ongoingMessage = ongoingMessage,
+                    deleteContentDescription = deleteContentDescription,
+                    onClick = { onNotificationClick(notification) },
+                    onDelete = { onDeleteNotification(notification) },
+                    onLongClick = onLongClickNotification?.let { handler -> { handler(notification) } },
+                )
+            }
+            if (swipeToDelete) {
+                SwipeToDelete(onDelete = { onDeleteNotification(notification) }) { card() }
+            } else {
+                card()
+            }
         }
     }
 }
@@ -205,6 +218,7 @@ fun AppGroupHeader(
 }
 
 /** Title, text and relative time; the app is implied by the group header above. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun NotificationCard(
     notification: SimpleNotification,
@@ -212,13 +226,20 @@ fun NotificationCard(
     deleteContentDescription: String,
     onClick: () -> Unit,
     onDelete: () -> Unit,
+    onLongClick: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     ElevatedCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp, horizontal = 8.dp)
-            .clickable(onClick = onClick)
+            .then(
+                if (onLongClick != null) {
+                    Modifier.combinedClickable(onClick = onClick, onLongClick = onLongClick)
+                } else {
+                    Modifier.clickable(onClick = onClick)
+                }
+            )
     ) {
         Row(
             modifier = Modifier.padding(start = 16.dp),

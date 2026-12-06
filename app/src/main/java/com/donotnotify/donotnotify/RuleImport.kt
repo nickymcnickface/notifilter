@@ -27,7 +27,9 @@ const val RULE_EXPORT_VERSION = 2
 data class RuleExport(
     val version: Int = RULE_EXPORT_VERSION,
     val locale: String? = null,
-    val rules: List<BlockerRule> = emptyList()
+    val rules: List<BlockerRule> = emptyList(),
+    /** NotiFilter: hidden apps and Inbox settings; absent from upstream DoNotNotify files. */
+    val notifilter: NotiFilterBackup? = null
 )
 
 /**
@@ -58,7 +60,9 @@ sealed interface ImportResult {
     data class Success(
         val rules: List<BlockerRule>,
         val locale: String?,
-        val droppedCount: Int
+        val droppedCount: Int,
+        /** NotiFilter: the file's hidden apps and Inbox settings, already sanitized. */
+        val notifilter: NotiFilterBackup? = null
     ) : ImportResult
 
     data class Error(val reason: ImportError) : ImportResult
@@ -89,6 +93,7 @@ object RuleImport {
 
         val rawRules: List<BlockerRule?>
         val locale: String?
+        var notifilter: NotiFilterBackup? = null
         when {
             root.isJsonArray -> {
                 rawRules = try {
@@ -119,6 +124,14 @@ object RuleImport {
                 locale = (obj.get("locale") ?: obj.get("a"))
                     ?.takeIf { it.isJsonPrimitive }
                     ?.asString
+                // NotiFilter: optional; a malformed block is ignored rather than failing the rules.
+                notifilter = obj.get("notifilter")?.takeIf { it.isJsonObject }?.let { el ->
+                    try {
+                        NotiFilterBackup.sanitize(gson.fromJson(el, NotiFilterBackup::class.java))
+                    } catch (e: Exception) {
+                        null
+                    }
+                }
             }
             else -> return ImportResult.Error(ImportError.SchemaMismatch)
         }
@@ -139,11 +152,13 @@ object RuleImport {
         }
 
         return when {
-            sanitized.isNotEmpty() -> ImportResult.Success(sanitized, locale, dropped)
+            sanitized.isNotEmpty() -> ImportResult.Success(sanitized, locale, dropped, notifilter)
+            // NotiFilter: a backup with hidden apps or settings but no rules is still useful.
+            rawRules.isEmpty() && notifilter != null -> ImportResult.Success(emptyList(), locale, 0, notifilter)
             rawRules.isEmpty() -> ImportResult.Error(ImportError.Empty)
             // Had content, but every rule was invalid: surface as a (0-rule) success
             // carrying the dropped count so the UI can tell the user nothing was added.
-            else -> ImportResult.Success(emptyList(), locale, dropped)
+            else -> ImportResult.Success(emptyList(), locale, dropped, notifilter)
         }
     }
 

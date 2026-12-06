@@ -26,6 +26,7 @@ class NotificationBlockerService : NotificationListenerService() {
     private lateinit var unmonitoredAppsStorage: UnmonitoredAppsStorage
     private lateinit var appInfoStorage: AppInfoStorage
     private lateinit var throttleStorage: ThrottleStorage
+    private lateinit var hiddenAppsStorage: HiddenAppsStorage
     private lateinit var powerManager: PowerManager
     private lateinit var keyguardManager: KeyguardManager
 
@@ -90,6 +91,7 @@ class NotificationBlockerService : NotificationListenerService() {
         unmonitoredAppsStorage = UnmonitoredAppsStorage(this)
         appInfoStorage = AppInfoStorage(this)
         throttleStorage = ThrottleStorage(this)
+        hiddenAppsStorage = HiddenAppsStorage(this)
         powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
         keyguardManager = getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
     }
@@ -115,8 +117,38 @@ class NotificationBlockerService : NotificationListenerService() {
 
         val notification = sbn.notification
         val title = notification.extras.getCharSequence("android.title")?.toString()
-        val text = notification.extras.getCharSequence("android.text")?.toString()
+        var text = notification.extras.getCharSequence("android.text")?.toString()
         val currentTime = System.currentTimeMillis()
+
+        // NotiFilter (F1, F4, F5): a hidden app's notification goes to the Inbox before any rule
+        // is consulted. Settings are only read for apps on the hidden list.
+        val hideMode = hiddenAppsStorage.modeFor(packageName)
+        val hideDecision = if (hideMode == null) {
+            HidingPolicy.Decision.SHOW
+        } else {
+            HidingPolicy.decide(
+                notificationFacts(sbn, title, text),
+                hideMode,
+                InboxPause.isPaused(this),
+                InboxSettings.otpPassthrough(this),
+                InboxSettings.priorityKeywords(this),
+            )
+        }
+        if (hideDecision == HidingPolicy.Decision.SUMMARY) {
+            cancelSummaryIfOrphaned(packageName, sbn.groupKey, summaryKey = sbn.key, ignoreKey = null)
+            return
+        }
+        val hidden = hideDecision == HidingPolicy.Decision.HIDE
+
+        if (hidden && title.isNullOrBlank() && text.isNullOrBlank()) {
+            // A custom-layout notification: keep its ticker text if it has one, else just hide it.
+            text = notification.tickerText?.toString()
+            if (text.isNullOrBlank()) {
+                cancelNotification(sbn.key)
+                if (sbn.isGroup) cancelSummaryIfOrphaned(packageName, sbn.groupKey, null, ignoreKey = sbn.key)
+                return
+            }
+        }
 
         if (title.isNullOrBlank() && text.isNullOrBlank()) {
             Log.i(TAG, "Ignoring notification with no title and text from ${sbn.packageName}")
@@ -163,7 +195,12 @@ class NotificationBlockerService : NotificationListenerService() {
         // first enabled match wins; STACK never gates like allowlist).
         // A paused rule set behaves like an empty one: nothing is blocked, stacked or
         // throttled, history is still recorded, and each rule keeps its own enabled flag.
-        val rules = if (RulesPause.isPaused(this)) emptyList() else ruleStorage.getRules()
+        // NotiFilter: a hidden notification skips the rules, and "Pause" lets everything through.
+        val rules = if (hidden || RulesPause.isPaused(this) || InboxPause.isPaused(this)) {
+            emptyList()
+        } else {
+            ruleStorage.getRules()
+        }
         val wasOngoing = (sbn.notification.flags and Notification.FLAG_ONGOING_EVENT) != 0
         val matchContext = MatchContext.now(deviceInUse = isDeviceInUse())
         val decision = RuleMatcher.planNotificationDecision(
@@ -192,7 +229,11 @@ class NotificationBlockerService : NotificationListenerService() {
             false
         }
 
-        if (isBlocked) {
+        if (hidden) {
+            Log.i(TAG, "Hiding notification from $packageName (Inbox)")
+            cancelNotification(sbn.key)
+            if (sbn.isGroup) cancelSummaryIfOrphaned(packageName, sbn.groupKey, null, ignoreKey = sbn.key)
+        } else if (isBlocked) {
             // Cancel immediately on binder thread
             if (wasOngoing) {
                 Log.w(TAG, "Attempting to block an ongoing notification. Cancellation may not be possible.")
@@ -241,7 +282,9 @@ class NotificationBlockerService : NotificationListenerService() {
 
         // Debounce check on binder thread
         val notificationKey = sbn.key
-        val isDuplicate = recentlyBlocked.containsKey(notificationKey) && currentTime - (recentlyBlocked[notificationKey] ?: 0) < DEBOUNCE_PERIOD_MS
+        // NotiFilter: hidden notifications skip the debounce — a chat updating the same
+        // notification within 5 s still brings a new message, and storage drops exact repeats.
+        val isDuplicate = !hidden && recentlyBlocked.containsKey(notificationKey) && currentTime - (recentlyBlocked[notificationKey] ?: 0) < DEBOUNCE_PERIOD_MS
 
         if (isDuplicate) {
             Log.i(TAG, "Ignoring duplicate for history/stats")
@@ -272,17 +315,18 @@ class NotificationBlockerService : NotificationListenerService() {
             historyExecutor.execute {
                 try {
                     ruleStorage.incrementHitCounts(hitRuleIds)
-                    if (isBlocked || throttleBlocked) {
+                    if (hidden || isBlocked || throttleBlocked) {
                         val isNew = blockedNotificationHistoryStorage.saveNotification(simpleNotification)
                         if (isNew) {
                             statsStorage.incrementBlockedNotificationsCount()
                         }
+                        InboxNotifier.requestRefresh(this)
                     } else {
                         if (!unmonitoredAppsStorage.isAppUnmonitored(packageName)) {
                             notificationHistoryStorage.saveNotification(simpleNotification)
                         }
                     }
-                    sendBroadcast(Intent(ACTION_HISTORY_UPDATED))
+                    sendBroadcast(Intent(ACTION_HISTORY_UPDATED).setPackage(BuildConfig.APPLICATION_ID))
                 } catch (e: Exception) {
                     Log.e(TAG, "Failed to save notification data", e)
                 }
@@ -306,6 +350,8 @@ class NotificationBlockerService : NotificationListenerService() {
         SetupState.recordListenerAlive(this)
         PrebuiltRuleReconciler.reconcileIfLocaleChanged(this)
         Log.i(TAG, "Listener connected")
+        // NotiFilter: (re)draw the Inbox notification after boot, update or rebind.
+        InboxNotifier.requestRefresh(this)
         // Restart-safety: cancel any of our own stacks that survived a process
         // restart and clear the in-memory registry (no orphans / no id reuse).
         try {
@@ -318,6 +364,8 @@ class NotificationBlockerService : NotificationListenerService() {
     override fun onNotificationRemoved(sbn: StatusBarNotification?) {
         super.onNotificationRemoved(sbn)
         if (sbn == null || sbn.packageName != BuildConfig.APPLICATION_ID) return
+        // NotiFilter: the Inbox notification comes back with the next hidden notification.
+        if (sbn.id == InboxNotifier.NOTIFICATION_ID) return
         // One of our own stack notifications was dismissed — keep the registry in sync.
         try {
             StackedNotificationManager.onOurNotificationRemoved(
@@ -349,6 +397,53 @@ class NotificationBlockerService : NotificationListenerService() {
             }
         } catch (e: InterruptedException) {
             historyExecutor.shutdownNow()
+        }
+    }
+
+    /** NotiFilter: what [HidingPolicy] needs to know about a notification. */
+    private fun notificationFacts(sbn: StatusBarNotification, title: String?, text: String?): NotificationFacts {
+        val n = sbn.notification
+        val extras = n.extras
+        val template = extras.getString(Notification.EXTRA_TEMPLATE).orEmpty()
+        // Android infers a group from the conversation title for apps that predate the flag.
+        val isGroupConversation = extras.getBoolean("android.isGroupConversation", false) ||
+            (template.endsWith("MessagingStyle") && !extras.getCharSequence("android.conversationTitle").isNullOrBlank())
+        return NotificationFacts(
+            packageName = sbn.packageName,
+            title = title,
+            text = text,
+            bigText = extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString(),
+            category = n.category,
+            isOngoing = (n.flags and Notification.FLAG_ONGOING_EVENT) != 0,
+            isForegroundService = (n.flags and Notification.FLAG_FOREGROUND_SERVICE) != 0,
+            isNoClear = (n.flags and Notification.FLAG_NO_CLEAR) != 0,
+            isMedia = template.contains("Media") || extras.containsKey("android.mediaSession"),
+            isGroupSummary = (n.flags and Notification.FLAG_GROUP_SUMMARY) != 0,
+            isGroupConversation = isGroupConversation,
+        )
+    }
+
+    /**
+     * NotiFilter: cancels a hidden app's group summary once no visible child is left under it.
+     * Cancelling a summary also cancels its children, so it never happens while one remains
+     * (a one-time code, or a private message in "groups only" mode).
+     *
+     * @param summaryKey the summary being posted, when that is what triggered the check.
+     * @param ignoreKey a child just cancelled, which may still be listed as active.
+     */
+    private fun cancelSummaryIfOrphaned(packageName: String, groupKey: String, summaryKey: String?, ignoreKey: String?) {
+        try {
+            val sameGroup = (activeNotifications ?: emptyArray())
+                .filter { it.packageName == packageName && it.groupKey == groupKey }
+            fun isSummary(s: StatusBarNotification) = (s.notification.flags and Notification.FLAG_GROUP_SUMMARY) != 0
+            val key = summaryKey ?: sameGroup.firstOrNull {
+                isSummary(it) &&
+                    (it.notification.flags and (Notification.FLAG_ONGOING_EVENT or Notification.FLAG_FOREGROUND_SERVICE)) == 0
+            }?.key ?: return
+            val visibleChildren = sameGroup.filter { it.key != key && it.key != ignoreKey && !isSummary(it) }
+            if (visibleChildren.isEmpty()) cancelNotification(key)
+        } catch (e: Exception) {
+            Log.w(TAG, "Group summary check failed for $packageName", e)
         }
     }
 

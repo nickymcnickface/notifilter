@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NotiFilter : textes français, séparés du strings.xml amont pour faciliter les fusions. -->
+<resources>
+    <string name="nf_tab_inbox">Inbox</string>
+
+    <!-- Notification Inbox (F2) -->
+    <string name="nf_channel_inbox">Inbox</string>
+    <string name="nf_channel_inbox_desc">Le résumé permanent des notifications mises de côté par NotiFilter.</string>
+    <string name="nf_inbox_empty">Inbox vide</string>
+    <plurals name="nf_inbox_count">
+        <item quantity="one">Inbox · %1$d notification</item>
+        <item quantity="many">Inbox · %1$d notifications</item>
+        <item quantity="other">Inbox · %1$d notifications</item>
+    </plurals>
+    <string name="nf_inbox_public">Inbox (%1$d)</string>
+    <string name="nf_inbox_more">+%1$d autres</string>
+    <string name="nf_inbox_paused">Masquage en pause</string>
+    <string name="nf_inbox_paused_until">Masquage en pause jusqu’à %1$s</string>
+    <string name="nf_action_pause_1h">Pause 1 h</string>
+    <string name="nf_action_resume">Reprendre</string>
+
+    <!-- Tuile des réglages rapides (F6) -->
+    <string name="nf_tile_label">NotiFilter</string>
+    <string name="nf_tile_active">Masquage actif</string>
+    <string name="nf_tile_paused">En pause</string>
+
+    <!-- Écran Inbox (F3) -->
+    <string name="nf_inbox_empty_title">Ton Inbox est vide</string>
+    <string name="nf_inbox_empty_desc">Les notifications des applis masquées, et celles bloquées par une règle, attendent ici jusqu’à ce que tu les balaies.</string>
+    <string name="nf_clear_inbox">Vider l’inbox</string>
+    <string name="nf_clear_inbox_title">Vider l’Inbox ?</string>
+    <plurals name="nf_clear_inbox_confirm">
+        <item quantity="one">%1$d notification sera supprimée.</item>
+        <item quantity="many">Les %1$d notifications seront supprimées.</item>
+        <item quantity="other">Les %1$d notifications seront supprimées.</item>
+    </plurals>
+    <string name="nf_delete_entry">Supprimer</string>
+    <string name="nf_entry_deleted">Notification supprimée</string>
+    <string name="nf_undo">Annuler</string>
+    <string name="nf_delete_app_entries">Tout supprimer</string>
+    <string name="nf_delete_app_entries_title">Tout supprimer ?</string>
+    <string name="nf_delete_app_entries_confirm">Toutes les notifications de %1$s quitteront l’Inbox.</string>
+    <string name="nf_unhide_app">Ne plus masquer</string>
+    <string name="nf_copy">Copier</string>
+    <string name="nf_toast_inbox_cleared">Inbox vidée</string>
+    <string name="nf_toast_app_unhidden">Appli plus masquée</string>
+    <string name="nf_toast_app_hidden">%1$s va désormais dans l’Inbox</string>
+
+    <!-- Applis masquées (F1, F4) -->
+    <string name="nf_hidden_apps_title">Applis masquées</string>
+    <string name="nf_hidden_apps_count">Applis masquées (%1$d)</string>
+    <plurals name="nf_hidden_apps_summary">
+        <item quantity="one">%1$d appli va dans l’Inbox</item>
+        <item quantity="many">%1$d applis vont dans l’Inbox</item>
+        <item quantity="other">%1$d applis vont dans l’Inbox</item>
+    </plurals>
+    <string name="nf_hidden_apps_desc">Les notifications des applis cochées n’arrivent jamais dans le volet : elles attendent dans l’Inbox. Les appels, alarmes, médias et codes à usage unique passent toujours.</string>
+    <string name="nf_mode_all">Tout</string>
+    <string name="nf_mode_groups_only">Groupes seulement</string>
+    <string name="nf_hide">Masquer</string>
+    <string name="nf_hide_app_title">Masquer %1$s ?</string>
+    <string name="nf_hide_app_confirm">Les notifications de %1$s iront directement dans l’Inbox.</string>
+    <string name="nf_hide_app_action">Masquer %1$s</string>
+
+    <!-- Réglages -->
+    <string name="nf_settings_section_inbox">Inbox</string>
+    <string name="nf_otp_title">Laisser passer les codes à usage unique</string>
+    <string name="nf_otp_desc">Les codes de vérification arrivent dans le volet, même depuis une appli masquée.</string>
+    <string name="nf_keywords_title">Mots-clés prioritaires</string>
+    <string name="nf_keywords_desc">Une notification qui contient un de ces mots arrive toujours dans le volet. Un par ligne ou séparés par des virgules.</string>
+    <string name="nf_keywords_placeholder">urgent, école</string>
+    <string name="nf_hide_when_empty_title">Masquer la notification Inbox quand elle est vide</string>
+    <string name="nf_hide_when_empty_desc">Sinon, elle reste toujours dans le volet.</string>
+    <string name="nf_inbox_retention">Conservation de l’Inbox</string>
+    <string name="nf_inbox_retention_desc">Les entrées plus anciennes sont supprimées (%1$d à %2$d jours).</string>
+    <string name="nf_imported_hidden_apps">Applis masquées importées : %1$d</string>
+</resources>

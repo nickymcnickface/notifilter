@@ -22,6 +22,8 @@ permissions:
 
 jobs:
   listing:
+    # NotiFilter: Play Store listing only runs on the upstream repository.
+    if: github.repository == 'anujja/DoNotNotify'
     runs-on: ubuntu-latest
 
     steps:
