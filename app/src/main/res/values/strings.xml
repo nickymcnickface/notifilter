@@ -299,8 +299,8 @@
     <string name="setup_oem_done">I\'ve done this</string>
     <string name="setup_oem_failed">Couldn\'t open the settings screen. Please find the autostart or background-activity settings on your phone manually and allow NotiFilter.</string>
 
-    <string name="setup_post_notif_title">Allow NotiFilter to post notifications</string>
-    <string name="setup_post_notif_body">Stack rules re-post grouped notifications under NotiFilter. Android 13+ requires you to allow this app to post notifications, or stacking will be inactive.</string>
+    <string name="setup_post_notif_title">Show the Inbox in the notification shade</string>
+    <string name="setup_post_notif_body">Like Spren, NotiFilter keeps one quiet notification in the shade: how many notifications it hid, per app, and the latest ones. Android only shows it if you allow NotiFilter to post notifications.</string>
     <string name="setup_post_notif_cta">Allow notifications</string>
     <string name="setup_post_notif_granted">Allowed</string>
 

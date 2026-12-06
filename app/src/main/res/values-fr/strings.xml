@@ -314,8 +314,8 @@
     <string name="stack_overflow_more">+%d de plus</string>
     <string name="stack_warning_notifications_disabled">Groupement inactif — les notifications sont désactivées pour NotiFilter. Appuyez pour activer.</string>
     <string name="stack_warning_channel_disabled">Groupement inactif — le canal des notifications groupées est désactivé. Appuyez pour activer.</string>
-    <string name="setup_post_notif_title">Autoriser NotiFilter à envoyer des notifications</string>
-    <string name="setup_post_notif_body">Les règles de groupement republient les notifications groupées sous NotiFilter. Android 13+ exige que vous autorisiez cette application à envoyer des notifications, sinon le groupement sera inactif.</string>
+    <string name="setup_post_notif_title">Afficher l’Inbox dans le volet</string>
+    <string name="setup_post_notif_body">Comme Spren, NotiFilter garde une notification discrète dans le volet : le nombre de notifications masquées, par appli, et les dernières. Android ne l’affiche que si tu autorises NotiFilter à envoyer des notifications.</string>
     <string name="setup_post_notif_cta">Autoriser les notifications</string>
     <string name="setup_post_notif_granted">Autorisé</string>
     <string name="rules_file_too_large">Le fichier de règles est trop volumineux.</string>

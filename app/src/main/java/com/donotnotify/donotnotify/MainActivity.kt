@@ -94,6 +94,8 @@ class MainActivity : ComponentActivity() {
     private lateinit var hideRuleStorage: HideRuleStorage
     private var hideRules by mutableStateOf<List<HideRule>>(emptyList())
     private var inboxPausedUntil by mutableStateOf(0L)
+    // NotiFilter: whether Android lets the Inbox notification reach the shade.
+    private var inboxNotificationShown by mutableStateOf(true)
     private var hideRuleWizard by mutableStateOf<HideRuleWizardRequest?>(null)
     private var openInboxRequests by mutableStateOf(0)
     private var openRulesRequests by mutableStateOf(0)
@@ -171,6 +173,7 @@ class MainActivity : ComponentActivity() {
         hideRules = hideRuleStorage.getAll()
         rulesPaused = RulesPause.isPaused(this)
         inboxPausedUntil = InboxPause.pausedUntil(this)
+        inboxNotificationShown = SetupState.canShowInboxNotification(this)
         // Draws the Inbox notification once notification access or permission has just been granted.
         InboxNotifier.requestRefresh(this)
     }
@@ -782,6 +785,10 @@ class MainActivity : ComponentActivity() {
                     Toast.makeText(context, context.getString(R.string.nf_toast_app_unhidden, appName), Toast.LENGTH_SHORT).show()
                 },
                 onOpenRules = { openRulesRequests++ },
+                notificationShown = inboxNotificationShown,
+                onNotificationAccessChecked = {
+                    inboxNotificationShown = SetupState.canShowInboxNotification(context)
+                },
                 onResumeHiding = {
                     RulesPause.setPaused(context, false)
                     // The parameter of the same name shadows the activity's state.

@@ -1,11 +1,16 @@
 package com.donotnotify.donotnotify.setup
 
+import android.app.NotificationManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.net.Uri
 import android.os.PowerManager
+import android.provider.Settings
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import com.donotnotify.donotnotify.InboxNotifier
 
 object SetupState {
     const val CURRENT_SETUP_VERSION = 1
@@ -29,10 +34,46 @@ object SetupState {
         ) == PackageManager.PERMISSION_GRANTED
     }
 
-    /** True only when the runtime permission step is relevant (33+, not yet granted). */
-    fun needsPostNotificationsStep(context: Context): Boolean =
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            !isPostNotificationsGranted(context)
+    /**
+     * NotiFilter: whether the permanent Inbox notification can reach the notification shade —
+     * the runtime permission (Android 13+), the app's own "allow notifications" switch, and the
+     * Inbox category, which the user can turn off by itself.
+     */
+    fun canShowInboxNotification(context: Context): Boolean {
+        if (!isPostNotificationsGranted(context)) return false
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return false
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = context.getSystemService(NotificationManager::class.java)
+                ?.getNotificationChannel(InboxNotifier.CHANNEL_ID)
+            if (channel != null && channel.importance == NotificationManager.IMPORTANCE_NONE) return false
+        }
+        return true
+    }
+
+    /**
+     * The wizard's notification step: NotiFilter's Inbox lives in the shade, so the step shows
+     * whenever its notification can't, on every Android version (not just 13+).
+     */
+    fun needsPostNotificationsStep(context: Context): Boolean = !canShowInboxNotification(context)
+
+    /**
+     * Where the user turns NotiFilter's notifications back on: the Inbox category when only it
+     * is off, else the app's notification settings (the app's info page before Android 8).
+     */
+    fun notificationSettingsIntent(context: Context): Intent {
+        val pkg = context.packageName
+        return when {
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.O ->
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$pkg"))
+            isPostNotificationsGranted(context) &&
+                NotificationManagerCompat.from(context).areNotificationsEnabled() ->
+                Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, pkg)
+                    .putExtra(Settings.EXTRA_CHANNEL_ID, InboxNotifier.CHANNEL_ID)
+            else ->
+                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, pkg)
+        }.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
 
     fun isIgnoringBatteryOptimizations(context: Context): Boolean {
         val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager

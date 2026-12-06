@@ -80,7 +80,11 @@ object InboxNotifier {
                 nm.cancel(NOTIFICATION_ID)
                 return
             }
-            if (!canPost(context, nm)) return
+            if (!canPost(context, nm)) {
+                // The Inbox tab shows a banner with the fix; see SetupState.canShowInboxNotification.
+                Log.i(TAG, "Notifications not allowed: Inbox notification not shown")
+                return
+            }
             ensureChannel(context)
             nm.notify(NOTIFICATION_ID, build(context, summary, paused, pausedUntil))
         } catch (e: SecurityException) {

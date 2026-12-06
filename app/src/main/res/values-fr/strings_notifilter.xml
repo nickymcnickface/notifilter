@@ -28,6 +28,8 @@
     <string name="nf_tile_paused">En pause</string>
 
     <!-- Écran Inbox -->
+    <string name="nf_inbox_notification_off">NotiFilter n’a pas le droit d’envoyer des notifications : l’Inbox n’apparaît pas dans le volet.</string>
+    <string name="nf_inbox_notification_allow">Autoriser</string>
     <string name="nf_inbox_empty_title">Ton Inbox est vide</string>
     <string name="nf_inbox_empty_desc">Les notifications masquées par tes règles attendent ici jusqu’à ce que tu les archives. Archivées, elles restent dans l’Historique.</string>
     <plurals name="nf_hide_rules_count">
