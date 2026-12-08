@@ -58,8 +58,8 @@
 
     <!-- Rules screen -->
     <string name="no_rules_created">Aucune règle</string>
-    <string name="no_rules_created_desc">Crée une règle pour envoyer les notifications de tes applis dans l’Inbox au lieu du volet. Tu peux aussi faire un appui long sur une notification dans l’Historique.</string>
-    <string name="rules_auto_block_desc">Les notifications masquées par les règles ci-dessous attendent dans l’Inbox. Désactive pour tout afficher à nouveau.</string>
+    <string name="no_rules_created_desc">Créez une règle pour envoyer les notifications de vos applis dans l’Inbox au lieu du volet. Vous pouvez aussi faire un appui long sur une notification dans l’Historique.</string>
+    <string name="rules_auto_block_desc">Les notifications masquées par les règles ci-dessous attendent dans l’Inbox. Désactivez pour tout afficher à nouveau.</string>
     <string name="rules_master_switch_label">Masquage actif</string>
     <string name="more_options">Plus d\'options</string>
     <string name="rule_card_title_contains">Le titre contient \"%1$s\"</string>
@@ -315,7 +315,7 @@
     <string name="stack_warning_notifications_disabled">Groupement inactif — les notifications sont désactivées pour NotiFilter. Appuyez pour activer.</string>
     <string name="stack_warning_channel_disabled">Groupement inactif — le canal des notifications groupées est désactivé. Appuyez pour activer.</string>
     <string name="setup_post_notif_title">Afficher l’Inbox dans le volet</string>
-    <string name="setup_post_notif_body">Comme Spren, NotiFilter garde une notification discrète dans le volet : le nombre de notifications masquées, par appli, et les dernières. Android ne l’affiche que si tu autorises NotiFilter à envoyer des notifications.</string>
+    <string name="setup_post_notif_body">Comme Spren, NotiFilter garde une notification discrète dans le volet : le nombre de notifications masquées, par appli, et les dernières. Android ne l’affiche que si vous autorisez NotiFilter à envoyer des notifications.</string>
     <string name="setup_post_notif_cta">Autoriser les notifications</string>
     <string name="setup_post_notif_granted">Autorisé</string>
     <string name="rules_file_too_large">Le fichier de règles est trop volumineux.</string>

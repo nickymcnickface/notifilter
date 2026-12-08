@@ -88,6 +88,7 @@ object InboxSettings {
     private const val KEY_OTP = "otp_passthrough"
     private const val KEY_KEYWORDS = "priority_keywords"
     private const val KEY_HIDE_WHEN_EMPTY = "hide_notification_when_empty"
+    private const val KEY_CONFIRM_OPEN = "confirm_before_open"
 
     fun otpPassthrough(context: Context): Boolean =
         NotiFilterPrefs.get(context).getBoolean(KEY_OTP, true)
@@ -106,6 +107,16 @@ object InboxSettings {
 
     fun setHideNotificationWhenEmpty(context: Context, value: Boolean) =
         NotiFilterPrefs.get(context).edit().putBoolean(KEY_HIDE_WHEN_EMPTY, value).apply()
+
+    /**
+     * 7.4-nf.4: off by default, a tap on an Inbox entry opens its app at once (and archives the
+     * entry). On, the tap first shows the entry's details, as before.
+     */
+    fun confirmBeforeOpen(context: Context): Boolean =
+        NotiFilterPrefs.get(context).getBoolean(KEY_CONFIRM_OPEN, false)
+
+    fun setConfirmBeforeOpen(context: Context, value: Boolean) =
+        NotiFilterPrefs.get(context).edit().putBoolean(KEY_CONFIRM_OPEN, value).apply()
 }
 
 /**

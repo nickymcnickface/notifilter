@@ -178,8 +178,11 @@ class MainActivity : ComponentActivity() {
         InboxNotifier.requestRefresh(this)
     }
 
-    /** NotiFilter: fires the notification's own action if still cached, else opens its app. */
-    private fun openNotification(context: Context, notification: SimpleNotification) {
+    /**
+     * NotiFilter: fires the notification's own action if still cached, else opens its app.
+     * False when neither could be done (the user is told so).
+     */
+    private fun openNotification(context: Context, notification: SimpleNotification): Boolean {
         val action = notification.id?.let { NotificationActionRepository.getAction(it) }
         if (action != null) {
             try {
@@ -188,17 +191,31 @@ class MainActivity : ComponentActivity() {
                     options.setPendingIntentBackgroundActivityStartMode(android.app.ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_ALWAYS)
                 }
                 action.send(context, 0, Intent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), null, null, null, options.toBundle())
-                return
+                return true
             } catch (e: Exception) {
                 // Fall through to launching the app.
             }
         }
         val launch = notification.packageName?.let { packageManager.getLaunchIntentForPackage(it) }
         if (launch != null) {
-            startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } else {
-            Toast.makeText(context, context.getString(R.string.toast_action_unavailable), Toast.LENGTH_SHORT).show()
+            try {
+                startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                return true
+            } catch (e: Exception) {
+                // Reported below.
+            }
         }
+        Toast.makeText(context, context.getString(R.string.toast_action_unavailable), Toast.LENGTH_SHORT).show()
+        return false
+    }
+
+    /**
+     * NotiFilter (7.4-nf.4): opening an Inbox entry also archives it. Nothing is archived when
+     * the app could not be opened. Returns what was archived, for "Annuler".
+     */
+    private fun openAndArchive(context: Context, notification: SimpleNotification): List<SimpleNotification> {
+        if (!openNotification(context, notification)) return emptyList()
+        return InboxArchive.archive(context, notification).also { refreshInbox(context) }
     }
 
     private fun refreshInbox(context: Context) {
@@ -435,7 +452,14 @@ class MainActivity : ComponentActivity() {
                 onDismiss = { notificationToShowDetailsDialog = null },
                 onOpen = {
                     notificationToShowDetailsDialog = null
-                    openNotification(context, notification)
+                    val archived = openAndArchive(context, notification)
+                    if (archived.isNotEmpty()) {
+                        Toast.makeText(
+                            context,
+                            context.resources.getQuantityString(R.plurals.nf_archived_count, archived.size, archived.size),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                 },
                 onArchive = {
                     notificationToShowDetailsDialog = null
@@ -766,6 +790,9 @@ class MainActivity : ComponentActivity() {
                 hideRuleCount = hideRules.size,
                 pausedUntil = inboxPausedUntil,
                 onNotificationClick = onBlockedNotificationClick,
+                // Read on each composition: the Settings screen replaces this one while it is open.
+                confirmBeforeOpen = InboxSettings.confirmBeforeOpen(context),
+                onOpen = { notification -> openAndArchive(context, notification) },
                 onArchive = { notification ->
                     InboxArchive.archive(context, notification).also { refreshInbox(context) }
                 },

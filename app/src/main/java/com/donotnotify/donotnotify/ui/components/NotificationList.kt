@@ -5,8 +5,10 @@ import android.text.format.DateUtils
 import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -144,11 +146,22 @@ fun LazyListScope.notificationGroups(
     // and a swipe archive the entry instead of deleting it.
     onLongClickNotification: ((SimpleNotification) -> Unit)? = null,
     archiveMode: Boolean = false,
+    // NotiFilter (7.4-nf.4): in the Inbox, swiping an app's header archives its whole group.
+    onArchiveGroup: ((NotificationGroup) -> Unit)? = null,
 ) {
     groups.forEach { group ->
         val expanded = group.appName in expandedApps
         item(key = "header_${group.appName}", contentType = "appHeader") {
-            AppGroupHeader(group, expanded, appInfoStorage) { onToggleApp(group.appName) }
+            if (archiveMode && onArchiveGroup != null && group.packageName != null) {
+                SwipeToArchive(onArchive = { onArchiveGroup(group) }) {
+                    // Opaque, so the archive hint shows only beside the header as it slides.
+                    Box(modifier = Modifier.background(MaterialTheme.colorScheme.background)) {
+                        AppGroupHeader(group, expanded, appInfoStorage) { onToggleApp(group.appName) }
+                    }
+                }
+            } else {
+                AppGroupHeader(group, expanded, appInfoStorage) { onToggleApp(group.appName) }
+            }
         }
         if (!expanded) return@forEach
         if (groupAction != null) {
