@@ -139,6 +139,8 @@
     <string name="nf_keywords_placeholder">urgent, school</string>
     <string name="nf_hide_when_empty_title">Hide the Inbox notification when empty</string>
     <string name="nf_hide_when_empty_desc">Otherwise it stays in the notification shade at all times.</string>
+    <string name="nf_confirm_open_title">Show details before opening</string>
+    <string name="nf_confirm_open_desc">Tapping an Inbox notification first shows it in full (Open, Copy, Archive). Otherwise its app opens at once. Either way, an opened notification is archived.</string>
     <string name="nf_imported_hide_rules">Hide rules imported: %1$d</string>
 
     <!-- About: credit to the upstream project (this is the one place its name stays) -->

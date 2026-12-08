@@ -26,6 +26,7 @@ class NotiFilterBackupTest {
             otpPassthrough = false,
             priorityKeywords = listOf("urgent"),
             hideNotificationWhenEmpty = true,
+            confirmBeforeOpen = true,
         )
         val json = RuleExportSerializer.toJson(
             RuleExport(

@@ -9,11 +9,13 @@ official app.
 | | Feature |
 | --- | --- |
 | Rules | **"Masquer" (Hide) rules**, made in the Rules tab with a 4-step wizard: as many apps as you like in one rule (or every app, narrowed by words), everything or group conversations only, optional words, a name. Each rule has its own switch; the tab's master switch pauses all hiding. From History: long-press a notification to add its app to a rule. |
-| Inbox | **Inbox tab** (first tab): hidden notifications grouped by app, search. Swipe or tap to **archive** (with Undo), "Archive all" per app or for everything. Archived entries move to History (kept 14 days from archiving, marked "Archived", can be put back). Entries left 30 days are archived by themselves. Nothing is ever deleted from the Inbox directly. |
-| Notification | **Permanent Inbox notification**: silent, count per app, 5 latest entries, only "Inbox (N)" on the lock screen, "Pause 1 h" / "Resume" button. Quick-settings tile to pause or resume. The first-start setup requires allowing NotiFilter's notifications; if they are turned off later, the Inbox tab says so, with a button to fix it. |
+| Inbox | **Inbox tab** (first tab): hidden notifications grouped by app, search. Swipe an entry, or an app's header for its whole group, to **archive** (with Undo); "Archive all" per app or for everything. Tapping an entry opens its app and archives it (Settings → "Show details before opening" brings back the details dialog first). Archived entries move to History (kept 14 days from archiving, marked "Archived", can be put back). Entries left 30 days are archived by themselves. Nothing is ever deleted from the Inbox directly. |
+| Notification | **Permanent Inbox notification**: silent, its status-bar icon shows lines in the tray while the Inbox holds something, count per app, 5 latest entries, only "Inbox (N)" on the lock screen, "Pause 1 h" / "Resume" button. Quick-settings tile to pause or resume. The first-start setup requires allowing NotiFilter's notifications; if they are turned off later, the Inbox tab says so, with a button to fix it. |
 | Exceptions | One-time codes and priority keywords are always shown, even against a rule. Calls, alarms, media, navigation and running services are never hidden. |
 | Advanced | DoNotNotify's content rules (allowlist, stack, throttle) and its prebuilt rules, under Rules → Advanced. Prebuilt rules are never added automatically. Denylist rules are shown as "Hide" rules: what they match also goes to the Inbox. |
 | Backup | Hide rules and Inbox settings are part of the export file; V1 files (hidden apps) still import. |
+
+French texts address the user as « vous » throughout (7.4-nf.4), like DoNotNotify and One UI.
 
 Vocabulary: a notification is **shown** (it reaches the notification shade) or **hidden** (it
 waits in the Inbox); leaving the Inbox is **archiving**. On first start, V2 turns V1's hidden

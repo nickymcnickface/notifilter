@@ -31,7 +31,8 @@ import kotlin.math.roundToInt
 import kotlin.math.sign
 
 /**
- * NotiFilter (G5): swipe an Inbox entry left or right to archive it, as in Spren. Past 35 % of
+ * NotiFilter (G5): swipe an Inbox entry left or right to archive it, as in Spren (since 7.4-nf.4
+ * an app's header too, for its whole group). Past 35 % of
  * the width the card slides out and [onArchive] runs (the screen then offers "Annuler");
  * otherwise it springs back. Built on plain drag gestures so it does not depend on the
  * Material 3 swipe API, which changes between versions.

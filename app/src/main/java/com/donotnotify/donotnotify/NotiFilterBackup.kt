@@ -19,6 +19,7 @@ data class NotiFilterBackup(
     val otpPassthrough: Boolean? = null,
     val priorityKeywords: List<String>? = null,
     val hideNotificationWhenEmpty: Boolean? = null,
+    val confirmBeforeOpen: Boolean? = null,
 ) {
     /** The V1 hidden apps whose mode this version understands. */
     fun hiddenAppModes(): Map<String, HideMode> =
@@ -60,6 +61,7 @@ data class NotiFilterBackup(
                 otpPassthrough = bool("otpPassthrough"),
                 priorityKeywords = keywords?.ifEmpty { null },
                 hideNotificationWhenEmpty = bool("hideNotificationWhenEmpty"),
+                confirmBeforeOpen = bool("confirmBeforeOpen"),
             )
             return if (backup == NotiFilterBackup()) null else backup
         }
@@ -69,6 +71,7 @@ data class NotiFilterBackup(
             otpPassthrough = InboxSettings.otpPassthrough(context),
             priorityKeywords = InboxSettings.priorityKeywords(context),
             hideNotificationWhenEmpty = InboxSettings.hideNotificationWhenEmpty(context),
+            confirmBeforeOpen = InboxSettings.confirmBeforeOpen(context),
         )
 
         /** How many "Masquer" rules an import brings (a V1 file's hidden apps count as rules). */
@@ -93,6 +96,7 @@ data class NotiFilterBackup(
                 InboxSettings.setPriorityKeywords(context, merged)
             }
             backup.hideNotificationWhenEmpty?.let { InboxSettings.setHideNotificationWhenEmpty(context, it) }
+            backup.confirmBeforeOpen?.let { InboxSettings.setConfirmBeforeOpen(context, it) }
             InboxNotifier.requestRefresh(context)
             return added
         }

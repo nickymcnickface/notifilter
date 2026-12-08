@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.ImportExport
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.NotificationsNone
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.PriorityHigh
 import androidx.compose.material.icons.filled.RestartAlt
@@ -98,6 +99,7 @@ fun SettingsScreen(
     // NotiFilter: Inbox settings (F2, F3, F5).
     var otpPassthrough by remember { mutableStateOf(InboxSettings.otpPassthrough(context)) }
     var hideWhenEmpty by remember { mutableStateOf(InboxSettings.hideNotificationWhenEmpty(context)) }
+    var confirmBeforeOpen by remember { mutableStateOf(InboxSettings.confirmBeforeOpen(context)) }
     var keywordsText by remember { mutableStateOf(InboxSettings.priorityKeywords(context).joinToString("\n")) }
 
     val ruleStorage = remember { RuleStorage(context) }
@@ -343,6 +345,22 @@ fun SettingsScreen(
                             hideWhenEmpty = it
                             InboxSettings.setHideNotificationWhenEmpty(context, it)
                             InboxNotifier.requestRefresh(context)
+                        })
+                    }
+                )
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.AutoMirrored.Filled.OpenInNew,
+                    title = stringResource(R.string.nf_confirm_open_title),
+                    subtitle = stringResource(R.string.nf_confirm_open_desc),
+                    onClick = {
+                        confirmBeforeOpen = !confirmBeforeOpen
+                        InboxSettings.setConfirmBeforeOpen(context, confirmBeforeOpen)
+                    },
+                    trailing = {
+                        Switch(checked = confirmBeforeOpen, onCheckedChange = {
+                            confirmBeforeOpen = it
+                            InboxSettings.setConfirmBeforeOpen(context, it)
                         })
                     }
                 )

@@ -59,9 +59,13 @@ import java.util.Date
 
 /**
  * NotiFilter: the Inbox. Notifications hidden by a "Masquer" rule, grouped by app. An entry
- * leaves only when it is archived (swipe or button, with "Annuler"), all at once with "Tout
- * archiver", or by itself after [com.donotnotify.donotnotify.InboxArchive.AUTO_ARCHIVE_DAYS]
- * days. Archived entries stay in History. Opening or leaving the screen never removes anything.
+ * leaves only when it is archived (swipe or button, with "Annuler"), a whole app at once by
+ * swiping its header (7.4-nf.4), everything with "Tout archiver", when it is opened (7.4-nf.4),
+ * or by itself after [com.donotnotify.donotnotify.InboxArchive.AUTO_ARCHIVE_DAYS] days.
+ * Archived entries stay in History. Showing or leaving the screen never removes anything.
+ *
+ * A tap opens the entry's app and archives the entry, unless [confirmBeforeOpen] asks for its
+ * details first ([onNotificationClick]).
  */
 @Composable
 fun InboxScreen(
@@ -71,6 +75,9 @@ fun InboxScreen(
     hideRuleCount: Int,
     pausedUntil: Long,
     onNotificationClick: (SimpleNotification) -> Unit,
+    confirmBeforeOpen: Boolean,
+    /** Opens the entry's app and archives the entry; returns what was archived. */
+    onOpen: (SimpleNotification) -> List<SimpleNotification>,
     onArchive: (SimpleNotification) -> List<SimpleNotification>,
     onArchiveApp: (packageName: String) -> List<SimpleNotification>,
     onArchiveAll: () -> List<SimpleNotification>,
@@ -215,9 +222,18 @@ fun InboxScreen(
                     appInfoStorage = appInfoStorage,
                     ongoingMessage = ongoingMessage,
                     deleteContentDescription = archiveDescription,
-                    onNotificationClick = onNotificationClick,
+                    onNotificationClick = { notification ->
+                        if (confirmBeforeOpen) {
+                            onNotificationClick(notification)
+                        } else {
+                            archiveWithUndo { onOpen(notification) }
+                        }
+                    },
                     onDeleteNotification = { notification -> archiveWithUndo { onArchive(notification) } },
                     archiveMode = true,
+                    onArchiveGroup = { group ->
+                        group.packageName?.let { packageName -> archiveWithUndo { onArchiveApp(packageName) } }
+                    },
                     groupAction = { group ->
                         val packageName = group.packageName
                         Row(

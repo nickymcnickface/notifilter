@@ -24,7 +24,8 @@ import java.util.concurrent.TimeUnit
 /**
  * F2: the permanent, silent "Inbox" notification. It shows how many notifications the Inbox
  * holds, a count per app, the five latest entries when expanded, and only "Inbox (N)" on the
- * lock screen. Its buttons pause hiding for an hour or resume it.
+ * lock screen. Its buttons pause hiding for an hour or resume it. Its status-bar icon changes
+ * when the Inbox holds something (7.4-nf.4): [smallIconFor].
  */
 object InboxNotifier {
     const val NOTIFICATION_ID = 7_777
@@ -118,6 +119,10 @@ object InboxNotifier {
         nm.createNotificationChannel(channel)
     }
 
+    /** An empty tray when the Inbox is empty, a tray with lines in it otherwise. */
+    fun smallIconFor(total: Int): Int =
+        if (total > 0) R.drawable.ic_stat_inbox_full else R.drawable.ic_stat_inbox
+
     private fun build(
         context: Context,
         summary: InboxSummary,
@@ -140,13 +145,13 @@ object InboxNotifier {
         }
 
         val publicVersion = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_stat_inbox)
+            .setSmallIcon(smallIconFor(summary.total))
             .setContentTitle(context.getString(R.string.nf_inbox_public, summary.total))
             .setSubText(pauseText)
             .build()
 
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_stat_inbox)
+            .setSmallIcon(smallIconFor(summary.total))
             .setContentTitle(countText)
             .setContentText(summary.perAppLine().ifEmpty { null })
             .setSubText(pauseText)

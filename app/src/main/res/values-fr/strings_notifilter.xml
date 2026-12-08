@@ -30,8 +30,8 @@
     <!-- Écran Inbox -->
     <string name="nf_inbox_notification_off">NotiFilter n’a pas le droit d’envoyer des notifications : l’Inbox n’apparaît pas dans le volet.</string>
     <string name="nf_inbox_notification_allow">Autoriser</string>
-    <string name="nf_inbox_empty_title">Ton Inbox est vide</string>
-    <string name="nf_inbox_empty_desc">Les notifications masquées par tes règles attendent ici jusqu’à ce que tu les archives. Archivées, elles restent dans l’Historique.</string>
+    <string name="nf_inbox_empty_title">Votre Inbox est vide</string>
+    <string name="nf_inbox_empty_desc">Les notifications masquées par vos règles attendent ici jusqu’à ce que vous les archiviez. Archivées, elles restent dans l’Historique.</string>
     <plurals name="nf_hide_rules_count">
         <item quantity="one">%1$d règle</item>
         <item quantity="many">%1$d règles</item>
@@ -42,9 +42,9 @@
     <string name="nf_archive_inbox_menu">Archiver l’Inbox</string>
     <string name="nf_archive_all_title">Tout archiver ?</string>
     <plurals name="nf_archive_all_confirm">
-        <item quantity="one">%1$d notification quittera l’Inbox. Tu la retrouveras dans l’Historique.</item>
-        <item quantity="many">Les %1$d notifications quitteront l’Inbox. Tu les retrouveras dans l’Historique.</item>
-        <item quantity="other">Les %1$d notifications quitteront l’Inbox. Tu les retrouveras dans l’Historique.</item>
+        <item quantity="one">%1$d notification quittera l’Inbox. Vous la retrouverez dans l’Historique.</item>
+        <item quantity="many">Les %1$d notifications quitteront l’Inbox. Vous les retrouverez dans l’Historique.</item>
+        <item quantity="other">Les %1$d notifications quitteront l’Inbox. Vous les retrouverez dans l’Historique.</item>
     </plurals>
     <plurals name="nf_archived_count">
         <item quantity="one">%1$d notification archivée</item>
@@ -55,7 +55,7 @@
     <string name="nf_archive_app">Tout archiver</string>
     <string name="nf_unhide_app">Ne plus masquer</string>
     <string name="nf_unhide_app_title">Ne plus masquer %1$s ?</string>
-    <string name="nf_unhide_app_confirm">%1$s sort de tes règles : ses prochaines notifications seront affichées. Ce qui est déjà dans l’Inbox y reste.</string>
+    <string name="nf_unhide_app_confirm">%1$s sort de vos règles : ses prochaines notifications seront affichées. Ce qui est déjà dans l’Inbox y reste.</string>
     <string name="nf_copy">Copier</string>
     <string name="nf_toast_app_unhidden">%1$s n’est plus masquée</string>
     <string name="nf_toast_app_hidden">%1$s va désormais dans l’Inbox</string>
@@ -68,7 +68,7 @@
     <string name="nf_hide_this_app">Masquer cette appli</string>
     <string name="nf_hide_app_action">Masquer %1$s</string>
     <string name="nf_hide_app_title">Masquer %1$s</string>
-    <string name="nf_hide_app_desc">Ses notifications iront dans l’Inbox au lieu du volet. Ajoute-la à une règle :</string>
+    <string name="nf_hide_app_desc">Ses notifications iront dans l’Inbox au lieu du volet. Ajoutez-la à une règle :</string>
     <string name="nf_hide_app_add_to">Ajouter à « %1$s »</string>
     <string name="nf_hide_app_new_rule">Nouvelle règle</string>
     <string name="nf_hide_app_new_rule_desc">Commencer une règle avec cette appli, puis en ajouter d’autres</string>
@@ -104,7 +104,7 @@
 
     <!-- Assistant de règle Masquer -->
     <string name="nf_wizard_apps_title">Quelles applis ?</string>
-    <string name="nf_wizard_apps_body">Leurs notifications iront dans l’Inbox au lieu du volet. Coche-en autant que tu veux.</string>
+    <string name="nf_wizard_apps_body">Leurs notifications iront dans l’Inbox au lieu du volet. Cochez-en autant que vous voulez.</string>
     <string name="nf_wizard_all_apps_desc">Toutes les applis, mais seulement les notifications qui contiennent un des mots de l’étape 3</string>
     <plurals name="nf_wizard_selected_count">
         <item quantity="one">%1$d appli cochée</item>
@@ -112,7 +112,7 @@
         <item quantity="other">%1$d applis cochées</item>
     </plurals>
     <string name="nf_wizard_mode_title">Que masquer ?</string>
-    <string name="nf_wizard_mode_body">Pour les messageries, tu peux ne masquer que les conversations de groupe et garder les messages privés.</string>
+    <string name="nf_wizard_mode_body">Pour les messageries, vous pouvez ne masquer que les conversations de groupe et garder les messages privés.</string>
     <string name="nf_mode_all">Tout</string>
     <string name="nf_mode_all_desc">Toutes leurs notifications</string>
     <string name="nf_mode_groups_only">Groupes seulement</string>
@@ -122,7 +122,7 @@
     <string name="nf_wizard_words_body_required">Une règle pour toutes les applis demande au moins un mot : seules les notifications qui en contiennent un sont masquées.</string>
     <string name="nf_wizard_words_placeholder">promo, newsletter</string>
     <string name="nf_wizard_words_none">Aucun mot</string>
-    <string name="nf_wizard_words_needed">Ajoute au moins un mot</string>
+    <string name="nf_wizard_words_needed">Ajoutez au moins un mot</string>
     <plurals name="nf_wizard_words_count">
         <item quantity="one">%1$d mot</item>
         <item quantity="many">%1$d mots</item>
@@ -130,13 +130,13 @@
     </plurals>
     <string name="nf_wizard_recap_title">Nom et vérification</string>
     <string name="nf_wizard_recap_title_edit">Modifier la règle</string>
-    <string name="nf_wizard_recap_body">Touche une ligne pour la changer.</string>
+    <string name="nf_wizard_recap_body">Touchez une ligne pour la changer.</string>
     <string name="nf_wizard_name">Nom</string>
     <string name="nf_wizard_recap_apps">Applis</string>
     <string name="nf_wizard_recap_mode">Masqué</string>
     <string name="nf_wizard_recap_words">Mots</string>
     <string name="nf_wizard_change">Changer</string>
-    <string name="nf_wizard_recap_exceptions">Les appels, alarmes, médias, codes à usage unique et tes mots-clés prioritaires sont toujours affichés.</string>
+    <string name="nf_wizard_recap_exceptions">Les appels, alarmes, médias, codes à usage unique et vos mots-clés prioritaires sont toujours affichés.</string>
 
     <!-- Réglages -->
     <string name="nf_settings_section_inbox">Inbox</string>
@@ -147,6 +147,8 @@
     <string name="nf_keywords_placeholder">urgent, école</string>
     <string name="nf_hide_when_empty_title">Masquer la notification Inbox quand elle est vide</string>
     <string name="nf_hide_when_empty_desc">Sinon, elle reste toujours dans le volet.</string>
+    <string name="nf_confirm_open_title">Afficher les détails avant d’ouvrir</string>
+    <string name="nf_confirm_open_desc">Toucher une notification de l’Inbox l’affiche d’abord en entier (Ouvrir, Copier, Archiver). Sinon, son appli s’ouvre tout de suite. Dans les deux cas, une notification ouverte est archivée.</string>
     <string name="nf_imported_hide_rules">Règles Masquer importées : %1$d</string>
 
     <!-- About: credit to the upstream project (this is the one place its name stays) -->
